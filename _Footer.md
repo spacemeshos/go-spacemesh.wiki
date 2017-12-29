@@ -1,0 +1,1 @@
+[spacemesh gitter](https://gitter.im/spacemesh-os/Lobby) || [spacemesh.io](https://spacemesh.io)
