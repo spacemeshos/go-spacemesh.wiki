@@ -6,4 +6,4 @@
 
 [Code Conventions](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 
-[Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
+[Testing](https://github.com/spacemeshos/go-spacemesh/wiki/Testing)
