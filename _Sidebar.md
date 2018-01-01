@@ -2,8 +2,18 @@
 
 [Installing Spacemesh](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 
+### Design
+
+[Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
+
+[P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
+
+[Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
+
 ### Developers
 
 [Code Conventions](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 
-[Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
+[Testing](https://github.com/spacemeshos/go-spacemesh/wiki/Testing)
+
+[Dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
