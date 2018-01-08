@@ -2,7 +2,7 @@
 
 ### What is Spacemesh?
 
-Spacemesh is a decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. SpacemeshOS is a distributed operating software being built to create this new kind of global computer. The main implementation of SpacemeshOS is built with the go programming language.
+Spacemesh is a 3rd gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. SpacemeshOS is a distributed operating software designed to create this new kind of global computer. The main implementation of SpacemeshOS is built with the go programming language.
 
 ### What is one-line vision statement?
 Make blockchain decentralized again™
@@ -17,7 +17,7 @@ Provide dapp and app developers with a robust way to add value exchange and valu
 Spacemesh is using a consensus protocol which is substantially different than bitcoin. In Spacemesh, all honest validators get mining awards in a cooperative race-free manner and don’t need to run power hungry custom hardware to participate. The Spacemesh protocol is designed to make mining pools and dedicated custom ASIC unnecessary and unprofitable to use. Learn more about the Spacemesh consensus protocol. In addition, Spacemesh is designed to run smart contracts at scale and not just become a store of value for a new cryptocurrency.
 
 ### How is Spacemesh different from Ethereum?
-Spacmesh consensus protocol is considerably different than Ethereum and doesn’t rely on energy wasteful proof of work. Ethereum may move to a proof of stake based consensus. The Spacemesh protocol is design to solve some of the hard problems in proof of stake systems such as centralization and costless simulation issues. The Spacemesh protocol is also designed to make virtual mining pools unnecessary and unprofitable to validators.
+Spacemesh consensus protocol is considerably different than Ethereum and doesn’t rely on energy wasteful proof of work. Ethereum may move to a proof of stake based consensus. The Spacemesh protocol is design to solve some of the hard problems in proof of stake systems such as centralization and costless simulation issues. The Spacemesh protocol is also designed to make virtual mining pools unnecessary and unprofitable to validators.
 
 ### Does the world need a yet another decentralized computer and cryptocurrency?
 Yes! we strongly believe that we can build a better decentralized computer using learnings from the issues that surfaced over years of usage of older existing protocols and networks.
