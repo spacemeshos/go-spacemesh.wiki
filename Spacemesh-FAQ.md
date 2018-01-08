@@ -1,5 +1,3 @@
-## Spacemesh FAQ
-
 ### What is Spacemesh?
 
 Spacemesh is a decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. SpacemeshOS is a distributed operating software being built to create this new kind of global computer. The main implementation of SpacemeshOS is built with the go programming language.
