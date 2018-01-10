@@ -1,5 +1,11 @@
+## Q4 2017
+- Go-spacemesh App scaffolding
+- Core p2p protocol
+- Core data structures 
+- Initial specs
+
 ## Q1 2018 
-- Project White Paper
+- Publish Project Technical White Paper
 - Consensus Protocol White Paper
 - Publish protocol security proofs
 
