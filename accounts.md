@@ -1,3 +1,9 @@
+### Working with User Accounts
+- Basic stuff for working with accounts (create, review, unlock)
+- Unlock account method - caller must provide account pass-phrase to an account that is in the node's local data file. Session will unlock local account for signing purposes. All methods that require account signature can sign on behalf of that account.
+- Methods that require account signature will have a version that supports accepting an account signature on the data. This allows nodes to execute such methods without access to the account private key.
+
+
 ## Account Data File Spec
 
 ##### Account Key File (stored at rest)
@@ -8,7 +14,7 @@
 We are using `scrypt` to derive a strong key from users passphrases which may be weak passwords.
 Json is used as the file format instead of a binary opaque format to make the account data somewhat human readable and to allow users to view backedup account files.
 
- 
+
 ```json
 {
   "publicKey": "GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf",
@@ -39,7 +45,7 @@ We use base58 for account public key as the canonical encodding but other data i
 - salt: hex
 
 Refs
-- https://www.tarsnap.com/scrypt/scrypt.pdf 
+- https://www.tarsnap.com/scrypt/scrypt.pdf
 - https://github.com/ethereum/go-ethereum/wiki/Passphrase-protected-key-store-spec
 - https://github.com/Gustav-Simonsson/go-ethereum/blob/improve_key_store_crypto/crypto/key_store_passphrase.go#L29
 

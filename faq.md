@@ -2,7 +2,7 @@
 
 ### What is Spacemesh?
 
-Spacemesh is a 3rd gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. SpacemeshOS is a distributed operating software designed to create this new kind of global computer. The main implementation of SpacemeshOS is built with the go programming language.
+Spacemesh is a 3rd-gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. SpacemeshOS is a distributed operating software designed to create this new kind of global computer. The main implementation of SpacemeshOS is built with the go programming language.
 
 ### What is one-line vision statement?
 Make blockchain decentralized again™
