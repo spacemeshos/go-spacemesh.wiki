@@ -1,3 +1,7 @@
+### Start Here
+
+[Spacemesh Wiki](https://github.com/spacemeshos/go-spacemesh/wiki/)
+
 ### Install and build  
 
 [Installing Spacemesh](https://github.com/spacemeshos/go-spacemesh/wiki/build)
