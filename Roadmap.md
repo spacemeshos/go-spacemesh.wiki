@@ -19,6 +19,8 @@
 - Release 0.2 code complete and mainnet
 - Packaged node software for all major platforms running on mainnet
 
+----
+
 ### Release 0.1 capabilities
 - Packaged node distro for all major OS platforms
 - Support coin awards and coin transfer transactions
