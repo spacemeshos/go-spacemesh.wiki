@@ -1,6 +1,8 @@
 ### Start Here
 
 [Spacemesh Wiki](https://github.com/spacemeshos/go-spacemesh/wiki/)
+[Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+[FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 
 ### Install and build  
 
