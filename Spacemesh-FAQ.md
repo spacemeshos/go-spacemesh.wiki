@@ -23,14 +23,14 @@ Yes! we strongly believe that we can build a better decentralized computer using
 ### How secure is Spacemesh?
 Security is one of the top project priorities. We are going to provide full security, safety, liveness and incentive compatibility proofs for all of our our protocols. We are also going to have a security bounty program with substantial awards to reported vulnerabilities.
 
-### How does Spacemesh different form new proof of stake blockchain projects?
+### How does Spacemesh different form new proof-of-stake blockchain projects?
 Our protocols avoid the open issues of proof of stake class of protocols by relying on proof of space time and proofs of sequential work protocols.
 
 ### Who should get involved?
 At this stage, we are mainly looking for software developers who’d like to collaborate or contribute to the project and in the near future run a full node on their home desktop PC on our testnet. We are building the first version of Spacemesh in the go programming language.
 
 ### Why should you join the project?
-Work on stuff that matters because YOLO. Help us create a free robust decentralized computer that will make the world more decentralized sooner.
+Short answer: Work on stuff that matters because YOLO. Longer answer: Help us create a free robust decentralized computer that will make the world more decentralized sooner.
 
 ### Why should you install and run Spacemesh?
 By installing and running Spacemesh you contribute a portion of your PC storage, CPU and networking capacity to a virtual p2p network, made by other people like you, that provides security and transaction processing in a trustless and permissionless settings.
@@ -68,8 +68,8 @@ A: A team of blockchain enthusiasts from around the world and a dedicated core d
 ### How do I get in touch with the development team?
 We hang out on https://gitter.im/spacemesh-os/Lobby - come introduce yourself and ask any questions you may have on the project.
 
-### Where is the go-spacemesh available?
+### Where is go-spacemesh available?
 https://github.com/spacemeshos/go-spacemesh
 
 ### What is the project stage and when do you expect to launch a testnet?
-SpacemeshOS is in early stage of active development. We plan to launch a working testnet in Q4 2018.
+SpacemeshOS is in early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q4 2018.
