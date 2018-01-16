@@ -19,7 +19,7 @@ Additional docs are available [here](https://github.com/spacemeshos/go-spacemesh
 
 Welcome to the go-spacemesh wiki!
 
-* [Spacemesh FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/faq)
+* [Spacemesh FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
