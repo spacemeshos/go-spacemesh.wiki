@@ -1,19 +1,25 @@
+### Start Here
+
+- [Spacemesh Wiki](https://github.com/spacemeshos/go-spacemesh/wiki/)
+- [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+- [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
+
 ### Install and build  
 
-[Installing Spacemesh](https://github.com/spacemeshos/go-spacemesh/wiki/build)
+- [Installing Spacemesh](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 
 ### Design
 
-[Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
+- [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 
-[P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
+- [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 
-[Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
+- [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
 
 ### Developers
 
-[Code Conventions](https://github.com/spacemeshos/go-spacemesh/wiki/code)
+- [Code Conventions](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 
-[Testing](https://github.com/spacemeshos/go-spacemesh/wiki/Testing)
+- [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/Testing)
 
-[Dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
+- [Dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)

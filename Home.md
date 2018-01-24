@@ -1,5 +1,26 @@
+
+<h1 align="center">
+  <a href="https://spacemesh.io"><img width="400" src="https://firebasestorage.googleapis.com/v0/b/dromo-os.appspot.com/o/spacemesh-logo.png?alt=media&token=dcd60c71-8522-4e02-9bc2-e439f89577f2" alt="Spacemesh logo" /></a>
+</h1>
+
+<p align="center">
+
+<img src="https://img.shields.io/packagist/l/doctrine/orm.svg"/>
+<a href="https://github.com/avive"><img src="https://img.shields.io/badge/maintainer-%40avive-green.svg"/></a>
+<img src="https://img.shields.io/badge/golang-%3E%3D%201.9.2-orange.svg"/>
+<a href="https://gitter.im/spacemesh-os/Lobby"><img src="https://img.shields.io/badge/gitter-%23spacemesh--os-blue.svg"/></a>
+<a href="https://spacemesh.io"><img src="https://img.shields.io/badge/madeby-spacemeshos-blue.svg"/></a>
+<img src="https://api.travis-ci.org/spacemeshos/go-spacemesh.svg?branch=master"/>
+</p>
+
+## Welcome to the go-spacemesh wiki!
+Check out the available wiki pages on the right.
+Additional docs are available [here](https://github.com/spacemeshos/go-spacemesh/tree/master/docs)
+
 Welcome to the go-spacemesh wiki!
 
+* [Spacemesh FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
+
