@@ -22,6 +22,6 @@ Check that all deps are vendored. e.g. do not come from a local go path:
 govendor list
 ```
 
-Please read the [cheat-sheet](https://github.com/kardianos/govendor/wiki/Govendor-CheatSheet)
+Please read the [cheat-sheet](https://github.com/kardianos/govendor/wiki/Govendor-CheatSheet).
 All deps should be local (l) or vendored (v)
 
