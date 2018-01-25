@@ -1,4 +1,4 @@
-### Start Here
+### Getting Started
 
 - [Spacemesh Wiki](https://github.com/spacemeshos/go-spacemesh/wiki/)
 - [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
