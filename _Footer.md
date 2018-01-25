@@ -1,1 +1,1 @@
-Connect: [spacemesh gitter](https://gitter.im/spacemesh-os/Lobby) || [spacemesh.io](https://spacemesh.io) || [@teamspacemesh](https://twitter.com/teamspacemesh)
+Connect => [spacemesh gitter](https://gitter.im/spacemesh-os/Lobby) || [spacemesh.io](https://spacemesh.io) || [@teamspacemesh](https://twitter.com/teamspacemesh) || [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap) || [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
