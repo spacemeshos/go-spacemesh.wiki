@@ -8,11 +8,10 @@
 
 ## Q1 2018 
 - Publish Project Technical White Paper 1
-- Consensus Protocol White Paper
-- Publish protocol security proofs
+- Publish protocols tech specficiations
 
 ## Q2 2018
-- Publish White Paper 2 with full proofs to all protocols
+- Publish White Paper 2 with protocols security proofs
 
 ## Q4 2018
 - Release 0.1 code complete and testnet
