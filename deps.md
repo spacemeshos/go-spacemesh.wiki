@@ -1,23 +1,21 @@
 ## Dependencies Management
 
-- We use the full github path for local packages
-- We are using govendor for versioned deps.
-- We add all vendored libs to the repo (no reliance on external repos).
-- Always add a dep using govendor.
-- For major deps we use wrappers. See logging.
-- Danger: Do not add a dep from github directly using `go get` without using vendoring.
+- We use the full github path for local packages names.
+- We use [govendor](https://github.com/kardianos/govendor) for all 3rd party packages.
+- We add all vendored libs to the repo so there's no reliance on external repos, all added dependencies are versioned and we don't auto-pick unexpected external api changes that might break Spacemesh.
+- Do not add a dependency from Github directly using `go get` without using vendoring. Always add a dep using govendor.
 
 Adding an external dep to /vendor from its latest upstream:
 ```
 govendor fetch [go-package-name]
 ```
 
-Adding all external deps to /vendor:
+Adding all external deps to `/vendor`:
 ```
 govendor add +external
 ```
 
-Check that all deps are vendored. e.g. do not come from a local go path:
+Verifying that all dependancies are vendored. e.g. do not come from the local go path:
 ```
 govendor list
 ```
