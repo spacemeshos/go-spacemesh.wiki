@@ -24,11 +24,7 @@
 ----
 
 ### POC 1 capabilities
-- Packaged node distro for all major OS platforms
-- Support coin awards and coin transfer transactions
-- Consensus protocol implementation
-- User accounts
-- Security audits ready
+- [Here](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 
 ### POC 2 capabilities
 - Bug fixes, security fixes and prep for mainnet
