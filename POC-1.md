@@ -2,6 +2,8 @@
 A working testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemesh Token) allowing creation f new user accounts and transfer of coin and tokens between users using blockchain transactions. Working consensus protocol and a live blockmesh and total ordering on user submitted transactions.
 
 # Node Features
+- Native node package for all major platforms (linux, windoz, os x)
+- Basic node config via CLI flags
 - Join the Testnet swarm
 - Gossip capabilities
 - Consensus protocol 0.1
@@ -9,9 +11,14 @@ A working testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemes
   - Use of POET
 - User accounts and balances Merkle trie as the blockchain state w native support for SMCs and SMTs.
 - Genesis state with minted Testnet Spacemesh coins and Spacemesh tokens.
-# Supported blockchain transactions
+# Supported blockmesh transactions
 1. Create account
 2. Move coins and or tokens from one account to another account
+3. Validators compensation
+
+# Supported blockmesh methods
+1. Read account data and balance
+2. View layer ordered transactions
 
 # Testnet
 - Deployed bootstrap nodes
