@@ -14,13 +14,13 @@
 </p>
 
 ## Welcome to the go-spacemesh wiki!
-Check out the available wiki pages on the right.
-Additional docs are available [here](https://github.com/spacemeshos/go-spacemesh/tree/master/docs)
+Start with the following pages or check out the available wiki pages on the right.
 
-Welcome to the go-spacemesh wiki!
-
+### Getting Started
 * [Spacemesh FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
+* [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+* [POC 1 Spec](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 
