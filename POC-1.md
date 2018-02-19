@@ -16,6 +16,10 @@ A working testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemes
 2. Move coins and or tokens from one account to another account
 3. Validators compensation
 
+# Network testing features
+- Setup large-scale swarm on multiple regional data centers
+- Optimize params for most desirable behavior
+
 # Supported blockmesh methods
 1. Read account data and balance
 2. View layer ordered transactions
