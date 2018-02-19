@@ -31,3 +31,12 @@ A working public testnet with native support for SMC (Spacemesh Coin) and SMT (S
 - Deployed POET service
 - SMC and SMT faucet web service - ask to transfer coins and/or tokens to an account
 
+# Primary Use Case
+1. Build from source or download a release
+2. Specify storage 
+3. Create a node, a user account and perform POST setup
+4. Run node and participate in consensus protocol
+5. Get validators coin awards according to the protocol
+6. Get coins from faucet
+7. Perform coin transactions with other users
+8. View account coin balance
