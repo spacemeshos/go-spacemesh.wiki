@@ -14,22 +14,22 @@
 - Publish White Paper 2 with protocols security proofs
 
 ## Q4 2018
-- Release 0.1 code complete and testnet
+- POC 1 code-complete and testnet
 - Packaged node software for all major platforms running on testnet
 
 ## Q1 2019
-- Release 0.2 code complete and mainnet
+- POC 2 code-complete and mainnet
 - Packaged node software for all major platforms running on mainnet
 
 ----
 
-### Release 0.1 capabilities
+### POC 1 capabilities
 - Packaged node distro for all major OS platforms
 - Support coin awards and coin transfer transactions
 - Consensus protocol implementation
 - User accounts
 - Security audits ready
 
-### Release 0.2 capabilities
+### POC 2 capabilities
 - Bug fixes, security fixes and prep for mainnet
 - Adjusted params for mainnet
