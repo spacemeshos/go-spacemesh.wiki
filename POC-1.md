@@ -1,5 +1,5 @@
 # Goals
-A working testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemesh Token) allowing creation f new user accounts and transfer of coin and tokens between users using blockchain transactions. Working consensus protocol and a live blockmesh and total ordering on user submitted transactions.
+A working public testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemesh Token) allowing creation f new user accounts and transfer of coin and tokens between users using blockchain transactions. Working consensus protocol and a live blockmesh and total ordering on user submitted transactions.
 
 # Node Features
 - Native node package for all major platforms (linux, windoz, os x)
@@ -19,6 +19,8 @@ A working testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemes
 # Network testing features
 - Setup large-scale swarm on multiple regional data centers
 - Optimize params for most desirable behavior
+- Attack simulations
+- Large number of transactions simulations
 
 # Supported blockmesh methods
 1. Read account data and balance
