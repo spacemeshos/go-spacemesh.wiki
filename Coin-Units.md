@@ -9,5 +9,5 @@
 
 # Reasoning
 - We'd like to keep the units simple and to a minimum.
-- There's really for users to understand more than 2 units - cents and coins.
+- We should not require users to understand more than 2 units - cents and coins unless there's a very compelling reason to have more units.
 - We welcome community suggestions for better and cooler cents and coins names.
