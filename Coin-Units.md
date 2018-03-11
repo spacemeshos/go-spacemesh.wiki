@@ -1,6 +1,6 @@
 # Basic Units
-- Spacemesh cent - the basic unit of accounting for the native coin.
-- Spacemesh coin (SMC). 1 Spacemesh coin equals 10^9 spacemesh cents.
+- Spacemesh cent - the basic unit of accounting for the native coin. Used mostly by developers in the code.
+- Spacemesh coin (SMC). 1 Spacemesh coin equals 10^9 spacemesh cents. Used for validation awards and as the name of the native coin of the Spacemesh mainnet.
 
 # Additional Useful Units Names
 - Killocents (KCents). 1 Killocents equals to 10^3 Spacemesh cents.
