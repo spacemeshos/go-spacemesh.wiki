@@ -1,30 +1,32 @@
 # Goals
-A working public testnet with native support for SMC (Spacemesh Coin) and SMT (Spacemesh Token) allowing creation f new user accounts and transfer of coin and tokens between users using blockchain transactions. Working consensus protocol and a live blockmesh and total ordering on user submitted transactions.
+- A working implementation of the Spacemesh consensus protocol with permissionless participation by validators nodes.
+- A working public testnet implementing the spacemesh consensus protocol with native support for SMC (Spacemesh Coin) enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
 
 # Node Features
-- Native node package for all major platforms (linux, windoz, os x)
+- Native node package for all major platforms - linux, windoz, os x
 - Basic node config via CLI flags
-- Join the Testnet swarm
+- Joining the Testnet swarm
 - Gossip capabilities
 - Consensus protocol 0.1
-  - POST setup phase w GPU-optimized hashing
-  - Use of POET
-- User accounts and balances Merkle trie as the blockchain state w native support for SMCs and SMTs.
-- Genesis state with minted Testnet Spacemesh coins and Spacemesh tokens.
+  - POST setup phase w GPU-optimized hashing algo
+  - POET service
+- User accounts and balances Merkle trie as the blockchain state with native support for SMC
+- Genesis state with minted Testnet Spacemesh coins
+
 # Supported blockmesh transactions
 1. Create account
-2. Move coins and or tokens from one account to another account
-3. Validators compensation
+2. Transfer coins between two accounts 
+3. Validators coin compensation for honest participation in consensus
 
 # Network testing features
 - Setup large-scale swarm on multiple regional data centers
-- Optimize params for most desirable behavior
+- Optimize params for the most desirable tradeoffs
 - Attack simulations
 - Large number of transactions simulations
 
 # Supported blockmesh methods
 1. Read account data and balance
-2. View layer ordered transactions
+2. View transactions history and canonical state
 
 # Testnet
 - Deployed bootstrap nodes
@@ -33,10 +35,10 @@ A working public testnet with native support for SMC (Spacemesh Coin) and SMT (S
 
 # Primary Use Case
 1. Build from source or download a release
-2. Specify storage 
+2. Specify storage allocation for POST (250GB - 1 TB in 250GB increments) 
 3. Create a node, a user account and perform POST setup
 4. Run node and participate in consensus protocol
 5. Get validators coin awards according to the protocol
-6. Get coins from faucet
+6. Get coins from a public faucet
 7. Perform coin transactions with other users
-8. View account coin balance
+8. View an account coin balance
