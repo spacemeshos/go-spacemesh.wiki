@@ -6,27 +6,28 @@
 - Native node package for all major platforms - linux, windoz, os x
 - Basic node config via CLI flags
 - Joining the Testnet swarm
-- Gossip capabilities
+- Robust gossip capabilities - authentication, security and performance. 
 - Consensus protocol 0.1
   - POST setup phase w GPU-optimized hashing algo
   - POET service
-- User accounts and balances Merkle trie as the blockchain state with native support for SMC
+- User accounts and balances Merkle Trie as the canonical blockchain state with native support for SMC
 - Genesis state with minted Testnet Spacemesh coins
 
-# Supported blockmesh transactions
-1. Create account
+# Implemented transactions
+1. Create an account
 2. Transfer coins between two accounts 
 3. Validators coin compensation for honest participation in consensus
+
+# Implemented API methods
+1. Read account data and balance
+2. View transactions history and canonical state
 
 # Network testing features
 - Setup large-scale swarm on multiple regional data centers
 - Optimize params for the most desirable tradeoffs
 - Attack simulations
 - Large number of transactions simulations
-
-# Supported blockmesh methods
-1. Read account data and balance
-2. View transactions history and canonical state
+- Validate resistance to double spending attempts
 
 # Testnet
 - Deployed bootstrap nodes
