@@ -1,36 +1,38 @@
 # Goals
 - A working implementation of the Spacemesh consensus protocol with permissionless participation by validators nodes.
-- A working public testnet implementing the spacemesh consensus protocol with native support for SMC (Spacemesh Coin) enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
+- A working public testnet with native support for SMC (Spacemesh Coin) enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
 
 # Node Features
-- Native node package for all major platforms - linux, windoz, os x
-- Basic node config via CLI flags
-- Joining the Testnet swarm
-- Robust gossip capabilities - authentication, security and performance. 
-- Consensus protocol 0.1
+- Native packaging for linux, windoz, os x
+- Basic node config via CLI flags or config file
+- Join the Testnet and sync to the canonical state
+- Robust p2p and gossip capabilities - authentication, security and performance. 
+- Spacemesh protocol 0.1
   - POST setup phase w GPU-optimized hashing algo
-  - POET service
+  - POET supporting service
+  - Tortoise and Hare protocols implemented over blockmesh data structure
 - User accounts and balances Merkle Trie as the canonical blockchain state with native support for SMC
 - Genesis state with minted Testnet Spacemesh coins
 
 # Implemented transactions
-1. Create an account
-2. Transfer coins between two accounts 
+1. Create a new account
+2. Transfer coins between any two accounts 
 3. Validators coin compensation for honest participation in consensus
 
 # Implemented API methods
-1. Read account data and balance
-2. View transactions history and canonical state
+1. Create a new local account or unlock an existing account
+2. Read account data and balance
+2. View full transactions history and canonical state
 
 # Network testing features
 - Setup large-scale swarm on multiple regional data centers
 - Optimize params for the most desirable tradeoffs
-- Attack simulations
+- Various attacks simulations
 - Large number of transactions simulations
 - Validate resistance to double spending attempts
 
 # Testnet
-- Deployed bootstrap nodes
+- Deployed foundation bootstrap nodes
 - Deployed POET service
 - SMC and SMT faucet web service - ask to transfer coins and/or tokens to an account
 
