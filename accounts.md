@@ -1,8 +1,8 @@
 ### Working with User Accounts
 - Basic stuff for working with accounts (create, review, unlock)
-- Unlock account method - caller must provide account pass-phrase to an account that is in the node's local data file. Session will unlock local account for signing purposes. All methods that require account signature can sign on behalf of that account.
-- Methods that require account signature will have a version that supports accepting an account signature on the data. This allows nodes to execute such methods without access to the account private key.
-
+- Unlock account method - caller must provide account passphrase of an account that is in the node's local data file. Session will unlock local account for transaction signing purposes. 
+- All methods that require account signature can sign on behalf of that account.
+- Methods that require account signature will have a version that supports accepting an account signature of the transaction data. This allows nodes to execute such methods without access to the account private key.
 
 ## Account Data File Spec
 
