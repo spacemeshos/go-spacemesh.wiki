@@ -1,6 +1,6 @@
-# Goals
+# Overview / Goals
 - A working implementation of the Spacemesh consensus protocol with permissionless participation by validators nodes.
-- A working public testnet with native support for SMC (Spacemesh Coin) enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
+- A working public blockmesh Testnet with native support for SMC (Spacemesh Coin), enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
 
 # Node Features
 - Native packaging for linux, windoz, os x
@@ -10,7 +10,7 @@
 - Spacemesh protocol 0.1
   - POST setup phase w GPU-optimized hashing algo
   - POET supporting service
-  - Tortoise and Hare protocols implemented over blockmesh data structure
+  - Tortoise and Hare protocols implemented over blockmesh data structure - running on every node
 - User accounts and balances Merkle Trie as the canonical blockchain state with native support for SMC
 - Genesis state with minted Testnet Spacemesh coins
 
