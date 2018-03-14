@@ -23,4 +23,4 @@ Start with the following pages or check out the available wiki pages on the righ
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
 * [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
 * [POC 1 Spec](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
-
+* [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
