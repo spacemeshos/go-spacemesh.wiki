@@ -1,0 +1,1 @@
+# Node software architecture
