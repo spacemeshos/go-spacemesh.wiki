@@ -1,8 +1,9 @@
 # Node Software Architecture
-
+This document provide a high-level overview of the various OS APIs, components and protocols.
+ 
 ## Spacemesh Node
 The go-spacemesh software is packaged as a cross-platform cli executable for linux, os x and windows.
-The following diagram outlines the node's main components
+The following diagram outlines the node's main components. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for local storage. The main way to configure a node is using CLI params and flags or by modifying values in the node's config file. The node provides runtime APIs that allow interacting with the node while it is running using a local HTML5 browser app or via a cloud-facing API gateway.
 
 ![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_diagram1.png)
 
@@ -14,10 +15,10 @@ On first run, starting up the node cli app will guide the user through the steps
 The OS is providing its services to clients via a 2 main apis - gRPC and http-json. These APIs are designed to execute commands, transactions, read accounts data and coin balances and read smart contracts state.
 
 #### gRPC API
-An http2/gRPC end-point implementing the OS API.
+An http2/gRPC end-point implementing the OS API. The API is used by the local HTML5 app and can be used by other types of local front-ends to interact with a running node.
 
 #### http-json API
-An http/json end-point implementing the OS API.
+An http-json end-point implementing the OS API. Allows clients that can access http-json web services to interact with a running node.
 
 ### OS APIs Clients
 The OS is designed to be used by various local clients - clients running on the same host OS. OS APIs are not exposed to remote network connections.
@@ -50,10 +51,13 @@ This component is responsible for collecting user transactions broadcasted to th
 This component is responsible for POST (proof of space time) related operation. It handles the POST setup phase and is responsible to generate response to verifiers challenges to prove the node POST commitment. It uses a POET (proof of elapsed time) service to create self-contained POST proofs.
 
 #### Spacemesh Protocol
-The Spacemesh protocol is responsible for constructing and updating the blockcmash with validator submitted blocks. It runs the fast Hare and the slow Tortoise protocols on the blockmesh.
+The Spacemesh protocol is responsible for constructing and updating the blockmash with validator submitted blocks. It runs the fast Hare and the slow Tortoise protocols on the blockmesh.
 
 ### p2p Protocols
+The p2p protocols used by the various OS components to communicate with other nodes on the network. The strongly typed app-specific protocols utilize the core p2p and Gossip protocols and are responsible for implementing protocol-specific logic. For clarifications on how this design works please look at the Ping protocol in the repo. The protocols support fire-and-forget pattern as well as the async request-response pattern. The OS supports routing of p2p messages to the applicable protocol for handling new incoming requests and incoming responses for locally issued requests.
 
 ### Core p2p, DHT, Gossip
+The core low-level p2p functionality include a baseline protocol for a secure, authenticated and compact messaging between any two nodes and for gossip-style broadcasting of p2p messages to the network. This include a `handshake protocol` which is used to establish such virtual p2p session between any 2 nodes. app-specific p2p messages are sent on the network using these sessions. The core is using tcp/ip connections between nodes but is robust enough to re-create connections on-demand in case of network errors. Nodes discovery and virtual p2p swarm are implemented using a DHT component. Broadcasting a message to the whole network is implemented using a Gossip-like protocol. Messages designated to a specific node may be broadcasted to the whole network or messages without a specific target node may also be broadcasted to the network. These type of messages are used by the various higher-level p2p protocols.
 
 ### Host OS TCP/IP
+The host OS provides standard TCP/IP services to the OS core p2p components.
