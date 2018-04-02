@@ -1,5 +1,6 @@
 ## Overview
 The REPL is an interactive API enabling local users to execute various commands, execute transactions and get accounts and balances data. The REPL uses OS Services to execute commands and get back state data. Some commands are one-step commands, for example, get account coin balance and some may involve multiple interactive steps, for example, setup a POST commitment.
+The REPL should load after node startup messages so it is available for usage from the command line that started the node.
 
 ## REPL Commands
 
@@ -73,7 +74,50 @@ $ account GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf
 ### Setup POST
 
 ### Transfer coins between 2 accounts
+This is a blockchain transaction. To execute a transaction account must be unlocked or user must provide local account passphrase if it is currently locked.
+
+```
+$ transfer coins
+> Transfer coin from local account to another account.
+$ Transfer from local account GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf ? (y/n)
+$ Enter or paste destination account id: GXaBqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLaef
+$ Enter Meshcoins amount to transfer: 0.1
+> Transaction summary:
+> From: GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf
+> To: GXaBqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLaef
+> Amount: 0.1 Meshcoins (100,000,000 Meshcents)
+$ Confirm transaction (y/n): y
+> Transaction submitted...
+> Transaction confirmed.
+$
+```
 
 ### Modify any CLI flag or param
+We would like to allow users to modify any CLI flag or param that doesn't require a node restart. This is useful for testing. If param or flag requires node restart then notify the user and allow him to restart the node with the provided param value.
+
+#### Updating a param that doesn't require a node restart:
+```
+$ set param b=5 c=8
+> param b was successfully set to 5.
+```
+
+#### Updating a param that requires a node restart:
+```
+$ set param a=5
+> Node needs to be restarted for your update.
+> Restart node? (y/n): y
+> Restarting node with a=5...
+> Node restarted.
+$ 
+```
 
 ### Restart Node
+
+Restart the node. User may optionally specify new CLI flags and params.
+```
+$ restart node
+$ provide CLI flags and params or press ENTER for none: 
+> Restarting node...
+> Node restarted.
+$
+```
