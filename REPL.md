@@ -3,12 +3,12 @@ The REPL is an interactive API enabling local users to execute various commands,
 
 ## REPL Commands
 
-### New Account
+### Create Account
 This interactive command is used to create a new local user account. The account is not stored in the blockchain state until funds are transferred to it by another account or by a smart contract. This is a multi-step interactive process where the user needs to input a passphrase for unlocking a local account. The command should allow the user to input a passphrase or to generate a strong random passphrase for the user. Refer to [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/accounts) for additional info. Once created, the account is set as the local account and will be automatically loaded in future app sessions.
 
 Example usage:
 ```
-$ new account
+$ create account
 $ Generate passphrase (y/n)? y
 $ Add account info (enter text or ENTER):Avive main Spacemesh account
 > Account successfully created. 
@@ -20,20 +20,6 @@ $ Add account info (enter text or ENTER):Avive main Spacemesh account
 > Losing your password means permanent lost access to your account and the account coins.
 > Account unlocked.
 $
-```
-
-### Account
-Shows basic local account info about the local account if a local account exists.
-
-```
-$ account
-> Local account not found. Create one? (y/n)
-
-$ account
-> Account public id: GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf 
-> Account info: Avive Main Spacemesh account.
-> Account balance: 2 Meshcoins (2*10^9 Meshcents).
-> Account locked.
 ```
 
 ### Unlock Account
@@ -57,6 +43,20 @@ $ lock account
 > Account info: Avive Main Spacemesh account.
 > Account balance: 2 Meshcoins (2*10^9 Meshcents).
 > Account locked. You may unlock it using your passphrase.
+```
+
+### Account
+Shows basic local account info about the local account if a local account exists.
+
+```
+$ account
+> Local account not found. Create one? (y/n)
+
+$ account
+> Account public id: GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf 
+> Account info: Avive Main Spacemesh account.
+> Account balance: 2 Meshcoins (2*10^9 Meshcents).
+> Account locked.
 ```
 
 ### Get Account Info
