@@ -76,12 +76,31 @@ $ account GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf
 ### Transfer coins between 2 accounts
 This is a blockchain transaction. To execute a transaction account must be unlocked or user must provide local account passphrase if it is currently locked.
 
+#### Unlocked local account
 ```
 $ transfer coins
 > Transfer coin from local account to another account.
 $ Transfer from local account GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf ? (y/n)
 $ Enter or paste destination account id: GXaBqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLaef
 $ Enter Meshcoins amount to transfer: 0.1
+> Transaction summary:
+> From: GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf
+> To: GXaBqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLaef
+> Amount: 0.1 Meshcoins (100,000,000 Meshcents)
+$ Confirm transaction (y/n): y
+> Transaction submitted...
+> Transaction confirmed.
+$
+```
+
+#### Locked local account
+```
+$ transfer coins
+> Transfer coin from local account to another account.
+$ Transfer from local account GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf ? (y/n)
+$ Enter or paste destination account id: GXaBqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLaef
+$ Enter Meshcoins amount to transfer: 0.1
+$ Enter local account passphrase: @>n4E*bR]qG3sPq874s
 > Transaction summary:
 > From: GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf
 > To: GXaBqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLaef
