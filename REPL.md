@@ -2,6 +2,9 @@
 The REPL is an interactive API enabling local users to execute various commands, execute transactions and get accounts and balances data. The REPL uses OS Services to execute commands and get back state data. Some commands are one-step commands, for example, get account coin balance and some may involve multiple interactive steps, for example, setup a POST commitment.
 The REPL should load after node startup messages so it is available for usage from the command line that started the node.
 
+### Implementation Nodes
+The REPL is a front-end and should not implement any logic beyond handling of user input, executing an OS service with user input, and outputting data returned from OS services based on user input.
+
 ## REPL Commands
 
 ### Create Account
