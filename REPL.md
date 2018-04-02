@@ -20,8 +20,11 @@ $ Add account info (enter text or ENTER):Avive main Spacemesh account
 > IMPORTANT!!! Please secure your passphrase in a password locker such as 1Password and write it down on a piece of paper and store it in a safe place. 
 > Losing your password means permanent lost access to your account and the account coins.
 > Account unlocked.
-$
+
+REPL continues to POST setup here...
 ```
+
+
 
 ### Unlock Account
 The account used by the node is the first local account in store or an account provided via a CLI param. This commands unlocks the current local user account. User must specify the correct account passphrase. Once unlocked, the node is able to execute transactions on behalf of the account and there's no need to supply the passphrase for every transaction call.
@@ -70,8 +73,6 @@ $ account GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf
 > Account balance: 2 Meshcoins (2*10^9 Meshcents).
 > Account locked.
 ```
-
-### Setup POST
 
 ### Transfer coins between 2 accounts
 This is a blockchain transaction. To execute a transaction account must be unlocked or user must provide local account passphrase if it is currently locked.
@@ -140,3 +141,61 @@ $ provide CLI flags and params or press ENTER for none:
 > Node restarted.
 $
 ```
+
+### Setup
+Each local user need to have a proof of space time (POST) commitment in order to participate in the network as a validator. POST setup is a one time process. The POST setup is going to be triggered as soon as the user finishes creating a new local account. User may run the setup command again to modify his existing POST commitment. The POST commitment is per user account.
+
+#### Setup with default settings
+```
+$ setup
+> Spacemesh requires a minimum of 300GB of free disk space. 250GB are used for POST and 50GB are reserved for the computer state. You may allocate additional disk space for POST in 300GB increments. 
+$ POST allocation (GB): 300
+> Checking disk...
+> Check completed - 350GB free space available.
+> The initial POST process may take up to 48 hours to complete. Once completed your copy of Spacemesh will join the network and you will start earning validation coin awards. Please don't exit this app until this one-time setup is complete.
+> Working... [------XXXXXXXX] - 3% done
+> POST Successfully created. Welcome to Spacemesh :-)
+$
+```
+
+#### Setup with modified POST allocation
+```
+$ setup
+> Spacemesh requires a minimum of 300GB of free disk space. 250GB are used for POST and 50GB are reserved for the global computer state. You may allocate additional disk space for POST in 300GB increments. 
+$ POST allocation (GB): 900
+> Checking disk...
+> Check completed - 950GB free space available.
+> The initial POST process may take up to 48 hours to complete. Once completed your copy of Spacemesh will join the network and you will start earning validation coin awards. Please don't exit this app until this one-time setup is complete.
+> Working... [------XXXXXXXX] - 3% done
+> POST Successfully created. Welcome to Spacemesh :-)
+$
+```
+
+## First Time User Experience
+On first run, the REPL will prompt the user to create a new local user account and to setup POST. In the end of this setup, the node will be able to participate in the network and in the consensus protocol.
+
+```
+$ Welcome to Spacemesh. To get started you need a new local account. Create a new local user account now? (y/n) y
+$ Generate account passphrase (y/n)? y
+$ Add account info (enter text or ENTER):Avive main Spacemesh account
+> Account successfully created. 
+> Account public id: GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf 
+> Account info: Avive Main Spacemesh account.
+> Account balance: 0 Meshcoins.
+> Account secret passphrase: @>n4E*bR]qG3sPq874s
+> IMPORTANT!!! Please secure your passphrase in a password locker such as 1Password and write it down on a piece of paper and store it in a safe place. 
+> Losing your password means permanent lost access to your account and the account coins.
+> Account unlocked.
+>
+> Spacemesh requires a minimum of 300GB of free disk space. 250GB are used for POST and 50GB are reserved for the computer state. You may allocate additional disk space for POST in 300GB increments. 
+$ POST allocation (GB): 300
+> Checking disk...
+> Check completed - 350GB free space available.
+> The initial POST process may take up to 48 hours to complete. Once completed your copy of Spacemesh will join the network and you will start earning validation coin awards. Please don't exit this app until this one-time setup is complete.
+> Working... [------XXXXXXXX] - 3% done
+> POST Successfully created. Welcome to Spacemesh :-)
+$
+```
+
+
+
