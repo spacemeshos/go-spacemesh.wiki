@@ -6,18 +6,18 @@
 - Support for accounts
 - Node gRPC and json-httop API
 
-## Q1 2018 
+## Q2 2018 
 - Publish Project Technical White Paper 1
-- Publish protocols tech specficiations
+- Publish protocols tech specifications
 
-## Q2 2018
+## Q3 2018
 - Publish White Paper 2 with protocols security proofs
 
-## Q4 2018
+## Q1 2019
 - POC 1 code-complete and testnet
 - Packaged node software for all major platforms running on testnet
 
-## Q1 2019
+## Q2 2019
 - POC 2 code-complete and mainnet
 - Packaged node software for all major platforms running on mainnet
 
