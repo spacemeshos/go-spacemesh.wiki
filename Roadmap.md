@@ -31,4 +31,5 @@
 
 ### POC 2 capabilities
 - Bug fixes, security fixes and prep for mainnet
+- Smart contracts
 - Adjusted params for mainnet
