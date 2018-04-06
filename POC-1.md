@@ -38,10 +38,9 @@
 
 # Primary Use Case
 1. Build from source or download a release
-2. Specify storage allocation for POST (250GB - 1 TB in 250GB increments) 
-3. Create a node, a user account and perform POST setup
-4. Run node and participate in consensus protocol
+2. Start the node and use the console to create a node, a new user account and perform POST setup (Storage allocation for POST (250GB - 1 TB in 250GB increments) 
+3. Run node in the background and participate in the consensus protocol
 5. Get validators coin awards according to the protocol for honest participation
 6. Get coins from a public faucet
 7. Perform coin transactions with other users
-8. View an account coin balance
+8. View account coin balance
