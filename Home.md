@@ -1,6 +1,6 @@
 
 <h1 align="center">
-  <a href="https://spacemesh.io"><img width="400" src="https://firebasestorage.googleapis.com/v0/b/dromo-os.appspot.com/o/SpaceMesh_logo_on%20white.png?alt=media&token=ef4ed003-3222-4527-a494-ee2f756e6b74" alt="Spacemesh logo" /></a>
+  <a href="https://spacemesh.io"><img width="400" src="https://spacemesh.io/content/images/2018/05/logo-black-on-white-trimmed.png" alt="Spacemesh logo" /></a>
 </h1>
 
 <p align="center">
