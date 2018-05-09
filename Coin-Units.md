@@ -5,7 +5,7 @@
 # Additional Useful Units Names
 - Killocents (KCents). 1 Killocents equals to 10^3 Meshcoin cents.
 - Megacents (MCents). 1 Megacents equals to 10^6 Meshcoin cents.
-- Gigacents (GCents). 1 Gigacents equals to 10^9 Meshcoin cents and to 1 Spacemesh coin.
+- Gigacents (GCents). 1 Gigacents equals to 10^9 Meshcoin cents and to 1 Meshcoin coin.
 
 # Reasoning
 - We'd like to keep the units simple and to a minimum.
