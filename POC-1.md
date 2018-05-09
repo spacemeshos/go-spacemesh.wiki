@@ -1,6 +1,6 @@
 # Overview / Goals
-- A working implementation of the Spacemesh consensus protocol with permissionless participation by validators nodes.
-- A working public blockmesh Testnet with native support for SMC (Spacemesh Coin), enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
+- A working implementation of the Spacemesh consensus protocol with public, permissionless participation by validators nodes.
+- A working public blockmesh testnet with native support for Meshcoin (MSG), enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
 
 # Node Features
 - Native packaging for linux, windoz, os x
