@@ -43,7 +43,7 @@ Meshcoin (or MSH, pronounced mesh) is the underlying coin empowering the Spaceme
 You become a Spacemesh validator by running a Spacemesh node on your home desktop PC.
 
 ### Are you planning an ICO?
-Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretical sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Mashcoins to project contributors and collaborators first and to network validators via minting on the mainnet.
+Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretical sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Meshcoins to project contributors and collaborators first and to network validators via minting on the mainnet.
 
 ### Is the project funded and how much money was raised?
 The project is self-founded by its founding team and has secured additional backing of a great group of early stage tech investors who share our vision of solving some of the hard technological and economical problems involved in decentralized blockchain systems and believe that the next generation blockchain technology should be free and open source. Project funding allows us to compensate open source collaborators and contributors using Spacemesh bounties.
