@@ -1,9 +1,5 @@
 ### What is Spacemesh?
-Spacemesh is a 3rd-gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees.
-
-Spacemesh is a fair blockmesh operating system designed to run general-purpose smart contracts at web-scale. It is powered by a novel consensus protocol that is secure, proof of work free and highly incentive-compatible.
-
-Spacemesh is designed to create a highly-decentralized p2p blockchain computer formed by individuals from around the globe running Spacemesh on their desktop PCs at home.
+Spacemesh is a 3rd-gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. It is designed to create a highly-decentralized p2p blockchain computer formed by individuals from around the globe running Spacemesh on their desktop PCs at home. It is powered by a novel consensus protocol that is secure, proof of work free and highly incentive-compatible.
 
 SpacemeshOS is a free, open source distributed operating system software designed to create this new kind of global computer. The first implementation of SpacemeshOS is built using the go programming language.
 
@@ -71,10 +67,10 @@ Yes, Spacemesh is 100% free open source software licensed under the MIT open sou
 A: A team of blockchain enthusiasts from around the world and a dedicated core development team with members which allocate their waking state brain cycles to the project.
 
 ### How do I get in touch with the development team?
-We hang out on https://gitter.im/spacemesh-os/Lobby - come introduce yourself and ask any questions you may have on the project.
+We hang out on https://gitter.im/spacemesh-os/Lobby - come by, introduce yourself and ask any questions you may have on the project.
 
 ### Where is go-spacemesh available?
 https://github.com/spacemeshos/go-spacemesh
 
 ### What is the project stage and when do you expect to launch a testnet?
-SpacemeshOS is in early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q1 2019.
+SpacemeshOS is in early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q1 2019. See [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap) and [POC1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1).
