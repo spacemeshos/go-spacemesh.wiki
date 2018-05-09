@@ -1,12 +1,17 @@
 ### What is Spacemesh?
+Spacemesh is a 3rd-gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees.
 
-Spacemesh is a 3rd-gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. SpacemeshOS is a distributed operating software designed to create this new kind of global computer. The main implementation of SpacemeshOS is built with the go programming language.
+Spacemesh is a fair blockmesh operating system designed to run general-purpose smart contracts at web-scale. It is powered by a novel consensus protocol that is secure, proof of work free and highly incentive-compatible.
 
-### What is one-line vision statement?
-Make blockchain decentralized again™
+Spacemesh is designed to create a highly-decentralized p2p blockchain computer formed by individuals from around the globe running Spacemesh on their desktop PCs at home.
+
+SpacemeshOS is a free, open source distributed operating system software designed to create this new kind of global computer. The first implementation of SpacemeshOS is built using the go programming language.
+
+### What is the Spacemesh vision?
+Create a fair cryptocurrency designed to become a global means of payment and a fair global infrastructure for tokenized apps, economies and communities.
 
 ### What is the main motivation behind the project?
-Create a decentralized blockchain smart contracts computer and a cryptocurrency that is formed by connecting the home PCs of people from around the world into one virtual computer without incurring massive energy waste and mining pools issues that are inherent in other blockchain computers, and provide a provably-secure and incentive-compatible smart contracts execution environment. Spacemesh OS is designed to be ASIC-resistant and in a way that doesn’t give an unfair advantage to rich parties who can afford setting up dedicated computers on the network. We achieve this by using a novel consensus protocol and optimize the software to be most effectively be used on home PCs that are also used for interactive apps.
+A: Create a decentralized blockchain smart contracts computer and a cryptocurrency that is formed by connecting the home PCs of people from around the world into one virtual computer without incurring massive energy waste and mining pools issues that are inherent in other blockchain computers, and provide a provably-secure and incentive-compatible smart contracts execution environment. Spacemesh OS is designed to be ASIC-resistant and in a way that doesn’t give an unfair advantage to rich parties who can afford setting up dedicated computers on the network. We achieve this by using a novel consensus protocol and optimize the software to be most effectively be used on home PCs that are also used for interactive apps.
 
 ### What is it good for?
 Provide dapp and app developers with a robust way to add value exchange and value related features to their apps at scale. Our goal is to create a truly decentralized cryptocoin that fulfills the original vision behind bitcoin to become a secure trustless store of value as well as a transactional currency with extremely low transaction fees.
@@ -42,16 +47,16 @@ Meshcoin (or MSH, pronounced mesh) is the underlying coin empowering the Spaceme
 You become a Spacemesh validator by running a Spacemesh node on your home desktop PC.
 
 ### Are you planning an ICO?
-Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretical sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Mashcoins to project contributors and collaborators first.
+Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretical sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Mashcoins to project contributors and collaborators first and to network validators via minting on the mainnet.
 
 ### Is the project funded and how much money was raised?
-The project is self-founded by its founding team and has secured additional backing of a great group of early stage tech investors who share our vision of solving some of the hard technological and economical problems involved in decentralized blockchain systems and believe that the next gen blockchain technology should be free and open source. Project funding allows us to compensate open source collaborators and contributors using Spacemesh bounties.
+The project is self-founded by its founding team and has secured additional backing of a great group of early stage tech investors who share our vision of solving some of the hard technological and economical problems involved in decentralized blockchain systems and believe that the next generation blockchain technology should be free and open source. Project funding allows us to compensate open source collaborators and contributors using Spacemesh bounties.
 
 ### Do I need a dedicated computer to run Spacemesh at home?
 No. Spacemesh is designed to run on your standard home desktop PC in the background while it is idle or while you are using it interactively. It supports Windows, Linux and OS X operating systems. SpacemeshOS automatically scales down its disk, cpu and network usage while you are interactively interacting with your computer and scales up when it is idle.
 
 ### How do I join the Spacemesh network and start earning Meshcoins validation awards?
-You install the free official release of free SpacemeshOS node from our github repository or build and run SpacemeshOS directly from source code.
+You install the free official release of free SpacemeshOS node from our Github repository or build and run SpacemeshOS directly from source code.
 
 ### What are the technical requirements for running Spacemesh?
 You need an Internet connected desktop PC running Linux, OS X or Windows with 350GB of disk space (SSD storage is NOT required), a modern Intel or AMD x64 CPU, a modern gaming class graphics GPU, at least 8GB RAM system memory and a constant-on Internet connection. You will also need to make your SpacemeshOS node routable on one TPC/IP port from the Internet as our p2p networking stuck do not fully support non-routable nodes yet.
@@ -72,4 +77,4 @@ We hang out on https://gitter.im/spacemesh-os/Lobby - come introduce yourself an
 https://github.com/spacemeshos/go-spacemesh
 
 ### What is the project stage and when do you expect to launch a testnet?
-SpacemeshOS is in early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q4 2018.
+SpacemeshOS is in early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q1 2019.
