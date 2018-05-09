@@ -5,21 +5,22 @@
 # Node Features
 - Native packaging for linux, windoz, os x
 - Basic node config via CLI flags or config file
-- Join the Testnet and sync to the canonical state
-- Robust p2p and gossip capabilities - authentication, security and performance. 
+- Join the testnet and sync to the canonical state
+- Robust p2p and gossip capabilities - authentication, security and performance, peer discovery, bootstrap.
 - Spacemesh protocol 0.1
-  - POST setup phase w GPU-optimized hashing algo
-  - POET supporting service
+  - POST setup phase with a GPU-optimized hashing algo
+  - POET and NIPST supporting services
   - Tortoise and Hare protocols implemented over blockmesh data structure - running on every node
-- User accounts and balances Merkle Trie as the canonical blockchain state with native support for SMC
-- Genesis state with minted Testnet Spacemesh coins
+- Canonical ledger from the blockmesh
+- User accounts and balances Merkle Trie as the canonical blockchain state with native support for Meshcoins (MSH)
+- Genesis state support
 
-# Implemented transactions
+# Supported Transactions
 1. Create a new account
 2. Transfer coins between any two accounts 
-3. Validators coin compensation for honest participation in consensus
+3. Validators coin compensation for honest participation in layers consensus
 
-# Implemented API methods
+# Supported API methods
 1. Create a new local account or unlock an existing account
 2. Read account data and balance
 2. View full transactions history and canonical state
@@ -33,14 +34,14 @@
 
 # Testnet
 - Deployed foundation bootstrap nodes
-- Deployed POET service
-- SMC and SMT faucet web service - ask to transfer coins and/or tokens to an account
+- Deployed POET supproting service
+- MSC faucet web service - ask to transfer coins and/or tokens to an account
 
 # Primary Use Case
-1. Build from source or download a release
-2. Start the node and use the console to create a node, a new user account and perform POST setup (Storage allocation for POST (250GB - 1 TB in 250GB increments) 
-3. Run node in the background and participate in the consensus protocol
+1. Build from source or download a packaged release
+2. Start the node and use a REPL to create a new user account and perform node POST setup (Storage allocation for POST (250GB - 1TB in 250GB increments) 
+3. Run node in the background and participate in the consensus protocol as validator
 5. Get validators coin awards according to the protocol for honest participation
-6. Get coins from a public faucet
+6. Obtain coins from a public faucet / tap
 7. Perform coin transactions with other users
-8. View account coin balance
+8. View account balances
