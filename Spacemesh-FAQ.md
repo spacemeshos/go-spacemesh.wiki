@@ -1,13 +1,13 @@
 ### What is Spacemesh?
 Spacemesh is a 3rd-gen decentralized blockchain computer designed to execute transactions and run smart contracts at scale with low transaction fees. It is designed to create a highly-decentralized p2p blockchain computer formed by individuals from around the globe running Spacemesh on their desktop PCs at home. It is powered by a novel consensus protocol that is secure, proof of work free and highly incentive-compatible.
 
-SpacemeshOS is a free, open source distributed operating system software designed to create this new kind of global computer. The first implementation of SpacemeshOS is built using the go programming language.
+SpacemeshOS is a free, open source distributed operating system software designed to create this new kind of global computer. The first implementation of SpacemeshOS is being built using the go programming language.
 
 ### What is the Spacemesh vision?
-Create a fair cryptocurrency designed to become a global means of payment and a fair global infrastructure for tokenized apps, economies and communities.
+To create a fair cryptocurrency that will become a global means of payment and a fair global infrastructure for tokenized apps, communities and economies.
 
 ### What is the main motivation behind the project?
-A: Create a decentralized blockchain smart contracts computer and a cryptocurrency that is formed by connecting the home PCs of people from around the world into one virtual computer without incurring massive energy waste and mining pools issues that are inherent in other blockchain computers, and provide a provably-secure and incentive-compatible smart contracts execution environment. Spacemesh OS is designed to be ASIC-resistant and in a way that doesn’t give an unfair advantage to rich parties who can afford setting up dedicated computers on the network. We achieve this by using a novel consensus protocol and optimize the software to be most effectively be used on home PCs that are also used for interactive apps.
+To create a decentralized blockchain smart contracts computer and a cryptocurrency that is formed by connecting the home PCs of people from around the world into one virtual computer without incurring massive energy waste and mining pools issues that are inherent in other blockchain computers, and provide a provably-secure and incentive-compatible smart contracts execution environment. Spacemesh OS is designed to be ASIC-resistant and in a way that doesn’t give an unfair advantage to rich parties who can afford setting up dedicated computers on the network. This is achieved by using a novel consensus protocol and optimize the software to be most effectively used on home PCs that are also used for interactive apps.
 
 ### What is it good for?
 Provide dapp and app developers with a robust way to add value exchange and value related features to their apps at scale. Our goal is to create a truly decentralized cryptocoin that fulfills the original vision behind bitcoin to become a secure trustless store of value as well as a transactional currency with extremely low transaction fees.
