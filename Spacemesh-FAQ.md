@@ -25,16 +25,16 @@ Yes! we strongly believe that we can build a better decentralized computer using
 Security is one of the top project priorities. We are going to provide full security, safety, liveness and incentive compatibility proofs for all of our our protocols. We are also going to have a security bounty program with substantial awards for reporting vulnerabilities.
 
 ### How does Spacemesh different form new proof-of-stake blockchain projects?
-Our protocols avoid the open issues of proof of stake class of protocols by relying on proof of space time and proofs of sequential work protocols.
+We avoid the open issues of proof of stake class of protocols by relying on proof of space time and proof of sequential work protocols.
 
 ### Who should get involved?
 At this stage, we are mainly looking for software developers who’d like to collaborate or contribute to the project and in the near future run a full node on their home desktop PC on our testnet. We are building the first version of Spacemesh in the go programming language.
 
 ### Why should you join the project?
-Short answer: Work on stuff that matters because YOLO. Longer answer: Help us create a free robust decentralized computer that will make the world more decentralized sooner.
+Short answer: To work on stuff that matters because YOLO. Longer answer: to help us create a free robust decentralized computer that will make the world more decentralized sooner.
 
 ### Why should you install and run Spacemesh?
-By installing and running Spacemesh you contribute a portion of your PC storage, CPU and networking capacity to a virtual p2p network, made by other people like you, that provides security and transaction processing in a trustless and permissionless settings.
+Because by installing and running Spacemesh you contribute a portion of your PC storage, CPU and networking capacity to a virtual p2p network, made by other people like you, that provides security and transaction processing in a trustless and permissionless settings.
 
 ### What is Meshcoin?
 Meshcoin (or MSH, pronounced mesh) is the underlying coin empowering the Spacemesh public network and decentralized computer. It is used for transactions, smart contracts, and validation awards.
@@ -43,28 +43,28 @@ Meshcoin (or MSH, pronounced mesh) is the underlying coin empowering the Spaceme
 You become a Spacemesh validator by running a Spacemesh node on your home desktop PC.
 
 ### Are you planning an ICO?
-Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretical sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Meshcoins to project contributors and collaborators first and to network validators via minting on the mainnet.
+Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretically sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Meshcoins to project contributors and collaborators first and to network validators via minting on the mainnet.
 
 ### Is the project funded and how much money was raised?
-The project is self-founded by its founding team and has secured additional backing of a great group of early stage tech investors who share our vision of solving some of the hard technological and economical problems involved in decentralized blockchain systems and believe that the next generation blockchain technology should be free and open source. Project funding allows us to compensate open source collaborators and contributors using Spacemesh bounties.
+The project is self-founded by its founding team and has secured the additional backing of a great group of early stage tech investors who share our vision of solving some of the hard technological and economical problems involved in decentralized blockchain systems and believe that the next generation blockchain technology should be free and open source. Project funding allows us to compensate open source collaborators and contributors using Spacemesh bounties.
 
 ### Do I need a dedicated computer to run Spacemesh at home?
-No. Spacemesh is designed to run on your standard home desktop PC in the background while it is idle or while you are using it interactively. It supports Windows, Linux and OS X operating systems. SpacemeshOS automatically scales down its disk, cpu and network usage while you are interactively interacting with your computer and scales up when it is idle.
+No. Spacemesh is designed to run on your standard home desktop PC in the background while it is idle or while you are using it interactively. It supports Windows, Linux and OS X operating systems. SpacemeshOS automatically scales down its disk, cpu and network usage while you are interacting with your computer and scales up when it is idle.
 
-### How do I join the Spacemesh network and start earning Meshcoins validation awards?
-You install the free official release of free SpacemeshOS node from our Github repository or build and run SpacemeshOS directly from source code.
+### How do I join the Spacemesh network and start earning Meshcoin validation awards?
+You install the official release of the free SpacemeshOS node from our Github repository or build and run SpacemeshOS directly from source code.
 
 ### What are the technical requirements for running Spacemesh?
 You need an Internet connected desktop PC running Linux, OS X or Windows with 350GB of disk space (SSD storage is NOT required), a modern Intel or AMD x64 CPU, a modern gaming class graphics GPU, at least 8GB RAM system memory and a constant-on Internet connection. You will also need to make your SpacemeshOS node routable on one TPC/IP port from the Internet as our p2p networking stuck do not fully support non-routable nodes yet.
 
 ### What happens after I install SpacemeshOS?
-To participate in the network, your node must go through an initial setup phase where it generates private data used in the proof of space time consensus protocol. After this one time setup phase which runs in the background, your node does not constantly perform any CPU or GPU and energy expensive hash puzzles computations and you start getting validation awards for blocks you submit to the network as part of the protocol.
+To participate in the network, your node must go through an initial setup phase, in which it generates private data used in the proof of space time consensus protocol. After this one time setup phase, which runs in the background, your node does not constantly perform any CPU or GPU and energy expensive hash puzzles computations and you start getting validation awards for blocks you submit to the network as part of the protocol.
 
 ### Is Spacemesh open source and what is the license?
 Yes, Spacemesh is 100% free open source software licensed under the MIT open source license.
 
 ### Who is building Spacemesh?
-A: A team of blockchain enthusiasts from around the world and a dedicated core development team with members which allocate their waking state brain cycles to the project.
+A: A team of blockchain enthusiasts from around the world and a dedicated core development team with members who allocate their waking state brain cycles to the project.
 
 ### How do I get in touch with the development team?
 We hang out on https://gitter.im/spacemesh-os/Lobby - come by, introduce yourself and ask any questions you may have on the project.
@@ -73,4 +73,4 @@ We hang out on https://gitter.im/spacemesh-os/Lobby - come by, introduce yoursel
 https://github.com/spacemeshos/go-spacemesh
 
 ### What is the project stage and when do you expect to launch a testnet?
-SpacemeshOS is in early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q1 2019. See [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap) and [POC1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1).
+SpacemeshOS is in the early stage of **very** active development. Our first major milestone is to launch a working testnet with support for coin transactions in Q1 2019. See [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap) and [POC1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1).
