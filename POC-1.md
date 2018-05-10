@@ -39,7 +39,7 @@
 
 # Primary Use Case
 1. Build from source or download a packaged release
-2. Start the node and use a REPL to create a new user account and perform node POST setup (Storage allocation for POST (250GB - 1TB in 250GB increments) 
+2. Start the node and use a REPL to create a new user account and perform node POST setup (Storage allocation for POST (250GB and up in 250GB increments) 
 3. Run node in the background and participate in the consensus protocol as validator
 5. Get validators coin awards according to the protocol for honest participation
 6. Obtain coins from a public faucet / tap
