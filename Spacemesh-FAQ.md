@@ -7,22 +7,22 @@ SpacemeshOS is a free, open source distributed operating system software designe
 To create a fair cryptocurrency that will become a global means of payment and a fair global infrastructure for tokenized apps, communities and economies.
 
 ### What is the main motivation behind the project?
-To create a decentralized blockchain smart contracts computer and a cryptocurrency that is formed by connecting the home PCs of people from around the world into one virtual computer without incurring massive energy waste and mining pools issues that are inherent in other blockchain computers, and provide a provably-secure and incentive-compatible smart contracts execution environment. Spacemesh OS is designed to be ASIC-resistant and in a way that doesn’t give an unfair advantage to rich parties who can afford setting up dedicated computers on the network. This is achieved by using a novel consensus protocol and optimize the software to be most effectively used on home PCs that are also used for interactive apps.
+To create a decentralized blockchain smart contracts computer and a cryptocurrency that is formed by connecting the home PCs of people from around the world into one virtual computer without incurring massive energy waste and mining pools issues that are inherent in other blockchain computers, and provide a provably-secure and incentive-compatible smart contracts execution environment. Spacemesh OS is designed to be ASIC-resistant and in a way that doesn’t give an unfair advantage to rich parties who can afford setting up dedicated computers on the network. This is achieved by using a novel consensus protocol and by optimizing the software to be most effectively used on home PCs that are also used for interactive apps.
 
 ### What is it good for?
-Provide dapp and app developers with a robust way to add value exchange and value related features to their apps at scale. Our goal is to create a truly decentralized cryptocoin that fulfills the original vision behind bitcoin to become a secure trustless store of value as well as a transactional currency with extremely low transaction fees.
+Provide dapp and app developers with a robust way to add value exchange and value related features to their apps at scale. Our goal is to create a truly decentralized cryptocoin that fulfills the original vision behind Bitcoin to become a secure trustless store of value as well as a transactional currency with extremely low transaction fees.
 
 ### How is Spacemesh different from Bitcoin?
-Spacemesh is using a consensus protocol which is substantially different than bitcoin. In Spacemesh, all honest validators get mining awards in a cooperative race-free manner and don’t need to run power hungry custom hardware to participate. The Spacemesh protocol is designed to make mining pools and dedicated custom ASIC unnecessary and unprofitable to use. Learn more about the Spacemesh consensus protocol. In addition, Spacemesh is designed to run smart contracts at scale and not just become a store of value for a new cryptocurrency.
+Spacemesh uses a consensus protocol that is substantially different than Bitcoin. In Spacemesh, all honest validators get mining awards in a cooperative race-free manner and don’t need to run power hungry custom hardware to participate. The Spacemesh protocol is designed to make mining pools and dedicated custom ASIC unnecessary and unprofitable to use. In addition, Spacemesh is designed to run smart contracts at scale and not just become a store of value for a new cryptocurrency. Learn more about the [Spacemesh consensus protocol](https://spacemesh.io/whitepaper1/).
 
 ### How is Spacemesh different from Ethereum?
-Spacemesh consensus protocol is considerably different than Ethereum and doesn’t rely on energy wasteful proof of work. Ethereum may move to a proof of stake based consensus. The Spacemesh protocol is design to solve some of the hard problems in proof of stake systems such as centralization and costless simulation issues. The Spacemesh protocol is also designed to make virtual mining pools unnecessary and unprofitable to validators.
+The Spacemesh consensus protocol is considerably different than Ethereum and doesn’t rely on energy wasteful proof of work. Ethereum may move to a proof of stake based consensus. The Spacemesh protocol is designed to solve some of the hard problems in proof of stake systems such as centralization and costless simulation issues. The Spacemesh protocol is also designed to make virtual mining pools unnecessary and unprofitable to validators.
 
-### Does the world need a yet another decentralized computer and cryptocurrency?
-Yes! we strongly believe that we can build a better decentralized computer using learnings from the issues that surfaced over years of usage of older existing protocols and networks.
+### Does the world need yet another decentralized computer and cryptocurrency?
+Yes! we strongly believe that we can build a better decentralized computer using learnings from the issues that have surfaced over years of using of older existing protocols and networks.
 
 ### How secure is Spacemesh?
-Security is one of the top project priorities. We are going to provide full security, safety, liveness and incentive compatibility proofs for all of our our protocols. We are also going to have a security bounty program with substantial awards to reported vulnerabilities.
+Security is one of the top project priorities. We are going to provide full security, safety, liveness and incentive compatibility proofs for all of our our protocols. We are also going to have a security bounty program with substantial awards for reporting vulnerabilities.
 
 ### How does Spacemesh different form new proof-of-stake blockchain projects?
 Our protocols avoid the open issues of proof of stake class of protocols by relying on proof of space time and proofs of sequential work protocols.
