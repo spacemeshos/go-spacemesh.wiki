@@ -1,6 +1,5 @@
 # Overview / Goals
-- A working implementation of the Spacemesh consensus protocol with public, permissionless participation by validators nodes.
-- A working public blockmesh testnet with native support for Meshcoin (MSG), enabling creation of new user accounts, transfer of coin between users via blockchain transactions and validators awards.
+Our main goal is to create the simplest minimalistic functional crypto currency powered by the Spacemesh protocol with no POW and to demonstrate the security, distribution / usability and scalability platform properties on a public open testnet.
 
 # Node Features
 - Native packaging for linux, windoz, os x
