@@ -20,6 +20,8 @@ Start with the following pages or check out the available wiki pages on the righ
 * [Spacemesh FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 * [POC 1 Spec](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 * [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+
+#### Dig Deeper
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
