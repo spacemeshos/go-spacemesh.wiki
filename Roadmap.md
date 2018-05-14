@@ -14,7 +14,7 @@
 - Publish protocols tech specifications
 
 ## Q3 2018
-- Publish White Paper 2 with protocols security proofs
+- Publish *White Paper 2* with protocols security proofs
 
 ## Q1 2019
 - POC 1 milestone code-complete and testnet
