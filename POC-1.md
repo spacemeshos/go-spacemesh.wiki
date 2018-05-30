@@ -25,7 +25,7 @@ Our main goal is to create the simplest, minimalistic, functional crypto currenc
 2. View full transactions history and canonical state
 
 # Network testing features
-- Setup large-scale swarm on multiple regional data centers
+- Setup large-scale swarm on multiple regional cloud data centers
 - Optimize params for the most desirable tradeoffs
 - Various attacks simulations
 - Large number of transactions simulations
@@ -44,3 +44,8 @@ Our main goal is to create the simplest, minimalistic, functional crypto currenc
 6. Get coins from a public faucet / tap
 7. Perform coin transactions with other users
 8. View account balances
+
+# Secondary Use Cases
+## Testing
+1. Find a security issue or another unexpected behavior and get bounty awards based on issue severity and impact.
+2. Participate in one of our published security bug bounties. e.g. break consensus protocol liveness or perform a successful Spacemesh coin double spend.
