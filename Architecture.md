@@ -5,7 +5,7 @@ This document provide a high-level overview of the various OS APIs, components a
 The go-spacemesh software is packaged as a cross-platform cli executable for linux, os x and windows.
 The following diagram outlines the node's main components. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for local storage. The main way to configure a node is using CLI params and flags or by modifying values in the node's config file. The node provides runtime APIs that allow interacting with the node while it is running using a local HTML5 browser app or via a cloud-facing API gateway.
 
-![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_diagram1.png)
+![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_2.png)
 
 #### ClI
 The cli supports custom OS runtime configuration via flags, params and a config file. These allow modifying the default node runtime configuration.
@@ -41,7 +41,7 @@ This component implement payment channel protocols to provide a scalable off-cha
 #### Smart Contracts VM
 This components provide the smart contracts execution environment. It is responsible for executing smart contracts and update computer state. It is used by the blockchain protocol to apply smart contract method calls included in user submitted transactions.
 
-#### Blockchain Protocol
+#### Ledger Protocol
 This component is responsible to determine the canonical computer state based on blocks in the blockmesh provided by the `Spacemesh Protocol`. The computer state includes accounts balances, transaction receipts and smart contracts state. The protocol ensures to remove conflicting transactions from blocks submitted by validators to the blockmesh. It updates the state by using the `Smart Contracts VM` to execute smart contracts state changing methods.
 
 #### Blocks Producer
