@@ -1,17 +1,17 @@
 # Overview / Goals
-Our main goal is to create the simplest minimalistic functional crypto currency powered by the Spacemesh protocol with no POW and to demonstrate the security, distribution / usability and scalability platform properties on a public open testnet.
+Our main goal is to create the simplest, minimalistic, functional crypto currency powered by the Spacemesh protocol and to demonstrate the platform's security, distribution, usability and scalability properties on a public open testnet.
 
 # Node Features
-- Native packaging for linux, windoz, os x
-- Basic node config via CLI flags or config file
+- Native packaging for linux, windoz and os x
+- Basic node config via CLI flags or a config file
 - Join the testnet and sync to the canonical state
 - Robust p2p and gossip capabilities - authentication, security and performance, peer discovery, bootstrap.
 - Spacemesh protocol 0.1
-  - POST setup phase with a GPU-optimized hashing algo
+  - POST setup phase with a GPU-optimized hashing algorithm
   - POET and NIPST supporting services
-  - Tortoise and Hare protocols implemented over blockmesh data structure - running on every node
+  - Tortoise and Hare protocols implemented over our blockmesh data structure
 - Canonical ledger from the blockmesh
-- User accounts and balances Merkle Trie as the canonical blockchain state with native support for Meshcoins (MSH)
+- User accounts and balances Merkle Trie as the canonical state with native support for Spacemesh Coin (SMC)
 - Genesis state support
 
 # Supported Transactions
