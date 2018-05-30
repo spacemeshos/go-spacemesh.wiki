@@ -34,13 +34,13 @@ Our main goal is to create the simplest, minimalistic, functional crypto currenc
 # Testnet
 - Deployed foundation bootstrap nodes
 - Deployed POET supproting service
-- Spacemesh coin tap / faucet web service - ask to transfer coins and/or tokens to an account
+- Tap (faucet) web service - request to receive Spacemesh coins to an account.
 
 # Primary Use Case
 1. Build from source or download a packaged release
 2. Start the node and use a REPL to create a new user account and perform node POST setup (Storage allocation for POST (250GB and up in 250GB increments) 
 3. Run node in the background and participate in the consensus protocol as validator
 5. Get validators coin awards according to the protocol for honest participation
-6. Obtain coins from a public faucet / tap
+6. Get coins from a public faucet / tap
 7. Perform coin transactions with other users
 8. View account balances
