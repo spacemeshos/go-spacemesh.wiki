@@ -34,7 +34,7 @@ Our main goal is to create the simplest, minimalistic, functional crypto currenc
 # Testnet
 - Deployed foundation bootstrap nodes
 - Deployed POET supproting service
-- MSC faucet web service - ask to transfer coins and/or tokens to an account
+- Spacemesh coin tap / faucet web service - ask to transfer coins and/or tokens to an account
 
 # Primary Use Case
 1. Build from source or download a packaged release
