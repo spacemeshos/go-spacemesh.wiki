@@ -26,10 +26,10 @@
 
 ----
 
-### POC 1 capabilities
+### POC 1 Features
 - [Here](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 
-### POC 2 capabilities
+### POC 2 Features
 - Bug fixes, security fixes and prep for mainnet
 - Smart contracts
 - Adjusted params for mainnet
