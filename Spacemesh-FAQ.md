@@ -36,14 +36,14 @@ Short answer: To work on stuff that matters because YOLO. Longer answer: to help
 ### Why should you install and run Spacemesh?
 Because by installing and running Spacemesh you contribute a portion of your PC storage, CPU and networking capacity to a virtual p2p network, made by other people like you, that provides security and transaction processing in a trustless and permissionless settings.
 
-### What is Meshcoin?
-Meshcoin (or MSH, pronounced mesh) is the underlying coin empowering the Spacemesh public network and decentralized computer. It is used for transactions, smart contracts, and validation awards.
+### What is Spacemesh coin?
+Spacemesh coin (or SMC, pronounced smech) is the underlying coin empowering the Spacemesh public network and decentralized computer. It is used for transactions, smart contracts, and validation awards.
 
-### How do I earn Meshcoins?
+### How do I earn Spacemesh coins?
 You become a Spacemesh validator by running a Spacemesh node on your home desktop PC.
 
 ### Are you planning an ICO?
-Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretically sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Meshcoins to project contributors and collaborators first and to network validators via minting on the mainnet.
+Not currently. We believe in building working blockchain technology which is provably secure, scalable and theoretically sound, before offering coins to the public or raising additional funds for the project. Our main goal is to allocate Spacemesh coin to project contributors and collaborators first and to network validators via minting on the mainnet.
 
 ### Is the project funded and how much money was raised?
 The project is self-founded by its founding team and has secured the additional backing of a great group of early stage tech investors who share our vision of solving some of the hard technological and economical problems involved in decentralized blockchain systems and believe that the next generation blockchain technology should be free and open source. Project funding allows us to compensate open source collaborators and contributors using Spacemesh bounties.
@@ -51,7 +51,7 @@ The project is self-founded by its founding team and has secured the additional 
 ### Do I need a dedicated computer to run Spacemesh at home?
 No. Spacemesh is designed to run on your standard home desktop PC in the background while it is idle or while you are using it interactively. It supports Windows, Linux and OS X operating systems. SpacemeshOS automatically scales down its disk, cpu and network usage while you are interacting with your computer and scales up when it is idle.
 
-### How do I join the Spacemesh network and start earning Meshcoin validation awards?
+### How do I join the Spacemesh network and start earning Spacemesh Coin validation awards?
 You install the official release of the free SpacemeshOS node from our Github repository or build and run SpacemeshOS directly from source code.
 
 ### What are the technical requirements for running Spacemesh?
