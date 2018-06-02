@@ -23,6 +23,8 @@
 ## Q3 2019
 - POC 2 milestone code-complete and mainnet
 - Packaged node software for all major platforms running on mainnet
+- *Caveat*: we are only going to launch a mainnet supporting the Spacemesh Coin cryptocurrency once we have obtained a high-degree of confidence in the security of our platform. This means both full published theoretical proofs for all of the protocols and the security of the Spacemesh node implementation.
+
 
 ----
 
