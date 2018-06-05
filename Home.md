@@ -14,16 +14,20 @@
 </p>
 
 ## Welcome to the go-spacemesh wiki!
-Start with the following pages or check out the available wiki pages on the right.
+Start with the following pages or check out all the available wiki pages on the right.
 
 ### Getting Started
-* [Spacemesh FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
-* [POC 1 Spec](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
-* [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+* [Project Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+* [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 
-#### Dig Deeper
-* [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
-* [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
-* [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
+### Dev Guides
+* [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
-* [Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
+* [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
+* [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
+* [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
+
+### Product Specifications
+* [POC 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
+* [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
+* [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
