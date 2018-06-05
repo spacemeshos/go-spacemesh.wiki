@@ -27,7 +27,7 @@ Start with the following pages or check out all the available wiki pages in the 
 * [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
 * [P2P Networking](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
-* [Node Tech Nodes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
+* [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
 
 ### Product Specifications
