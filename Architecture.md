@@ -16,19 +16,17 @@ Users interact with a running node instance, and receive information about the n
 - **Spacemesh UI Desktop App**
 A cross-platform electron based desktop app that provides native packaging for the HTML5 App.
 
-- **Wallet**. The wallet component allows users to create and to manage standard BIP32/BIP39 HD wallets and to execute coin transfer and smart contract transactions. The wallet is using the grpc or the http/json server to communicate with a node instance.
+- **Wallet**. The wallet component allows users to create and to manage standard BIP32/BIP39 HD wallets and to execute coin transfer and smart contract transactions. The wallet is using the grpc or the http-json server to communicate with a node instance.
 
 - **Dashboard**. The dashboard component displays node runtime information and allows the user to provide supported runtime configurations that do not require restarting a node and initiate a node restart.
 
 #### CLI REPL
-Users may start another node instance in REPL mode that is attached to a locally running node instance. In this mode, the node provides a REPL to intarct with the running node instance.
-
-#### Node CLI
-The node cli supports an optional custom runtime configuration via flags, params. On first run, the user will be guided through the steps of creating a new node via an interactive CLI wizard.
+Users may start another node instance in REPL mode that is attached to a locally running node instance. In this mode, the node provides a REPL to interact with the running node instance.
 
 #### Cloud API Gateway
 The gateway provides OS service to remote clients using the http-json API. A cloud gateway provides an Internet facing API to the Spacemesh platform. Using a deployed gateway, remote clients can read the computer state and submit signed transactions to the network.
 
+## Node Components
 
 #### gRPC Server
 An http2/gRPC end-point implementing the Spacemesh API. The API is used by the local HTML5 app and can be used by other types of local front-ends to interact with a running node.
@@ -36,10 +34,11 @@ An http2/gRPC end-point implementing the Spacemesh API. The API is used by the l
 #### http-json Server
 An http-json end-point implementing the Spacemesh API. Allows clients that can access http-json web services to interact with a running node instance.
 
-
+#### Node-cli
+The node cli is responsible for receiving command line arguments from the user and for outputting critical node status information to the user. On first run, the node cli is used to create the node's POST commitment using a CLI interactive wizard.
 
 ### The Spacemesh API
-OS Services are provided the endpoint servers (http-json, gRPC, CLI) via one well-defined api. The API is implemented in an integration / business logic layer that uses the various OS services to implement API functionality.
+OS Services are provided the endpoint servers (http-json, gRPC, CLI) exclusively via one well-defined api. The API is implemented in an integration / business logic layer that uses the various OS services to implement API functionality.
 
 
 #### Security Notes
