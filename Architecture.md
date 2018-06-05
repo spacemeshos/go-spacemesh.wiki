@@ -1,5 +1,5 @@
 # Node Software Architecture
-This document provide a high-level overview of the various OS APIs, components and protocols.
+This document provides a high-level overview of the various OS APIs, components and protocols.
 
 ## Spacemesh Node
 The go-spacemesh software is packaged as a cross-platform cli executable for linux, os x and windows.
