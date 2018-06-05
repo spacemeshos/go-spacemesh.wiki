@@ -10,11 +10,25 @@ The following diagram outlines the node's main components and layers. The softwa
 ####  Node Configuration
 Users configure the node's behavior on startup by using CLI argument and flags, by setting values in the node's default config file or by specifying a path to a custom config file. The node has a default config file with default values. These values may be overridden by CLI flags or by a custom config file.
 
-#### Node Clients
-Users interact with a running node instance, and receive information about the node runtime status by using a local HTML5 app. The app can run in a web browser or in the `Spacemesh UI desktop App`. The HTML5 app provides a basic Spacemesh wallet and node status dashboard. Alternatively, users may start another node instance in REPL mode that is attached to a locally running node instance. Clients running on another computer by remotely connecting to a node via its grpc or http-json servers.
+#### Spacemesh UI
+Users interact with a running node instance, and receive information about the node runtime status using the `Spacemesh UI App`. The app can run in a web browser or natively on any major OS using the  `Spacemesh UI desktop App`. The Spacemesh UI provides a basic Spacemesh wallet and a dashboard.
+
+- **Spacemesh UI Desktop App**
+A cross-platform electron based desktop app that provides native packaging for the HTML5 App.
+
+- **Wallet**. The wallet component allows users to create and to manage standard BIP32/BIP39 HD wallets and to execute coin transfer and smart contract transactions. The wallet is using the grpc or the http/json server to communicate with a node instance.
+
+- **Dashboard**. The dashboard component displays node runtime information and allows the user to provide supported runtime configurations that do not require restarting a node and initiate a node restart.
+
+#### CLI REPL
+Users may start another node instance in REPL mode that is attached to a locally running node instance. In this mode, the node provides a REPL to intarct with the running node instance.
 
 #### Node CLI
 The node cli supports an optional custom runtime configuration via flags, params. On first run, the user will be guided through the steps of creating a new node via an interactive CLI wizard.
+
+#### Cloud API Gateway
+The gateway provides OS service to remote clients using the http-json API. A cloud gateway provides an Internet facing API to the Spacemesh platform. Using a deployed gateway, remote clients can read the computer state and submit signed transactions to the network.
+
 
 #### gRPC Server
 An http2/gRPC end-point implementing the Spacemesh API. The API is used by the local HTML5 app and can be used by other types of local front-ends to interact with a running node.
@@ -22,17 +36,11 @@ An http2/gRPC end-point implementing the Spacemesh API. The API is used by the l
 #### http-json Server
 An http-json end-point implementing the Spacemesh API. Allows clients that can access http-json web services to interact with a running node instance.
 
+
+
 ### The Spacemesh API
 OS Services are provided the endpoint servers (http-json, gRPC, CLI) via one well-defined api. The API is implemented in an integration / business logic layer that uses the various OS services to implement API functionality.
 
-#### Wallet App
-The wallet app allows users to create and to manage standard BIP32/BIP39 HD wallets and to execute coin transfer and smart contract transactions. The app is using the grpc or the http/json server to communicate with a node instance.
-
-#### Dashboard App
-The dashboard app displays node runtime information and allows the user to provide supported runtime configurations that do not require restarting a node and initiate a node restart.
-
-#### Cloud API Gateway
-The gateway provides OS service to remote clients using the http-json API. A cloud gateway provides an Internet facing API to the Spacemesh platform. Using a deployed gateway, remote clients can read the computer state and submit signed transactions to the network.
 
 #### Security Notes
 - Users need to provide to the node the public account id for validation award (coinbase). This can be done by using the config file or via command line arguments.
