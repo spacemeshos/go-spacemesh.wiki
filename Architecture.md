@@ -3,15 +3,15 @@ This document provides a high-level overview of the various OS APIs, components 
 
 ## Spacemesh Node
 The go-spacemesh software is packaged as a cross-platform cli executable for linux, os X and Windows.
-The following diagram outlines the node's main components. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for local storage.
+The following diagram outlines the node's main components and layers. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for accessing local storage.
 
 ![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_4.png)
 
 ####  Node Configuration
-Users configure a node behavior on startup by using CLI argument and flags, by setting values in the node's default config file or by specifying a path to a custom config file.
+Users configure the node's behavior on startup by using CLI argument and flags, by setting values in the node's default config file or by specifying a path to a custom config file. The node has a default config file with default values. These values may be overridden by CLI flags or by a custom config file.
 
 #### Node Clients
-Users interact with a running node instance, and receive information about the node runtime status, using a local HTML5 app running in a web browser or in the Spacemesh UI desktop App. The HTML5 app provides a basic Spacemesh wallet and node status dashboard. Alternatively they may start another node instance in REPL mode that is attached to another running node instance. Clients may run on another computer by remotely connecting to a node via its grpc or http-json servers.
+Users interact with a running node instance, and receive information about the node runtime status by using a local HTML5 app. The app can run in a web browser or in the `Spacemesh UI desktop App`. The HTML5 app provides a basic Spacemesh wallet and node status dashboard. Alternatively, users may start another node instance in REPL mode that is attached to a locally running node instance. Clients running on another computer by remotely connecting to a node via its grpc or http-json servers.
 
 #### Node CLI
 The node cli supports an optional custom runtime configuration via flags, params. On first run, the user will be guided through the steps of creating a new node via an interactive CLI wizard.
@@ -33,6 +33,12 @@ The dashboard app displays node runtime information and allows the user to provi
 
 #### Cloud API Gateway
 The gateway provides OS service to remote clients using the http-json API. A cloud gateway provides an Internet facing API to the Spacemesh platform. Using a deployed gateway, remote clients can read the computer state and submit signed transactions to the network.
+
+#### Security Notes
+- Users need to provide to the node the public account id for validation award (coinbase). This can be done by using the config file or via command line arguments.
+- Nodes should be Internet routable over their advertised main TCP/IP address.
+- Node grpc server and http-json server should not be Internet routable.
+- Node grpc and http-json server do not provide a method to perform transactions that do not include the initiator signature. It is the responsibility of wallet apps to sign transactions on behalf of users and use the node servers to submit transactions to the platform. This design ensures that even if the node's grpc and/or http-json are Internet accessible, then an attacker will not be able to execute transactions on behalf of the user.
 
 ### OS Services
 The OS Services implement the OS API using the various OS components. It is an integration layer where functionality is implemented using internal components and APIs.
