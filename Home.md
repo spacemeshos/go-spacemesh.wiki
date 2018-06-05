@@ -14,7 +14,7 @@
 </p>
 
 ## Welcome to the go-spacemesh wiki!
-Start with the following pages or check out all the available wiki pages on the right.
+Start with the following pages or check out all the available wiki pages in the module on the right.
 
 ### Getting Started
 * [Project Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
@@ -23,11 +23,16 @@ Start with the following pages or check out all the available wiki pages on the 
 ### Dev Guides
 * [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
-* [P2P](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 * [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
+* [P2P Networking](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
+* [Node Tech Nodes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
+* [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
 
 ### Product Specifications
 * [POC 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
+* [POST](https://github.com/spacemeshos/go-spacemesh/tree/develop/post)
+
+[feedback / comments / suggestions](mailto:devteam@spacemesh.io)
