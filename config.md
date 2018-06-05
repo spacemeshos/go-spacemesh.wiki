@@ -7,6 +7,5 @@
 - App shell supports flags and commands. Flags override default config values. Commands execute any code module that might modify config values.
 - Params are non-configurable hard-coded consts. Ideally all params should become configurable configs.
 - Commands are specified as app args
-- It is important to separate modiles flags, params and commands
+- It is important to separate flags, params and commands
 - Each major new module should implement its own flags, params, and cli commands - see node for a ref impl.
-

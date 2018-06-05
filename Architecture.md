@@ -1,11 +1,11 @@
 # Node Software Architecture
 This document provide a high-level overview of the various OS APIs, components and protocols.
- 
+
 ## Spacemesh Node
 The go-spacemesh software is packaged as a cross-platform cli executable for linux, os x and windows.
 The following diagram outlines the node's main components. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for local storage. The main way to configure a node is using CLI params and flags or by modifying values in the node's config file. The node provides runtime APIs that allow interacting with the node while it is running using a local HTML5 browser app or via a cloud-facing API gateway.
 
-![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_2.png)
+![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_4.png)
 
 #### ClI
 The cli supports custom OS runtime configuration via flags, params and a config file. These allow modifying the default node runtime configuration.
