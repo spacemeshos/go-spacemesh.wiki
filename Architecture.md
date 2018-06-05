@@ -2,32 +2,37 @@
 This document provides a high-level overview of the various OS APIs, components and protocols.
 
 ## Spacemesh Node
-The go-spacemesh software is packaged as a cross-platform cli executable for linux, os x and windows.
-The following diagram outlines the node's main components. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for local storage. The main way to configure a node is using CLI params and flags or by modifying values in the node's config file. The node provides runtime APIs that allow interacting with the node while it is running using a local HTML5 browser app or via a cloud-facing API gateway.
+The go-spacemesh software is packaged as a cross-platform cli executable for linux, os X and Windows.
+The following diagram outlines the node's main components. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for local storage.
 
 ![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_4.png)
 
-#### ClI
-The cli supports custom OS runtime configuration via flags, params and a config file. These allow modifying the default node runtime configuration.
-On first run, starting up the node cli app will guide the user through the steps for creating a new validator account and for starting the POST setup phase.
+####  Node Configuration
+Users configure a node behavior on startup by using CLI argument and flags, by setting values in the node's default config file or by specifying a path to a custom config file.
 
-### OS APIs
-The OS is providing its services to clients via a 2 main apis - gRPC and http-json. These APIs are designed to execute commands, transactions, read accounts data and coin balances and read smart contracts state.
+#### Node Clients
+Users interact with a running node instance, and receive information about the node runtime status, using a local HTML5 app running in a web browser or in the Spacemesh UI desktop App. The HTML5 app provides a basic Spacemesh wallet and node status dashboard. Alternatively they may start another node instance in REPL mode that is attached to another running node instance. Clients may run on another computer by remotely connecting to a node via its grpc or http-json servers.
 
-#### gRPC API
-An http2/gRPC end-point implementing the OS API. The API is used by the local HTML5 app and can be used by other types of local front-ends to interact with a running node.
+#### Node CLI
+The node cli supports an optional custom runtime configuration via flags, params. On first run, the user will be guided through the steps of creating a new node via an interactive CLI wizard.
 
-#### http-json API
-An http-json end-point implementing the OS API. Allows clients that can access http-json web services to interact with a running node.
+#### gRPC Server
+An http2/gRPC end-point implementing the Spacemesh API. The API is used by the local HTML5 app and can be used by other types of local front-ends to interact with a running node.
 
-### OS APIs Clients
-The OS is designed to be used by various local clients - clients running on the same host OS. OS APIs are not exposed to remote network connections.
+#### http-json Server
+An http-json end-point implementing the Spacemesh API. Allows clients that can access http-json web services to interact with a running node instance.
 
-#### HTML5 App
-The html5 app is designed to provide a browser-based interface to the OS. It uses the http-json API endpoint to communicate with the OS. It is designed as a front-end only component.
+### The Spacemesh API
+OS Services are provided the endpoint servers (http-json, gRPC, CLI) via one well-defined api. The API is implemented in an integration / business logic layer that uses the various OS services to implement API functionality.
+
+#### Wallet App
+The wallet app allows users to create and to manage standard BIP32/BIP39 HD wallets and to execute coin transfer and smart contract transactions. The app is using the grpc or the http/json server to communicate with a node instance.
+
+#### Dashboard App
+The dashboard app displays node runtime information and allows the user to provide supported runtime configurations that do not require restarting a node and initiate a node restart.
 
 #### Cloud API Gateway
-The gateway provides OS service to remote clients using the http-json API spec. A cloud gateway provides an Internet facing API to the platform. Using a deployed gateway, remote clients can read the computer state and submit signed transactions to the network.
+The gateway provides OS service to remote clients using the http-json API. A cloud gateway provides an Internet facing API to the Spacemesh platform. Using a deployed gateway, remote clients can read the computer state and submit signed transactions to the network.
 
 ### OS Services
 The OS Services implement the OS API using the various OS components. It is an integration layer where functionality is implemented using internal components and APIs.
