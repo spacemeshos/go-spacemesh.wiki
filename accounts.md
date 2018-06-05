@@ -1,6 +1,9 @@
 ### Working with User Accounts
+
+*note - this section is deprecated and is going to be updated soon*
+
 - Basic stuff for working with accounts (create, review, unlock)
-- Unlock account method - caller must provide account passphrase of an account that is in the node's local data file. Session will unlock local account for transaction signing purposes. 
+- Unlock account method - caller must provide account passphrase of an account that is in the node's local data file. Session will unlock local account for transaction signing purposes.
 - All methods that require account signature can sign on behalf of that account.
 - Methods that require account signature will have a version that supports accepting an account signature of the transaction data. This allows nodes to execute such methods without access to the account private key.
 
@@ -12,7 +15,7 @@
 ##### Account data file format
 
 We are using `scrypt` to derive a strong key from users passphrases which may be weak passwords.
-Json is used as the file format instead of a binary opaque format to make the account data somewhat human readable and to allow users to view backedup account files.
+Json is used as the file format instead of a binary opaque format to make the account data somewhat human readable and to allow users to view backed-up account files.
 
 
 ```json

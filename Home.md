@@ -22,6 +22,7 @@ Start with the following pages or check out all the available wiki pages in the 
 
 ### Dev Guides
 * [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
+* [Coding](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
 * [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
