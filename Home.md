@@ -30,7 +30,7 @@ Start with the following pages or check out all the available wiki pages in the 
 * [P2P Networking](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
 * [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
-
+* [Working with dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
 ### Product Specifications
 * [POC 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
