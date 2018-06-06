@@ -41,6 +41,9 @@ Detailed product requirements - WIP and under heavy active development.
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
 * [POST](https://github.com/spacemeshos/go-spacemesh/tree/develop/post)
+* [Wallet](https://github.com/spacemeshos/go-spacemesh/wiki/wallet)
+* [Dashboard](https://github.com/spacemeshos/go-spacemesh/wiki/dashboard)
+* [Spacemesh UI](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-ui)
 
 ---
 
