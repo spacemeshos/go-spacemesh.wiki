@@ -18,7 +18,7 @@
 * [DHT Tech Notes](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/dht/readme.md)
 * [Merkle-dag Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/merkle)
 
-### Product Specifications
+### Product Specs
 * [POC 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
