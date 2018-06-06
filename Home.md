@@ -47,6 +47,7 @@ Detailed product requirements - WIP and under heavy active development.
 * [Dashboard](https://github.com/spacemeshos/go-spacemesh/wiki/dashboard)
 * [Spacemesh UI](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-ui)
 * [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api)
+[Tap](https://github.com/spacemeshos/go-spacemesh/wiki/tap)
 ---
 
 [feedback / comments / suggestions](mailto:devteam@spacemesh.io)
