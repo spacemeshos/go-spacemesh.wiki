@@ -23,7 +23,7 @@ Start with the following pages or check out all the available wiki pages in the 
 * [POC 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 
 ### Dev Guides
-Spacmesh development guides for contributors.
+Spacemesh development guides for contributors and collaborators.
 * [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
 * [Coding](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 * [Design](https://github.com/spacemeshos/go-spacemesh/wiki/design)
@@ -36,10 +36,12 @@ Spacmesh development guides for contributors.
 * [Working with dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
 
 ### Product Specs
-Detailed product requirements - WIP and under heavy active development. More specs will be shared here.
+Detailed product requirements - WIP and under heavy active development.
 * [POC 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
 * [POST](https://github.com/spacemeshos/go-spacemesh/tree/develop/post)
+
+---
 
 [feedback / comments / suggestions](mailto:devteam@spacemesh.io)
