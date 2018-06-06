@@ -31,12 +31,12 @@ Spacemesh development guides for contributors and collaborators.
 * [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
 * [P2P Networking](https://github.com/spacemeshos/go-spacemesh/wiki/p2p2)
-* [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
 * [Working with dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
-* [POST](https://github.com/spacemeshos/go-spacemesh/tree/develop/post)
-* [DHT](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/dht/readme.md)
-* [Merkle-dag](https://github.com/spacemeshos/go-spacemesh/tree/develop/merkle)
+* [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
+* [POST Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/post)
+* [DHT Tech Notes](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/dht/readme.md)
+* [Merkle-dag Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/merkle)
 
 ### Product Specs
 Detailed product requirements - WIP and under heavy active development.
@@ -46,7 +46,7 @@ Detailed product requirements - WIP and under heavy active development.
 * [Wallet](https://github.com/spacemeshos/go-spacemesh/wiki/wallet)
 * [Dashboard](https://github.com/spacemeshos/go-spacemesh/wiki/dashboard)
 * [Spacemesh UI](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-ui)
-
+* [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api)
 ---
 
 [feedback / comments / suggestions](mailto:devteam@spacemesh.io)
