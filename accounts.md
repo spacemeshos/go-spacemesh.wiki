@@ -2,21 +2,20 @@
 
 A Spacemesh user account is a `secp256k1` key pair. The account id and address is its base58-encoded public key. It is the user's responsibility to secure his or her private account key.
 
-Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`. The wallet app enables users to create and use standard crypto `HD Wallets`. The go-spacemesh node itself does not have access to user account private keys. Supporting `HD Wallet` standards such as BIP32 and BIP39 will allow hardware key providers to easily add support to Spacemesh Coins.
+Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`. The wallet app enables users to create and use standard crypto `HD Wallets`. The go-spacemesh node itself does not have access to user account private keys. Supporting `HD Wallet` standards such as [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) and [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) will allow hardware key providers to easily add support to Spacemesh Coins.
 
 ## Account Creation and security
 - We follow the BIP39 Mnemonic seed creation pattern for a BIP32 HD wallet.
 - A locally generated random seed creates a random 12 words seed that the user needs to print and backup as a paper wallet.
-- User chooses a `passphrase` to encrypt the mnemonic seed on storage. We use `scrypt` to encrypt the mnemonic seed with the user's passphrase.
+- We'd like to follow [BIP38](https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki) for passphrase-protecting the seed using scrypt.
 - The seed generates an HD wallet with several Spacemesh coin accounts.
 - The default user account is the first Spacemesh coin account in the generated HD wallet.
-- User is responsible to save his passphrase in a password manager, to backup his wallet seed in a safe storage space. User is able to restore his HD wallet and associated Spacemesh user accounts with the seed.
+- User is responsible for saving his passphrase in a password manager, to backup his wallet seed in a safe storage space. User is able to restore his HD wallet and associated Spacemesh user accounts with the seed.
 
-## Validation Awards
+## Spacemesh Validation Awards
 - The go-spacemesh p2p node has no access to user accounts private keys.
 - Users configure their node software `coin-base account` by providing a user account public key via the node config file or runtime cli flags.
 - Node validation awards are assigned to the `coin-base account` by the Spacemesh protocol.
-
 
 ## Signing Transactions
 - To sign transactions (and to execute smart contract methods) users use the wallet app.
@@ -33,9 +32,10 @@ Users work with accounts in the `wallet app` which is part of the `Spacemesh UI 
 - File name is `{user-base58-account-id}.json`
 
 ##### Account data file format
-- We are using `scrypt` to derive a strong key from user's passphrase which may be weak passwords.
-- Json is used as the file format instead of a binary opaque format to make the account data semi human readable and to allow users to view backed-up account files.
-- The encrypted string is the mnemonic HD wallet seed.
+- We are using `scrypt` to derive a strong key from user's passphrase which may be weak passwords
+- TODO: make this BIP38 compatible
+- Json is used as the file format instead of a binary opaque format to make the account data semi human readable and to allow users to view backed-up account files
+- The encrypted string is the mnemonic HD wallet seed
 
 ```json
 {
@@ -76,7 +76,7 @@ Refs
 - Users who lose access to the passphrase may restore their HD wallets from the paper seed backup
 
 ##### Account passphrase
-- User provided.
-- Not persisted in the key store file.
-- Users are recommend to generate these using a strong random password generator such as 1-password.
-- To access an account private key, user must provide: (passphrase, salt, kdfparams params, cypher init vector). Passphrase is something user has to remember/know, the other params are something user has to have - a key file.
+- User provided
+- Not persisted in the key store file
+- Users are recommend to generate these using a strong random password generator such as 1-password
+- To access an account private key, user must provide: (passphrase, salt, kdfparams params, cypher init vector). Passphrase is something user has to remember/know, the other params are something user has to have - a key file

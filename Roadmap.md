@@ -1,15 +1,15 @@
 ## Q4 2017
 - Go-spacemesh App scaffolding
 - Core p2p protocol
-- Core data structures 
+- Core data structures
 - Initial project specs
 - Support for accounts
 - Node gRPC and json-httop API
 
 ## Q1 2018
-- Core p2p and node capabilities 
+- Core p2p and node capabilities
 
-## Q2 2018 
+## Q2 2018
 - Publish Project Technical White Paper 1
 - Publish protocols tech specifications
 
@@ -33,6 +33,6 @@
 
 ### POC 2 Features
 - Bug fixes, security fixes and prep for mainnet
-- Smart contracts
+- Smart contracts - toolchain, dev workflow, execution and wallet integration
 - Adjusted params for mainnet
 - Wallet / UI
