@@ -5,7 +5,7 @@
 - This is a list of partly or fully implemented features.
 
 ### App Shell Implemented Features
-Features we have a basic 1st pass implementation for:
+Features we have a basic implementation:
 - Initial project packages structure and entry points (app, node, grpcApi, etc...)
 - A cli app shell with flags and commands
 - Grpc and json-http api servers with config and decent tests

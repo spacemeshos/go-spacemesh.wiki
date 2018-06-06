@@ -1,22 +1,41 @@
-### Working with User Accounts
+## User Accounts
 
-*note - this section is deprecated and is going to be updated soon*
+A Spacemesh user account is a `secp256k1` key pair. The account id and address is its base58-encoded public key. It is the user's responsibility to secure his or her private account key.
 
-- Basic stuff for working with accounts (create, review, unlock)
-- Unlock account method - caller must provide account passphrase of an account that is in the node's local data file. Session will unlock local account for transaction signing purposes.
-- All methods that require account signature can sign on behalf of that account.
-- Methods that require account signature will have a version that supports accepting an account signature of the transaction data. This allows nodes to execute such methods without access to the account private key.
+Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`. The wallet app enables users to create and use standard crypto `HD Wallets`. The go-spacemesh node itself does not have access to user account private keys. Supporting `HD Wallet` standards such as BIP32 and BIP39 will allow hardware key providers to easily add support to Spacemesh Coins.
+
+## Account Creation and security
+- We follow the BIP39 Mnemonic seed creation pattern for a BIP32 HD wallet.
+- A locally generated random seed creates a random 12 words seed that the user needs to print and backup as a paper wallet.
+- User chooses a `passphrase` to encrypt the mnemonic seed on storage. We use `scrypt` to encrypt the mnemonic seed with the user's passphrase.
+- The seed generates an HD wallet with several Spacemesh coin accounts.
+- The default user account is the first Spacemesh coin account in the generated HD wallet.
+- User is responsible to save his passphrase in a password manager, to backup his wallet seed in a safe storage space. User is able to restore his HD wallet and associated Spacemesh user accounts with the seed.
+
+## Validation Awards
+- The go-spacemesh p2p node has no access to user accounts private keys.
+- Users configure their node software `coin-base account` by providing a user account public key via the node config file or runtime cli flags.
+- Node validation awards are assigned to the `coin-base account` by the Spacemesh protocol.
+
+
+## Signing Transactions
+- To sign transactions (and to execute smart contract methods) users use the wallet app.
+- The wallet app communicates with the node using the node's `Spacemesh API` endpoints (grpc or http-json servers)
+- Alternatively, a wallet app may be configured to work with a remote `Spacemesh http gateway` which also implements the `Spacemesh API`
+- The `Spacemesh API` include methods to submit signed user transactions.
+
 
 ## Account Data File Spec
 
 ##### Account Key File (stored at rest)
-- User account private key should be stored encrypted with the user's passphrase on disk and salted. This provides some security against attackers which gain access to the key store file. The passphrase should only be stored in the user's password wallet (ideally both on his PC and at least 1 mobile device). Users are encouraged to backup their account's key store files. Each file has data about 1 account. File name should be `{user base58 account id}.json`
+- User account's mnemonic seed should be stored encrypted with the user's passphrase on disk and salted. This provides some security against attackers which gain access to the key data file.
+- The passphrase should only be stored in the user's password wallet (ideally both on his PC and at least one mobile device).
+- File name is `{user-base58-account-id}.json`
 
 ##### Account data file format
-
-We are using `scrypt` to derive a strong key from users passphrases which may be weak passwords.
-Json is used as the file format instead of a binary opaque format to make the account data somewhat human readable and to allow users to view backed-up account files.
-
+- We are using `scrypt` to derive a strong key from user's passphrase which may be weak passwords.
+- Json is used as the file format instead of a binary opaque format to make the account data semi human readable and to allow users to view backed-up account files.
+- The encrypted string is the mnemonic HD wallet seed.
 
 ```json
 {
@@ -39,8 +58,7 @@ Json is used as the file format instead of a binary opaque format to make the ac
 ```
 
 ###### Strings encoding
-We use base58 for account public key as the canonical encodding but other data is hex encoded.
-
+- We use base58 for account public key as the canonical encoding but other data is hex encoded.
 - publicKey - base58 - also the account id
 - cipherText - hex
 - cipherV - hex
@@ -52,15 +70,13 @@ Refs
 - https://github.com/ethereum/go-ethereum/wiki/Passphrase-protected-key-store-spec
 - https://github.com/Gustav-Simonsson/go-ethereum/blob/improve_key_store_crypto/crypto/key_store_passphrase.go#L29
 
-- Technically, public key can be derived from the private key but it is useful to store them in the key store file so users can see to which accounts they have private keys for by looking at the content of the file. The file name will also be `{account-id-str}.json` to make it easy to backup keys for each account.
+- Technically, a `secp256k1` public key can be derived from the private key, but it is useful to store the public key in the key store file so users can see to which accounts they have private keys for by looking at the content of the file. The file name will also be `{account-id-str}.json` to make it easy to backup keys for user hd wallets.
 
-- Users must maintain both their passphrase as well as a backup of the account data file. Without both they lose access to their account. They are encouraged to backup both to a secure password vault on at least 2 devices.
+- To restore an HD wallet from a key fike, user must retain the passphrase.
+- Users who lose access to the passphrase may restore their HD wallets from the paper seed backup
 
 ##### Account passphrase
-User provided. Not persisted in the key store file. Users are recommend to generate these using a strong random password generator such as 1-password. We'd like to avoid having users deal with a 12-phrase nemonic and a passphrase. The node software should also support strong random password generation option to minimize the number of weak user-generated passwords (a common thing).
-
-- To access an account private key, user must provide: (passphrase, salt, kdfparams params, cypher init vector). Passphrase is something user has to remember / know, the other params are something user has to have - a keystore file.
-
-##### Unlocking an account
-- Enable node to have access to the account's private key (and sign messages / transactions with it) while it is running. Needed for validation as well.
-- Alternative is to provide passphrase as param to submit a tx or to submit a signed transaction via the api.
+- User provided.
+- Not persisted in the key store file.
+- Users are recommend to generate these using a strong random password generator such as 1-password.
+- To access an account private key, user must provide: (passphrase, salt, kdfparams params, cypher init vector). Passphrase is something user has to remember/know, the other params are something user has to have - a key file.
