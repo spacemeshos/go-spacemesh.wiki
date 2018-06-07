@@ -9,7 +9,7 @@ Our main goal is to create a simple, minimalistic, functional crypto currency po
 5. Earn validators coin awards according to the protocol for honest participation
 6. Get Spacemesh coins from the `Spacemesh Tap` (faucet)
 7. Transfer Spacemesh coin to any account
-8. View onchain account balances
+8. View onchain Spacemesh account balances
 
 # Secondary User Stories
 ## Testing Scenarios
@@ -27,22 +27,24 @@ Our main goal is to create a simple, minimalistic, functional crypto currency po
 - Genesis state support for network bootstrapping
 
 ## Supported Transactions
-1. Create a new account (in wallet app)
-2. Transfer coins between any two accounts (transactions signed in wallet app)
-3. Validators coin compensation for honest participation in layers consensus (award by the protocol inside the node app)
+Transactions are signed by user in the wallet app
+1. Transfer coins between any two accounts. On-chain accounts should be created on demand on first transaction to an account.
 
-## Supported API methods
-1. Read account onchain meta-data and balance
-2. View full transactions history and canonical distributed state
+## Spacemesh API methods
+1. Read canonical account onchain meta-data and balance
+2. Access transactions history log
+3. Get current layer number, number of blocks and transactions.
 
 ## Network testing highlights
+Part of the goals of the testnet is to perform various tests required to finalize the platform for a mainent release.
 - Setup a large-scale swarm on multiple regional cloud data centers
 - Optimize protocol params for the most desirable tradeoffs
 - Simulate various attack vectors
 - Simulate large number of user transactions
 - Validate resistance to double spending and ddos attacks
 
-## Testnet
-- Deployed foundation bootstrap nodes
-- Deployed POET supporting web service
-- Tap (faucet) request to receive Spacemesh coins to an account via a gitter chat channel
+## Testnet Cloud Services
+The testnet should include the following deployed services
+- Foundation bootstrap nodes
+- POET supporting web service with some redundancy
+- Gitter chat channel Tap (faucet)
