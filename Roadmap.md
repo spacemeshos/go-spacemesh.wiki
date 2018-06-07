@@ -20,6 +20,9 @@
 - POC 1 milestone code-complete and testnet
 - Packaged node software for all major platforms running on testnet
 
+## Q2 2019
+- Smart contracts code complete and testing on testnet
+
 ## Q3 2019
 - POC 2 milestone code-complete and mainnet
 - Packaged node software for all major platforms running on mainnet
