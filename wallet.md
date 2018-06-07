@@ -61,12 +61,18 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 - Show a list of all transactions performed by a user
 - Provide button for copying public account address to the clipboard
 
+### Terminology
+- `Wallet App` - the Spacemesh Wallet app
+- `Spacemesh Wallet` - A BIP32 HW Wallet. The `Wallet App` manages access to one ore more wallets. Typical users will only need to use one wallet. Advanced users may require access to additional HW wallets. Each HW Wallet is protected by a passphrase and is recoverable from a Mnemonic passphrase.
+- `Spacemesh Account` - specified by a unique indexed key pair in BIP44 account id, and not identical to `BIP32 accounts`. Each `BIP32 account` contains one ore more `Spacemesh Accounts`.
+
 ### BIP44 conventions
 
 ```
 m / 44 / [SM_COIN_TYPE] / account / 0 / address_index
 ```
 
+- default value for account is 0. Non-0 account ids is an advanced feature.
 - The default address for a new account is the address in index 0
 
 ### More Info
