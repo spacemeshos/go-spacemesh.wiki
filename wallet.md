@@ -36,7 +36,11 @@ Design notes:
 3. Generate a mnemonic seed from secure local RNG and display to user (English only or support multiple languages)
 4. Prompt user to write down the seed and consider prompting for confirmation. e.g. user needs to type 'I wrote it down'.
 5. Display HD Wallet main Spacemesh account to user and instruct him to use it as coinbase in his node.
-6. Save account public ID to storage as default wallet user account.
+6. Save key-pair index to storage as default wallet user account (allows user to switch accounts by picking new pairs from the HD Wallet)
+
+Notes
+- Optional - Name Wallet (My Spacemesh Wallet)
+- Optional - Name Account (My Spacemesh User Account)
 
 ### On-going use - startup flow
 Condition: HD wallet and default user account loaded from local wallet store. Otherwise, start the first time user experience flow.
