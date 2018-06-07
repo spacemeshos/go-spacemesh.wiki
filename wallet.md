@@ -80,11 +80,10 @@ m / 44 / [SM_COIN_TYPE] / account / 0 / address_index
 - The default address for a new account is the address in index 0
 
 ### More Info
-
 - BIP39 Mnemonic code for generating deterministic keys. Read more at the official BIP39 spec
-
 - BIP32 Hierarchical Deterministic Wallets. Read more at the official BIP32 spec
-
 - See the demo at bip32.org
-
 - BIP44 Multi-Account Hierarchy for Deterministic Wallets. Read more at the official BIP44 spec
+
+## QR Codes Support
+- Research libs to generate QR code for a Spacemesh public key.

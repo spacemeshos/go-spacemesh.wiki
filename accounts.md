@@ -5,11 +5,13 @@ A Spacemesh user account is a `secp256k1` key pair. The account id and address i
 Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`. The wallet app enables users to create and use standard crypto `HD Wallets`. The go-spacemesh node itself does not have access to user account private keys. Supporting `HD Wallet` standards such as [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) and [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) will allow hardware key providers to easily add support to Spacemesh Coins.
 
 ## Account Creation and security
-- We follow the BIP39 Mnemonic seed creation pattern for a BIP32 HD wallet.
-- A locally generated random seed creates a random 12 words seed that the user needs to print and backup as a paper wallet.
-- We'd like to follow [BIP38](https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki) for passphrase-protecting the seed using scrypt.
-- The seed generates an HD wallet with several Spacemesh coin accounts.
-- The default user account is the first Spacemesh coin account in the generated HD wallet.
+- Users create an HD wallet that can hold many accounts and we use the first public key pair under the BIP23 account as the default wallet account.
+- We follow the BIP39 Mnemonic seed creation pattern for a BIP32 HD wallet
+- A locally generated random seed creates a random 12 words seed that the user needs to print and backup as a paper wallet
+- We'd like to follow [BIP38](https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki) for passphrase-protecting the seed using scrypt
+- The seed generates an HD wallet with several Spacemesh coin accounts
+- The default account is the first key pair in the generated HD wallet
+- The wallet canonical name is the public key of the default account
 - User is responsible for saving his passphrase in a password manager, to backup his wallet seed in a safe storage space. User is able to restore his HD wallet and associated Spacemesh user accounts with the seed.
 
 ## Spacemesh Validation Awards
@@ -24,22 +26,25 @@ Users work with accounts in the `wallet app` which is part of the `Spacemesh UI 
 - The `Spacemesh API` include methods to submit signed user transactions.
 
 
-## Account Data File Spec
+## HD Wallet Data File Spec
 
-##### Account Key File (stored at rest)
-- User account's mnemonic seed should be stored encrypted with the user's passphrase on disk and salted. This provides some security against attackers which gain access to the key data file.
+##### Wallet File (stored at rest)
+- User wallet mnemonic seed should be stored encrypted with the user's passphrase on disk and salted. This provides some security against attackers which gain access to the key data file.
 - The passphrase should only be stored in the user's password wallet (ideally both on his PC and at least one mobile device).
-- File name is `{user-base58-account-id}.json`
+- File wallet id is `{friendly-user-provided-wallet-name}.json`.
+- Friendly wallet name is set by user to allow easy identification. Must be unique across wallets on the same Spacemesh UI installation.
 
-##### Account data file format
+##### Wallet file format
 - We are using `scrypt` to derive a strong key from user's passphrase which may be weak passwords
 - TODO: make this BIP38 compatible
 - Json is used as the file format instead of a binary opaque format to make the account data semi human readable and to allow users to view backed-up account files
 - The encrypted string is the mnemonic HD wallet seed
+- The public key is the public key of the default user account for the wallet. In BIP44 terms this is takend from `account[0].keypair[0].publicKey()`
 
 ```json
 {
-  "publicKey": "GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf",
+  "defaultUserAccountId": "GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf",
+  "walletName" "User provided friendly wallet name",
   "crypto": {
     "cipher": "AES-128-CTR",
     "cipherText": "8662bcdb82f8a38f2d4c3a1b6d848fbb19f03d02388aca9442d5e4cc7b5c70aff02c452b",
@@ -59,7 +64,7 @@ Users work with accounts in the `wallet app` which is part of the `Spacemesh UI 
 
 ###### Strings encoding
 - We use base58 for account public key as the canonical encoding but other data is hex encoded.
-- publicKey - base58 - also the account id
+- defaultUserAccountId - base58 - also the account id
 - cipherText - hex
 - cipherV - hex
 - mac - hex
@@ -71,12 +76,11 @@ Refs
 - https://github.com/Gustav-Simonsson/go-ethereum/blob/improve_key_store_crypto/crypto/key_store_passphrase.go#L29
 
 - Technically, a `secp256k1` public key can be derived from the private key, but it is useful to store the public key in the key store file so users can see to which accounts they have private keys for by looking at the content of the file. The file name will also be `{account-id-str}.json` to make it easy to backup keys for user hd wallets.
-
-- To restore an HD wallet from a key fike, user must retain the passphrase.
+- To restore an HD wallet from a key file, user must retain the passphrase.
 - Users who lose access to the passphrase may restore their HD wallets from the paper seed backup
 
-##### Account passphrase
+##### Wallet passphrase
 - User provided
-- Not persisted in the key store file
+- Not persisted in the wallet file
 - Users are recommend to generate these using a strong random password generator such as 1-password
 - To access an account private key, user must provide: (passphrase, salt, kdfparams params, cypher init vector). Passphrase is something user has to remember/know, the other params are something user has to have - a key file
