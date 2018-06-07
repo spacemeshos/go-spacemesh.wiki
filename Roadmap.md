@@ -31,11 +31,11 @@
 
 ----
 
-### POC 1 Features
-- [Here](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
+### POC 1
+- [Spec](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 
-### POC 2 Features
-- Bug fixes, security fixes and prep for mainnet
+### POC 2
+- Bug fixes, security fixes and optimizations for mainnet
 - Smart contracts - toolchain, dev workflow, execution and wallet integration
 - Adjusted params for mainnet
-- Wallet / UI
+- Improved wallet and Spacemesh UI App
