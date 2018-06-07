@@ -4,7 +4,7 @@ Our main goal is to create a simple, minimalistic, functional crypto currency po
 ## Node Features
 - Native node packaging for linux, windoz and os x
 - Basic node config via CLI flags or a config file
-- Distribution will include the Basic `Spacemsh UI App` with a `Spacemesh wallet` and `dashboard` apps
+- Distribution will include the Basic `Spacemesh UI App` with a `Spacemesh wallet` and `dashboard` apps
 - Startup experience: Create a Spacemesh user account using the wallet, perform the POST setup phase, join the testnet, sync to the canonical state and become a validator.
 - An implementation of the Spacemesh blockmesh protocol
 - POST setup phase with a GPU-optimized hashing algorithm
