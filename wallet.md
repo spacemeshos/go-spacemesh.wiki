@@ -1,28 +1,80 @@
 ## Spacemesh Wallet
 
-The wallet apps runs in the `Spacemesh UI` in a web browser or in the Spacemesh UI Electron native app. The wallet should be implemented as an HTML5 app.
+- The wallet apps runs in the `Spacemesh UI` in a web browser or in the Spacemesh UI Electron native app.
+The wallet should be implemented as an HTML5 app.
 
-Wallet main use cases:
-1. Create a new HD Wallet - provide passphrase, write down randomly generated 12 words mnemonic. Save HW Wallet file (see design notes below).
+### Primary Use Cases
+1. Create a account / new HD Wallet - provide passphrase, write down randomly generated 12 words mnemonic. Save HW Wallet file (see design notes below)
 
-2. Get new Spacemesh user public address from HW Wallet. This should be the first address generated under the Spacemesh Coin HD Wallet namespace. User needs it to set a coin-base account for his node.
+2. Obtain a Spacemesh user public address from HW Wallet. This should be the first address generated for th first account (account 0) in the Spacemesh Coin HD Wallet namespace. User needs it to provide a coin-base account for its node
 
 3. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or a remote `Spacemesh https gateway`.
 
-4. Sign transactions.
-  - User needs to unlock his HD wallet using his passphrase to sign transactions.
-  - See list of supported transactions for the `POC 1` milestone in the `POC 1` spec.
-  - Transactions are broadcasted to the connected node API endpoint.
-  - For the POC 1 milestone, account can always be the first Spacemesh account in the wallet.
+4. Sign transactions
+  - User needs to unlock his HD wallet using his passphrase to sign transactions
+  - See list of supported transactions for the `POC 1` milestone in the `POC 1` spec
+  - Transactions are broadcasted to a connected node API endpoint
+  - For the `POC 1 milestone`, account can always be the first Spacemesh account in the HD wallet.
 
-5. Restore HD Wallet from paper wallet backup.
+5. Restore HD Wallet from paper wallet backup
 
-6. Get an account Spacemesh Coins balance.
+6. Get an account Spacemesh Coins balance
+
+7. Backup HD Wallet data file
 
 Design notes:
 - Wallet needs to implement BIP32, BIP39 and BIP44 - Multi-purpose passphrase protected HD wallet.
 - See account file format spec in [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/node)
-
 - We need to register a coin ID for Spacemesh Coin. See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
-
 - TODO: Specify Wallet Web UI and interactive users flow.
+
+- Wallet need to manage multiple HD wallets instances so user can switch between different wallets (mainent milestone only).
+
+### First time user experience flow
+1. On startup, start new HD wallet flow...
+2. Prompt user for a passphrase he needs to store in password locker. Text input + Config.
+3. Generate a mnemonic seed from secure local RNG and display to user (English only or support multiple languages)
+4. Prompt user to write down the seed and consider prompting for confirmation. e.g. user needs to type 'I wrote it down'.
+5. Display HD Wallet main Spacemesh account to user and instruct him to use it as coinbase in his node.
+6. Save account public ID to storage as default wallet user account.
+
+### On-going use - startup flow
+Condition: HD wallet and default user account loaded from local wallet store. Otherwise, start the first time user experience flow.
+1. Connect to a node on startup (automatically to a local node)
+2. Allow user to connect to a different node or gateway accessible on the network
+3. Display connection state and Spacemesh network id. e.g. Testnet, Mainnet
+4. Display default user account id (string + barcode)
+5. Display transfer token command to trigger coin transfer feature
+6. Display request Spacemesh Coins command (testnet only)
+7. Display command to create a new HD wallet (advanced)
+
+### Transfer Coins flow
+1. User clicks on the transfer coins command
+2. Prompt the user for his HD wallet passphrase
+3. Unlock the HD wallet using the passphrase and can access the user account's private key
+4. Prompt user for amount to transfer and destination account address
+5. Pack params into `transaction binary format` and sign the payload with the user's private key
+6. Send the transaction to the Spacemesh API via the connected server
+7. Show transaction status (pending / confirmed)
+
+### Misc Features
+- Show a list of all transactions performed by a user
+- Provide button for copying public account address to the clipboard
+
+### BIP44 conventions
+
+```
+m / 44 / [SM_COIN_TYPE] / account / 0 / address_index
+```
+
+- The default address for a new account is the address in index 0
+
+### More Info
+
+- BIP39 Mnemonic code for generating deterministic keys. Read more at the official BIP39 spec
+
+- BIP32 Hierarchical Deterministic Wallets. Read more at the official BIP32 spec
+
+- See the demo at bip32.org
+
+- BIP44 Multi-Account Hierarchy for Deterministic Wallets. Read more at the official BIP44 spec
