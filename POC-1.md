@@ -33,7 +33,7 @@ Our main goal is to create a simple, minimalistic, functional crypto currency po
 - Deployed POET supporting web service
 - Tap (faucet) request to receive Spacemesh coins to an account via a gitter chat channel
 
-# Primary Use Case
+# Primary User Story
 1. Build from source or download a packaged release
 2. Create a new HD Wallet and a Spacemesh user account in the wallet app
 3. Start the node and use its REPL to set coin-base account and perform node POST setup - storage allocation for POST, 250GB and up in 250GB increments
@@ -43,7 +43,7 @@ Our main goal is to create a simple, minimalistic, functional crypto currency po
 7. Perform coin transactions with other users
 8. View account balances
 
-# Secondary Use Cases
+# Secondary User Stories
 ## Testing
 1. Find a security issue or another unexpected behavior and get bounty awards based on issue severity and impact
 2. Participate in one of our published security bug bounties. e.g. break consensus protocol liveness or perform a successful Spacemesh coin double spend
