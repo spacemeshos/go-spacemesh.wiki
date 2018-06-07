@@ -2,12 +2,23 @@
 
 A Spacemesh user account is a `secp256k1` key pair. The account id and address is its base58-encoded public key. It is the user's responsibility to secure his or her private account key.
 
-Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`. The wallet app enables users to create and use standard crypto `HD Wallets`. The go-spacemesh node itself does not have access to user account private keys. Supporting `HD Wallet` standards such as [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) and [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) will allow hardware key providers to easily add support to Spacemesh Coins.
+Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`.
 
-## Account Creation and security
-- Users create an HD wallet that can hold many accounts and we use the first public key pair under the BIP23 account as the default wallet account.
-- We follow the BIP39 Mnemonic seed creation pattern for a BIP32 HD wallet
+The wallet app enables users to create and use standard crypto `HD Wallets`.
+
+The go-spacemesh node itself does not have access to user account private keys.
+
+Supporting `HD Wallet` standards such as [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) and [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) will allow hardware key providers to easily add support to Spacemesh Coins.
+
+Technically, users don't create an account, they create an HD Wallet which includes several user accounts and a convention determines the identity of the default user account in the wallet.
+
+More advanced users may use additional accounts from the same HW Wallet.
+
+## Account creation notes
+- Users create an HD wallet that can hold many Spacemesh user accounts and we use the first public key pair under the BIP23 account as the default wallet account
+- We follow the BIP39 Mnemonic seed creation pattern for restoring a BIP32 HD wallet from paper wallet backup
 - A locally generated random seed creates a random 12 words seed that the user needs to print and backup as a paper wallet
+- We can support multiple languages in the future but we'll start with English seed words
 - We'd like to follow [BIP38](https://github.com/bitcoin/bips/blob/master/bip-0038.mediawiki) for passphrase-protecting the seed using scrypt
 - The seed generates an HD wallet with several Spacemesh coin accounts
 - The default account is the first key pair in the generated HD wallet
@@ -29,21 +40,22 @@ Users work with accounts in the `wallet app` which is part of the `Spacemesh UI 
 ## HD Wallet Data File Spec
 
 ##### Wallet File (stored at rest)
-- User wallet mnemonic seed should be stored encrypted with the user's passphrase on disk and salted. This provides some security against attackers which gain access to the key data file.
-- The passphrase should only be stored in the user's password wallet (ideally both on his PC and at least one mobile device).
-- File wallet id is `{friendly-user-provided-wallet-name}.json`.
-- Friendly wallet name is set by user to allow easy identification. Must be unique across wallets on the same Spacemesh UI installation.
+- User wallet mnemonic seed should be stored encrypted with the user provided passphrase and salted on disk. This provides some security against attackers which gain access to the wallet data file
+- The passphrase should only be stored in the user's password wallet (ideally both on his PC and at least one mobile device)
+- Wallet file name is `{friendly-user-provided-wallet-name}.json`
+- Friendly wallet name is set by user to allow easy identification and backups. It must be unique across wallets on the same Spacemesh UI installation as all wallet files will be saved in the same local file system directory
 
 ##### Wallet file format
-- We are using `scrypt` to derive a strong key from user's passphrase which may be weak passwords
-- TODO: make this BIP38 compatible
-- Json is used as the file format instead of a binary opaque format to make the account data semi human readable and to allow users to view backed-up account files
+- `Scrypt` is used to derive a strong key from user provided passphrase which may be weak passwords
+- Json is used as the file format instead of a binary opaque format to make the account data semi-human-readable and to allow users to view backed-up account files
 - The encrypted string is the mnemonic HD wallet seed
-- The public key is the public key of the default user account for the wallet. In BIP44 terms this is takend from `account[0].keypair[0].publicKey()`
+- The defaultUserAccountId is the public key of the default user account for the wallet. In BIP44 terms this is by default `account[0].keypair[0].publicKey()`. Advanced users may change this to any other public key pair in the wallet
+- `defaultUserAccountPath` - is the HD Wallet path to the default user account for this wallet. By default it is `/0/0/0`. Advanced users may change it to point to any keypair in the HD Wallet
 
 ```json
 {
   "defaultUserAccountId": "GZsJqUXaEPs35S1HRZehp45eiKRJ3YJfdAH63wkiZYiYyhLanf",
+  "defaultUserAccountPath": "/[acct-id]/0/[key-pair-id]"
   "walletName" "User provided friendly wallet name",
   "crypto": {
     "cipher": "AES-128-CTR",
@@ -75,9 +87,10 @@ Refs
 - https://github.com/ethereum/go-ethereum/wiki/Passphrase-protected-key-store-spec
 - https://github.com/Gustav-Simonsson/go-ethereum/blob/improve_key_store_crypto/crypto/key_store_passphrase.go#L29
 
-- Technically, a `secp256k1` public key can be derived from the private key, but it is useful to store the public key in the key store file so users can see to which accounts they have private keys for by looking at the content of the file. The file name will also be `{account-id-str}.json` to make it easy to backup keys for user hd wallets.
-- To restore an HD wallet from a key file, user must retain the passphrase.
-- Users who lose access to the passphrase may restore their HD wallets from the paper seed backup
+- Technically, a `secp256k1` public key can be derived from its paired private key, but it is useful to store the default account public key in the wallet file.
+- The descriptive file name also aids users in doing backups
+- To restore an HD wallet from a key file, user must retain his or her provided passphrase
+- Users that lose access to the passphrase may restore their HD wallets from the paper seed backup
 
 ##### Wallet passphrase
 - User provided
