@@ -2,9 +2,9 @@
 Our main goal is to create a simple, minimalistic, functional crypto currency powered by the permissionless Spacemesh protocol and to demonstrate the platform's security, distribution, usability and scalability properties on a public open testnet. POC 1 will not support smart contracts yet. Smart contracts is the main focus of POC 2.
 
 ## Node Features
-- Native packaging for linux, windoz and os x
+- Native node packaging for linux, windoz and os x
 - Basic node config via CLI flags or a config file
-- Distribution will include the Basic `Spacemsh UI App` with a wallet and dashboard apps
+- Distribution will include the Basic `Spacemsh UI App` with a `Spacemesh wallet` and `dashboard` apps
 - Startup experience: Create a Spacemesh user account using the wallet, perform the POST setup phase, join the testnet, sync to the canonical state and become a validator.
 - An implementation of the Spacemesh blockmesh protocol
 - POST setup phase with a GPU-optimized hashing algorithm
@@ -14,7 +14,7 @@ Our main goal is to create a simple, minimalistic, functional crypto currency po
 
 ## Supported Transactions
 1. Create a new account (in wallet app)
-2. Transfer coins between any two accounts (transactions signed in wallet)
+2. Transfer coins between any two accounts (transactions signed in wallet app)
 3. Validators coin compensation for honest participation in layers consensus (award by the protocol inside the node app)
 
 ## Supported API methods
