@@ -1,3 +1,5 @@
+The following is an ever-evolving summary of our intro to Spacemesh presentation....
+
 - Back to the future - the ancient personal computer revolution - what happened?
 - p2p 1.0 and web 1.0 - what went wrong?
 - web 2.0 - what went wrong? no neutral net, 5 cloud conglomerates
