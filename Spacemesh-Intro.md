@@ -1,5 +1,7 @@
-The following is an ever-evolving summary of our intro to Spacemesh presentation....
+The following is an ever-evolving summary of our intro to Spacemesh presentation.
 
+- Presenter personal introduction
+- Motivation to build Spacemesh
 - Back to the future - the ancient personal computer revolution - what happened?
 - p2p 1.0 and web 1.0 - what went wrong?
 - web 2.0 - what went wrong? no neutral net, 5 cloud conglomerates
@@ -11,6 +13,7 @@ The following is an ever-evolving summary of our intro to Spacemesh presentation
 - Replace crypto computations race with something better
 - What about POS? Promise and issues
 - The need for sound protocols - theoretical proofs, secure implementations
+- Spacemesh technical and theoretical teams
 - POST - the solution is already in all of our computers
 - POST in a nutshell
 - From blockchain to blockmesh
