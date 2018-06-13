@@ -1,4 +1,5 @@
 The following is an ever-evolving summary of our intro to Spacemesh presentation.
+Presentation can be adjusted to fit a 15 minutes to 45 minutes time slot.
 
 - Presenter personal introduction
 - Motivation to build Spacemesh
