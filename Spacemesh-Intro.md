@@ -2,7 +2,7 @@ The following is an ever-evolving summary of our intro to Spacemesh presentation
 Presentation can be adjusted to fit a 15 minutes to 45 minutes speaking time slot.
 
 - Presenter personal introduction
-- Motivation to build Spacemesh
+- Motivation to Spacemesh
 - Back to the future - the ancient Personal Computer revolution - what happened?
 - p2p 1.0 and web 1.0 - what went wrong?
 - web 2.0 - what went wrong? no neutral net, 5 cloud conglomerates, privacy wakeup call, 1/2 of humanity's online
@@ -10,7 +10,7 @@ Presentation can be adjusted to fit a 15 minutes to 45 minutes speaking time slo
 - The promises of p2p 2.0 - cryptocurrency, shared open dbs, smart money - The Internet of value - the only way to protect our rights as users and for individuals to practice real freedom in the 21st century
 - What happened with Bitcoin? Industrialization and commercialization of a breakthrough p2p project - trust-less consensus is possible
 - The wonderful and frightening world of proofs of work
-- How can we take this back to personal computers and hobbyists from hedge funds funded mining conglomerates
+- How can we take this back to personal computers and hobbyists from hedge funds funded mining conglomerates?
 - Can we replace crypto computations race with something better?
 - What about POS? Promise and issues...
 - The need for `sound protocols` - mathemtical proofs, secure implementations
