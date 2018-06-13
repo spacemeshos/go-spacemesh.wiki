@@ -22,6 +22,7 @@ Presentation can be adjusted to fit a 15 minutes to 45 minutes time slot.
 - POST - creating the world's most distributed smart money
 - POST vs POW
 - POST vs POS
+- POST and global, fair distribution of a crypto currency
 - Spacemesh project status
 - Spacemesh values and goals
 - Spacemesh 2018 and 2019 roadmap
