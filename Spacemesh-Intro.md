@@ -17,7 +17,7 @@ Presentation can be adjusted to fit a 15 minutes to 45 minutes time slot.
 - Spacemesh technical and theoretical teams
 - POST - the solution is already in all of our computers
 - POST in a nutshell
-- From blockchain to blockmesh
+- From blockchain to blockmesh and from race-fullness to race-freeness 
 - Spacemesh = POST + Blockmesh based smart money
 - POST - creating the world's most distributed smart money
 - POST vs POW
