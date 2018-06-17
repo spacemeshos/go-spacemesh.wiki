@@ -9,22 +9,22 @@
 ## Q1 2018
 - Core p2p and node capabilities
 
-## Q2 2018
+## Milestone 1 - Q2 2018
 - Publish Project Technical White Paper 1
 - Publish protocols tech specifications
 
-## Q3 2018
+## Milestone 2 - Q3 2018
 - Publish *White Paper 2* with full protocols specs and security proofs
 
-## Q1 2019
-- POC 1 milestone code-complete and testnet
+## Milestone 3 - Q1 2019
+- POC 1 code-complete and testnet
 - Packaged node software for all major platforms running on testnet
 
-## Q2 2019
+## Milestone 4 - Q2 2019
 - POC 2 - code complete and testing on testnet
 - POC 1 mainnet launch - Spacemesh coin cryptocurrency 
 
-## Q3 2019
+## Milestone 5 - Q3 2019
 - POC 2 milestone code-complete and mainnet deployment
 - Integrated state channels and programability dev focus
 
