@@ -14,19 +14,20 @@
 - Publish protocols tech specifications
 
 ## Q3 2018
-- Publish *White Paper 2* with protocols security proofs
+- Publish *White Paper 2* with full protocols specs and security proofs
 
 ## Q1 2019
 - POC 1 milestone code-complete and testnet
 - Packaged node software for all major platforms running on testnet
 
 ## Q2 2019
-- Smart contracts code complete and testing on testnet
+- POC 2 - code complete and testing on testnet
+- POC 1 mainnet launch - Spacemesh coin cryptocurrency 
 
 ## Q3 2019
-- POC 2 milestone code-complete and mainnet
-- Packaged node software for all major platforms running on mainnet
-- *Caveat*: we are only going to launch a mainnet supporting the Spacemesh Coin cryptocurrency once we have obtained a high-degree of confidence in the security of our platform. This means both full published theoretical proofs for all of the protocols and the security of the Spacemesh node implementation.
+- POC 2 milestone code-complete and mainnet deployment
+
+*Caveat*: we are only going to launch a mainnet supporting the Spacemesh Coin cryptocurrency once we have obtained a high-degree of confidence in the security of our platform. This means both full published theoretical proofs for all of the protocols and the security of the Spacemesh node implementation.
 
 
 ----
