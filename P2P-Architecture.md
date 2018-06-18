@@ -132,7 +132,7 @@ It holds a Private and Public key.
 // *TODO*: describe our process of reading protocol messages metadata for validation without reading the protocol payload
 
 
-## `p2p/net` Package
+## Package - `p2p/net`
 
 ### Description
 
@@ -209,7 +209,7 @@ We need to use length prefixed protobufs messages because `protobuf`s data doesn
   - `ReadFromReader(Reader)` - Pipe a `Reader` through the `delimited` format.
   - `WriteToWriter(Writer)` - Pipe a `Writer` through the `delimited` format.
 
-## Package `dht`
+## Package - `p2p/dht`
 
 ### Description
 
@@ -305,7 +305,7 @@ nodes (Concurrently) for the same ID until we don't get new results and we queri
 
 This will make every node that see our request to update its `RoutingTable` with our node's `dht.ID` and also fill our `dht.ID` with these nodes.
 
-## `nodeconfig`
+## package `p2p/nodeconfig`
 
 ### Description
 
