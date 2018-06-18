@@ -10,7 +10,7 @@ It is the root `p2p` communication and it manages all the components used to est
 *TODO*: Describe the patterns used in `p2p` the event loop, state management and how to prevent deadlocks.
 Also about the bootstrap loop and the network loop.
 
-// *TODO*: describe our process of reading protocol messages metadata for validation without reading the protocol payload
+*TODO*: describe our process of reading protocol messages metadata for validation without reading the protocol payload
 
 ### Public API
 
