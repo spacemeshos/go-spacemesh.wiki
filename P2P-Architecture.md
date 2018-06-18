@@ -88,9 +88,7 @@ A basic identity node struct that is included in more complicated structs to imp
 - `ID()` - byte array of the node's public key
 - `DhtID()` - A `dht.ID` created from the node's ID
 - `String()` - An hex-encoded string representation of the node ID. Implements go's `Stringer` interface.
-- `Address()` - An IP address (*TODO*: uniform this, some places say `TCPAddress`, some `IP`)
-
-*TODO*: Create a `BaseNode` a basic struct that implements these methods base on a PublicKey and IP address, create an interface `Node` that can be used pass different implementations of identity around.
+- `Address()` - An IP address
 
 #### `LocalNode`
 
@@ -104,22 +102,13 @@ It holds a Private and Public key.
 
 ##### Public API
 
-- `BaseNode` Methods.
+- `Node` Methods.
 - `PublicKey()` - The node's public key as `crypto.PublicKey` also used as the node's identity in the network.
 - `PrivateKey()` - The node's Private Key as `crypto.PrivateKey` used for signing.
 - `Save()` - Saves the node's data to the filesystem.
 - `Shutdown()` - Shutsdown all node services
 
 * `LocalNode` is loggable meaning you can log messages a `LocalNode` (*DOC-TODO* - Write short doc about `log` in Spacemesh)
-
-        TODO: take these out of today `LocalNode`
-        -  `NewProtocolMessageMetadata(proto, reqid, gossip)` - Creates metadata for a message, Should be part of constructing messages
-
-        -  `EnsureNodeDataDirectory()` - Checks that a node directory exists. Should be in `filesystem`
-
-        - `GetRemoteNodeData()` - Returns a remote node data struct from a local node. Should be in `RemoteNodeData`
-
-
 
 ##### Dependencies
 
@@ -128,9 +117,7 @@ It holds a Private and Public key.
    - `log` - to create a dedicated log for `LocalNode`
    - `dht` - the `dht.ID` methods.
 
-
 // *TODO*: describe our process of reading protocol messages metadata for validation without reading the protocol payload
-
 
 ## Package - `p2p/net`
 
