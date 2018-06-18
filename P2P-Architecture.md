@@ -1,5 +1,3 @@
-# P2P Design
-
 ## Package - `p2p`
 
 ### Description
