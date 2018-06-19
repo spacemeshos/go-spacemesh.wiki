@@ -4,11 +4,11 @@
 The wallet should be implemented as an HTML5 app.
 
 ### Primary Use Cases
-1. Create a account / new HD Wallet - provide passphrase, write down randomly generated 12 words mnemonic. Save HW Wallet file (see design notes below)
+1. Create a new user `account` (technically this creates a new HD Wallet and the account is created from one of of the wallet's key pairs). Provide passphrase, write down randomly generated 12 words mnemonic. Save HW Wallet file to store (see design notes below)
 
 2. Obtain a Spacemesh user public address from HW Wallet. This should be the first address generated for th first account (account 0) in the Spacemesh Coin HD Wallet namespace. User needs it to provide a coin-base account for its node
 
-3. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or a remote `Spacemesh https gateway`.
+3. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or a remote `Spacemesh https gateway`
 
 4. Sign transactions
   - User needs to unlock his HD wallet using his passphrase to sign transactions
