@@ -10,7 +10,7 @@
 - Core p2p and node capabilities
 
 ## Milestone 1 - Q2 2018
-- Published [White Paper 1=](https://spacemesh.io/whitepaper1/) with initial protocols tech specs 
+- Published [White Paper 1](https://spacemesh.io/whitepaper1/) with initial protocols tech specs 
 
 ## Milestone 2 - Q3 2018
 - Publish *White Paper 2* with full protocols specs and security proofs
