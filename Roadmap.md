@@ -10,8 +10,7 @@
 - Core p2p and node capabilities
 
 ## Milestone 1 - Q2 2018
-- Publish Project Technical White Paper 1
-- Publish protocols tech specifications
+- Published [White Paper 1(https://spacemesh.io/whitepaper1/) with initial protocols tech specs 
 
 ## Milestone 2 - Q3 2018
 - Publish *White Paper 2* with full protocols specs and security proofs
@@ -25,8 +24,8 @@
 - POC 1 mainnet launch - Spacemesh coin cryptocurrency 
 
 ## Milestone 5 - Q3 2019
-- POC 2 milestone code-complete and mainnet deployment
-- Integrated state channels and programability dev focus
+- POC 2 mainnet deployment
+- Integrated state channels, private transactions, and programability dev focus
 
 *Caveat*: we are only going to launch a mainnet supporting the Spacemesh Coin cryptocurrency once we have obtained a high-degree of confidence in the security of our platform. This means both full published theoretical proofs for all of the protocols and the security of the Spacemesh node implementation.
 
