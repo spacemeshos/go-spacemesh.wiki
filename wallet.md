@@ -73,9 +73,10 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 ### BIP44 conventions
 
 ```
-m / 44 / [SM_COIN_TYPE] / account / 0 / address_index
+m / 44 / `SM_COIN_TYPE` / account / 0 / address_index
 ```
 
+- SM_COIN_TYPE - registered Spacemesh coin type - note that this includes the notion of the network id. e.g. SMC for mainnet, SMCT1 for testnet 1, SMCT2 for testnet 2, etc...
 - default value for account is 0. Non-0 account ids is an advanced feature.
 - The default address for a new account is the address in index 0
 
