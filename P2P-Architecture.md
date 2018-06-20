@@ -277,6 +277,8 @@ The higher the `Bucket` number, the closer the nodes in the list to us.
 Most of the nodes are going to be in `Bucket` 0, half of the network according to `Kademlia`, half of the rest of the nodes will be in `Bucket` 1, and so forth.
 this is why we hold only 20 buckets.
 
+[Extra notes about DHT](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/dht/readme.md)
+
 #### Dependencies
 
  -  `net` - issue operations through a secure/unsecured connections
