@@ -15,7 +15,6 @@
 * [Working with dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
 * [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [POST Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/post)
-* [DHT Tech Notes](https://github.com/spacemeshos/go-spacemesh/blob/develop/p2p/dht/readme.md)
 * [Merkle-dag Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/merkle)
 
 ### Product Specs
