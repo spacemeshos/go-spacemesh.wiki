@@ -1,7 +1,7 @@
 ### Getting Started
 * [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
 * [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
-* [MVP 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
+* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 
 ### Dev Guides
 * [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
@@ -18,7 +18,7 @@
 * [Merkle-dag Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/merkle)
 
 ### Product Specs
-* [MVP 1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
+* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
 * [Spacemesh App - Wallet and Dashboard](https://github.com/spacemeshos/spacemesh-app/wiki)
