@@ -20,7 +20,7 @@ Start with the following pages or check out all the available wiki pages in the 
 3 pages everybody should read.
 * [Project Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
 * [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
-* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
+* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
 ### Dev Guides
 Spacemesh development guides for contributors and collaborators.
@@ -39,7 +39,7 @@ Spacemesh development guides for contributors and collaborators.
 
 ### Product Specs
 Detailed product requirements - WIP and under heavy active development.
-* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/POC-1)
+* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 * [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 * [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
 * [Wallet](https://github.com/spacemeshos/go-spacemesh/wiki/wallet)
