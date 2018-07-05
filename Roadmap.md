@@ -9,7 +9,7 @@
 ## Q1 2018
 - Core p2p and node capabilities
 
-## Milestone 1 - `Catch a fire` - Q2 2018
+## Milestone 1 - `Catch a Fire` - Q2 2018
 - Published [White Paper 1](https://spacemesh.io/whitepaper1/) with initial protocols tech specs 
 
 ## Milestone 2 - `Nice & Smooth` - Q3 2018
@@ -28,7 +28,6 @@
 - Integrated state channels, private transactions, and programability dev focus
 
 *Caveat*: we are only going to launch a mainnet supporting the Spacemesh Coin cryptocurrency once we have obtained a high-degree of confidence in the security of our platform. This means both full published theoretical proofs for all of the protocols and the security of the Spacemesh node implementation.
-
 
 ----
 
