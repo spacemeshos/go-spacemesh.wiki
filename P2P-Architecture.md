@@ -14,7 +14,7 @@ Also about the bootstrap loop and the network loop.
 
 ### Public API
 
-- `SendMessage(protocol, payload, nodeID)`
+- `SendMessage(nodeID, protocol, payload)`
 
    sends a direct P2P message to a specific nodeID. reports error to callback included in `req`
 - `Broadcast(protocol, payload)`
