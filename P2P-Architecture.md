@@ -29,11 +29,9 @@ Protocols are registered to a `swarm` in order to receive messages holding their
    sends a direct P2P message to a specific nodeID.
    to do so it creates or acquires a secured (encrypted) connection and sends the message with the protocol name attached as metadata.
 *NOTE* : this function will block and might take time to lookup the node or create the connection.
-- `Broadcast(protocol string, payload []byte)` *NOTE*: to implement with gossip.
+- `Broadcast(protocol string, payload []byte)` *NOTE* TODO: implement with gossip.
 
    Disseminates a message to the node's neighbors and starting a gossip protocol
-
-- `Narrowcast()` - *TODO*: Consider narrowcast.
 
 - `RegisterProtocol(Protocol string) chan Message` -
 
