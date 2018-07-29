@@ -195,7 +195,8 @@ message HandshakeData {
     bytes pubKey = 9; // 65 bytes (uncompressed) ephemeral public key
     bytes hmac = 10; // HMAC-SHA-256 32 bytes
     string sign = 11; // hex encoded string 32 bytes sign of all above data by node public key (verifies he has the priv key and he wrote the data
-} ```
+} 
+```
 
 #### `Connection`
 
