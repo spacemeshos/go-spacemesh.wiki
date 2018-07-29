@@ -15,14 +15,14 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
 
 ```golang
 type Service interface {
-SendMessage(nodeID string, protocol string, payload []byte) error
-RegisterProtocol(Protocol string) chan Message
-Shutdown()
+   SendMessage(nodeID string, protocol string, payload []byte) error
+   RegisterProtocol(Protocol string) chan Message
+   Shutdown()
 }
 
 type Message interface {
-Data() []byte
-Sender() node.Node
+   Data() []byte
+   Sender() node.Node
 }
 ```
 
