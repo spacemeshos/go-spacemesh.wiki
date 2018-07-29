@@ -13,6 +13,17 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
 
 *NOTE* : `Service` and `Message` are declared in `p2p/service` but re-declared and exposed in `p2p` to expose them out of the `p2p` package easily.
 
+``` 
+Service :
+SendMessage(nodeID string, protocol string, payload []byte) error
+RegisterProtocol(Protocol string) chan Message
+Shutdown()
+
+Message:
+Data() []byte
+Sender() node.Node
+```
+
 ### `swarm`
 
 ### Description
@@ -350,3 +361,21 @@ The bootstrapping process is just a matter of issuing the `FindNode` `Kademlia` 
 nodes (Concurrently) for the same ID until we don't get new results and we queried all nodes.
 
 This will make every node that see our request to update its `RoutingTable` with our node and also fill our `RoutingTable` with these nodes. soon peers from all around the network will know that we join and start querying us in the future.
+
+
+## `p2p/sim` - the p2p simulator
+
+### Description 
+The p2p simulator is used for testing and simulating a p2p network of nodes without actually listening to ports and sending network messages.
+it creates nodes that satisfy the `p2p.Service` interface.
+
+### Public API
+
+- `New() *Simulator` - Creates a simulator that acts as services factory and bridge
+- `Simulator.NewNode() *Node` - Creates a node on the receiving `Simulator` network. 
+- `Simulator.NewNodeFrom(node.Node) *Node` - Creates a node on the receiving `Simulator` network from an existing node data.
+
+### Dependencies 
+
+- `node` - to implement the `Service` interface
+- `service` - to implement the `Service` interface
