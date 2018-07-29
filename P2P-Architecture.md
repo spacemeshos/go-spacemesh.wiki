@@ -11,15 +11,16 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
  - `interface Message` - An interface that represents a message that will be sent or received by `Service`'s methods.
  - `New(p2p.config)` - Creates a new `swarm`, `swarm` satisfies the `Service` interface. 
 
+*NOTE* : `Service` and `Message` are declared in `p2p/service` but re-declared and exposed in `p2p` to expose them out of the `p2p` package easily.
 
 ### `swarm`
 
 ### Description
 
-When a message is received in the `swarm` it unpacks the message from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `Swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the protocol.
+When a message is received in the `swarm` it unpacks the message from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the protocol.
 Any message payload that is sent to `swarm` is packed with this format exactly and sent through a `net.Connection`.
 
-Protocols are registered to `Swarm` in order to receive messages directed to them.
+Protocols are registered to a `swarm` in order to receive messages holding their protocol name.
 
 ### Public API
 
@@ -144,7 +145,7 @@ It holds a Private and Public key.
 
 #### `DhtID`
 
-### `DhtID` is implemented in `node` to arrange all identity entities in one place and make `dht` agnostic of its `DhtID` implementation. for more explanations about our current `DhtID` implementation please see `The XOR Space` in `dht`. 
+*NOTE*: `DhtID` is implemented in `node` to arrange all identity entities in one place and make `dht` agnostic of its `DhtID` implementation. for further explanatio  about `DhtID`'s implementation please see `The XOR Space` in `dht`. 
 
 ##### Dependencies
 
@@ -251,11 +252,11 @@ We need to use length prefixed protobufs messages because `protobuf`s data doesn
 
 `dht` is an integral part of the `p2p` package, it is used to implement the `Kademlia` DHT. A [DHT](https://en.wikipedia.org/wiki/Distributed_hash_table) is mainly used in p2p networks to lookup and probe an ID into an IP address or a file hash to the node it's stored on.
 
-we broke `Kademlia` into 2 parts the node store known as the `RoutingTable` and the protocols, we skip most of `Kademlia` protocol and implement only the `FindNode` protocol which is used to probe node's in the network by IDs.
+we broke `Kademlia` into 2 parts the node store known as the `RoutingTable` and the protocols, we skip most of the `Kademlia` protocols and implement only the `FindNode` protocol which is used to probe nodes in the network by IDs.
 
 The `RoutingTable` is a table that holds all the nodes that we know from communications or lookups in the network, it is in charge of keeping that list of nodes healthy and ready for when the node needs to preform a lookup or get information from the network.
 
-For `Kademlia` lookups we're hashing the original nodeIDs to SHA256 hashes. every node ID has its deterministic `dht.ID`.
+For `Kademlia` lookups we're hashing the original Node Public Keys to SHA256 hashes. every node ID has its deterministic `DhtID`.
 
 Using those hashes we calculate and arrange nodes inside the `RoutingTable` according to their "Distance" from us in `Kademlia` "Distance" is determined by a space called the `XOR` Keyspace
 
@@ -274,10 +275,10 @@ The higher the `Common Prefix Length` the closer the node to us.
 Example:
 ```
 // For this example and readability we assume the keyspace is 24bits (3 bytes) long instead of 256bits
-"123" as dht.ID = a665a4
+"123" as DhtID = a665a4
 binary - 10100110110010110100100
 
-"567" as dht.ID = 97a6d2
+"567" as DhtID = 97a6d2
 binary - 100101111010011011010010
 
 XORing : {
@@ -290,7 +291,7 @@ which is the Common Prefix Length : 2
 (100101111010011011010010)
 
 A third ID : "789"
-"789" as dht.ID = 35a9e3
+"789" as DhtID = 35a9e3
 binary - 1101011010100111100011
 XORing "123" with "789" {
   "123"(a665a4) XOR "789"(35a9e3) = 93cc47
@@ -308,21 +309,19 @@ which is the Common Prefix Length : 0
 
 #### Public API
 
-  - `New` - creates a new `DHT`
-
-
-  - `DHT.Bootstrap(nodes)` - bootstrap the routing table using the given nodes
-  - `DHT.Update(node)` - Update a node in the routing table
+  - `New(p2p.Config) DHT` - creates a new `DHT` with the config parameters passed.
+  - `Bootstrap() error` - bootstrap the routing table with the bootnodes configured.
+  - `Update(node node.Node)` - Update a node in the routing table
   if we know this peer we move it to the top of the `Bucket`
    If we never heard of this peer, we insert it to the appropriate bucket, if this bucket is full then we ping the last contacted peer (which should be the last in the bucket) and see if its alive. we then compare latency metrics and choose the best of the two.
-  - `DHT.FindNode(id)` - Issue a `Kademlia` find node operation in the network
+  - `Lookup(id string) (node.Node, error)` - Tries to lookup the node in the local `RoutingTable` if it wasn't found, issues a network `FindNode` operation to find it..
 
 `dht` implements `RoutingTable` which is a table that holds all the nodes that we know from communications or lookups in the network.
 
 The `RoutingTable` is in charge of keeping that list of nodes healthy and ready for when the node needs to preform a lookup or get information from the network.
 
-The nodes in the `RoutingTable` are arranged inside `Bucket`s in `Kademlia` they are called `KBuckets`. every bucket represent a `Common Prefix Length` we store 20 `Buckets` which hold nodes according to our `BucketSize` parameter which is currently 20.
-The higher the `Bucket` number, the closer the nodes in the list to us.
+The nodes in the `RoutingTable` are arranged inside `Bucket`s, in `Kademlia` they are called `KBuckets`. every bucket is represented by a `Common Prefix Length`, we store 20 `Buckets` which hold nodes according to our `BucketSize` parameter which is currently 20.
+The higher the `Bucket`'s `Common Prefix Length`, the closer the nodes in the list to us.
 Most of the nodes are going to be in `Bucket` 0, half of the network according to `Kademlia`, half of the rest of the nodes will be in `Bucket` 1, and so forth.
 this is why we hold only 20 buckets.
 
@@ -331,24 +330,24 @@ this is why we hold only 20 buckets.
 #### Dependencies
 
  -  `net` - issue operations through a secure/unsecured connections
+ -  `node` - usage of `node` identities and `DhtID`s.
 
-##### Bootstrapping
+#### `FindNode`
 
-The bootstrap process is what lets us join the p2p network.
+Our `KadDHT` implementation holds a `FindNode` protocol. this protocol is the actual `Kademlia` - `FindNode` implementation. When it receives a `FindNode` request it looks up the local table for matching or close nodes to the requested ID. it then sends them back to the requester as a sorted array.
 
-When the Spacemesh node start it has to fill it's `RoutingTable` with fresh and active nodes, to do this process the node is equipped with a list of Bootstrap Nodes. every Spacemesh node can act as Bootstrap Node so they can be replaced with a detailed acquired from any other source.
+The protocol is created by passing a `p2p.Service` and a `RoutingTable` the constructing function is only exposed to the `dht` package.
 
-To bootstrapping process is just a matter of issuing the `FindNode` `Kademlia` protocol (refer to `P2P Protocols`) with the node own `dht.ID` as a parameter. this will return a list of nodes close to our own `dht.ID`, we'll query those
+#### Public API
+ - `FindNode(serverNode node.Node, target string) ([]node.Node, error)` - the only method this protocol exposes, it asks the `serverNode` about the `target` ID. it returns a sorted slice with the closest nodes to this ID with the requested node ID as the first one if found. this function is blocking while sending the message and waiting for response.
+
+#### Bootstrapping
+
+The `Bootstrap` process is what let's the node join the p2p network.
+
+The operation will run in the background and fill our `RoutingTable` with fresh and active nodes, to do this the node is pre-configured with a list of Bootstrap Nodes. every node can act as Bootstrap Node so they can be replaced with node information acquired from any other source.
+
+The bootstrapping process is just a matter of issuing the `FindNode` `Kademlia` protocol with the node's own identity as a parameter. this will return a list of nodes close to our own `DhtID`, we'll query those
 nodes (Concurrently) for the same ID until we don't get new results and we queried all nodes.
 
-This will make every node that see our request to update its `RoutingTable` with our node's `dht.ID` and also fill our `dht.ID` with these nodes.
-
-## package `p2p/nodeconfig`
-
-### Description
-
-`nodeconfig` loads config parameters from the default config file, parameters inside `nodeconfig` are related to `p2p`.
-
-### Public API
-
- - `DefaultConfig()` - A default config for the node
+This will make every node that see our request to update its `RoutingTable` with our node and also fill our `RoutingTable` with these nodes. soon peers from all around the network will know that we join and start querying us in the future.
