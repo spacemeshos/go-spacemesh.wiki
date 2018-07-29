@@ -7,10 +7,10 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
 
 It is the root `p2p` communication and it manages all the components used to establish a `p2p` network, send and broadcast messages.
 
-*TODO*: Describe the patterns used in `p2p` the event loop, state management and how to prevent deadlocks.
-Also about the bootstrap loop and the network loop.
-
 *TODO*: describe our process of reading protocol messages metadata for validation without reading the protocol payload
+When a message is passed by a protocol it goes through the `Swarm`, the `Swarm` unpacks the message's from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `Swarm` uses this metadata to check the validity of the message, after it passed this check, it sends the payload to the protocol.
+
+Protocols are registered to `Swarm` in order to receive messages directed to them.
 
 ### Public API
 
@@ -51,7 +51,7 @@ message Metadata {
   int64 timestamp = 4;      // Unix time - authoring time (not sending time)
   bool gossip = 5;          // True to have receiver peer gossip the message to its neighbors
   bytes authPubKey = 6;     // Authoring node Secp256k1 public key (32bytes) - may not be sender
-  string authorSign = 7;    // Signature of message data by author + method specific data by message creator node. format: hexEncode([]bytes)
+  string authorSign = 7;    // Signature of message data by author + method specific data by message creator node. format: hex-encoded bytes
 }
 ```
 
@@ -63,6 +63,22 @@ message Metadata {
    - `p2p/timesync` - time related operations such as checking a message time drift and our own drift against `NTP`
    - `p2p/identity` - to create our own and handle other nodes in the network.
    - `p2p/dht` - all `dht` operations used for looking up peers and saving a quick healthy "goto" peer list.
+## package `p2p/connectionpool`
+
+### Description
+`ConnectionPool` stores all `net.Connection`s and make them available to all users of `net.Connection`.
+Outgoing and incoming connections will be created inside connectinopool and will be stores in a way that any client could use `ConnectionPool` to initiate or request a connection with a peer.
+
+### Public API
+
+- `NewConnectionPool(network networker, lPub crypto.PublicKey) *ConnectionPool` - constructs a connection pool from a `net` interface and a local public key. returns the created `*ConnectionPool`. this starts listening to new connection from the consumed `networker` interface.
+- `GetConnection(address string, remotePub crypto.PublicKey) (net.Connection, error)` - Tries to get a connection from the pool, if the connection doesn't exist we dial to this connection to initiate a new connection. this is a blocking function, it will block until a `net.Connection` or an error is returned. 
+- `Shutdown()` - gracefully shutsdown the connection pool by closing all the connection and returning all pending `GetConnection` queries.
+
+### Dependencies
+
+- `crypto`
+- `p2p/net` - Work with connections form `net`.
 
 ## package `p2p/identity`
 
