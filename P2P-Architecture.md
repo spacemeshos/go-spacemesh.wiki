@@ -7,7 +7,6 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
 
 It is the root `p2p` communication and it manages all the components used to establish a `p2p` network, send and broadcast messages.
 
-*TODO*: describe our process of reading protocol messages metadata for validation without reading the protocol payload
 When a message is passed by a protocol it goes through the `Swarm`, the `Swarm` unpacks the message's from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `Swarm` uses this metadata to check the validity of the message, after it passed this check, it sends the payload to the protocol.
 
 Protocols are registered to `Swarm` in order to receive messages directed to them.
