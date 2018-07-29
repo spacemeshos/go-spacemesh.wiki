@@ -13,15 +13,17 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
 
 *NOTE* : `Service` and `Message` are declared in `p2p/service` but re-declared and exposed in `p2p` to expose them out of the `p2p` package easily.
 
-``` 
-Service :
+```golang
+type Service interface {
 SendMessage(nodeID string, protocol string, payload []byte) error
 RegisterProtocol(Protocol string) chan Message
 Shutdown()
+}
 
-Message:
+type Message interface {
 Data() []byte
 Sender() node.Node
+}
 ```
 
 ### `swarm`
