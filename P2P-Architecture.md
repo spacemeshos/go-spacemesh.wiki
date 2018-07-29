@@ -7,7 +7,8 @@ send a p2p message, broadcast or register a protocol to handle incoming messages
 
 It is the root `p2p` communication and it manages all the components used to establish a `p2p` network, send and broadcast messages.
 
-When a message is passed by a protocol it goes through the `Swarm`, the `Swarm` unpacks the message's from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `Swarm` uses this metadata to check the validity of the message, after it passed this check, it sends the payload to the protocol.
+When a message is received in the `Swarm` it unpacks the message from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `Swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the protocol.
+Any message payload that is sent to `Swarm` is packed with this format exactly and sent through a `net.Connection`.
 
 Protocols are registered to `Swarm` in order to receive messages directed to them.
 
