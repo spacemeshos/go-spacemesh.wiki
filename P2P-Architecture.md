@@ -32,7 +32,7 @@ type Message interface {
 }
 ```
 
-### Struct `Swarm`
+## Struct `Swarm`
 
 ### Description
 
