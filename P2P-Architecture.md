@@ -2,8 +2,8 @@
 
 ## Description 
 
-`p2p` package exposes minimal functions as a service to other components in Spacemesh. Any protocol in Spacemesh can
-send a p2p message, broadcast or register a callback to handle incoming messages of a specified type.
+`p2p` package exposes minimal peer-to-peer functionality as a service to other components in Spacemesh. Any protocol in Spacemesh can
+send a direct p2p message, broadcast to all peers or register a callback to handle incoming messages of a specified type.
 
 ### Public API
 
