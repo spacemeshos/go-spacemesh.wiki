@@ -1,6 +1,6 @@
-## Package - `p2p`
+## Package  `p2p`
 
-## Description 
+### Description 
 
 `p2p` package exposes minimal peer-to-peer functionality as a service to other components in Spacemesh. Any protocol in Spacemesh can
 send a direct p2p message, broadcast to all peers or register a callback to handle incoming messages of a specified type.
@@ -26,7 +26,7 @@ type Message interface {
 }
 ```
 
-### `swarm`
+### Struct `swarm`
 
 ### Description
 
@@ -50,7 +50,9 @@ Protocols are registered to a `swarm` in order to receive messages holding their
 
   Associating a protocol with a channel, all messages carrying the protocol name in the header will be delivered on the returned channel and will be structured according to the 'Message' interface.
 
-- `Bootstrap() error` - Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` protocol for the local node and continue doing the same with the results nodes until there are no new results or until the routing table is full. *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
+- `Bootstrap() error` - 
+
+Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` protocol for the local node and continue doing the same with the results nodes until there are no new results or until the routing table is full. *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
  
 ### Under the hood
 
