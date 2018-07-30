@@ -55,8 +55,8 @@ Protocols are registered to a `swarm` in order to receive messages holding their
 ### Under the hood
 
 When a message is sent using `Swarm.SendMessage`
-`Swarm` will find a peer in the `dht` and ask `ConnectionPool` for an active or new connection with that peer.
-once the connection is achieved it will wrap the message with a general protocol structure and attach metadata to it so the receiving ` Swarm` would be able to open it, read this metadata, validate signatures and route the message one of the registered protocols.
+`Swarm` will find the target peer in `dht` and ask `ConnectionPool` for a secured connection with that peer.
+Once the connection is achieved it will add a header to the payload and send the message to the remote `swarm` would be able to open it, read this metadata, validate signatures and route the message to the registered protocols.
 
 - `identity.LocalNode` - our `p2p` identity
 - `dht` - generate a `dht` for `p2p`, bootstrap it, manage it and issue `Kademlia` operations to lookup nodes.
