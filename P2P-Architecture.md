@@ -40,7 +40,8 @@ Protocols are registered to a `swarm` in order to receive messages holding their
 - `SendMessage(nodeID string, protocol string, payload []byte) error`
 
    Sends a direct P2P message to a specific nodeID.
-   To do so it creates or acquires a secured (encrypted) connection and sends the message with the protocol name attached in the message's header.
+   When a message is sent using `Swarm.SendMessage`, `Swarm` will find the target peer in `dht` and ask `ConnectionPool` for a secured connection with that peer.
+Once the connection is achieved it will add a header to the payload and send the message to the remote `swarm` would be able to open it, read this metadata, validate signatures and route the message to the registered protocols.
 *NOTE* : this function will block and might take time to lookup the node or create the connection.
 - `Broadcast(protocol string, payload []byte)` *NOTE* TODO: implement with gossip.
 
@@ -53,15 +54,6 @@ Protocols are registered to a `swarm` in order to receive messages holding their
 - `Bootstrap() error` - 
 
 Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` protocol for the local node and continue doing the same with the results nodes until there are no new results or until the routing table is full. *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
- 
-### Under the hood
-
-When a message is sent using `Swarm.SendMessage`
-`Swarm` will find the target peer in `dht` and ask `ConnectionPool` for a secured connection with that peer.
-Once the connection is achieved it will add a header to the payload and send the message to the remote `swarm` would be able to open it, read this metadata, validate signatures and route the message to the registered protocols.
-
-- `identity.LocalNode` - our `p2p` identity
-- `dht` - generate a `dht` for `p2p`, bootstrap it, manage it and issue `Kademlia` operations to lookup nodes.
 
 ### Message `Metadata` structure 
 
@@ -79,31 +71,34 @@ message Metadata {
 
 ### Dependencies
 
-   - `crypto` - Generating a key-pair identity and signing/veryfing messages.
-   - `log` - for logging purposes.
-   - `p2p/net` - to listen on `net` events and use `Connection` to send messages.
-   - `p2p/timesync` - time related operations such as checking a message time drift and our own drift against `NTP`
-   - `p2p/identity` - to create our own and handle other nodes in the network.
-   - `p2p/dht` - all `dht` operations used for looking up peers and saving a quick healthy "goto" peer list.
+   - `crypto`
+   - `log`
+   - `p2p/net`
+   - `p2p/timesync`
+   - `p2p/identity`
+   - `p2p/dht`
 
-## package `p2p/connectionpool`
-
+## Package `p2p/connectionpool`
+## Struct 'ConnectionPool'
 ### Description
 `ConnectionPool` stores all `net.Connection`s and make them available to all users of `net.Connection`.
-Outgoing and incoming connections will be created inside connectinopool and will be stores in a way that any client could use `ConnectionPool` to initiate or request a connection with a peer.
+All local connections are created by `ConnectionPool`, using 'Net'. Also 'ConnectionPool' is in charge of listening to new remote connections. Local and remote connections are treated the same by 'ConnectionPool' and at any given point there is at most one connection with any given peer.
 
 ### Public API
 
-- `NewConnectionPool(network networker, lPub crypto.PublicKey) *ConnectionPool` - constructs a connection pool from a `net` interface and a local public key. returns the created `*ConnectionPool`. this starts listening to new connection from the consumed `networker` interface.
-- `GetConnection(address string, remotePub crypto.PublicKey) (net.Connection, error)` - Tries to get a connection from the pool, if the connection doesn't exist we dial to this connection to initiate a new connection. this is a blocking function, it will block until a `net.Connection` or an error is returned. 
-- `Shutdown()` - gracefully shutsdown the connection pool by closing all the connection and returning all pending `GetConnection` queries.
+- `NewConnectionPool(network networker, lPub crypto.PublicKey) *ConnectionPool` - 
+Constructs a new connection pool. Once created, the 'ConnectionPool' will start listening to new remote connections from the `networker` interface.
+- `GetConnection(address string, remotePub crypto.PublicKey) (net.Connection, error)` - 
+Tries to fetch a connection from the pool, if the connection doesn't exist it will establish one using the networker interface. This is a blocking function, it will block until a `net.Connection` or an error is returned. 
+- `Shutdown()` - 
+Gracefully shuts down the connection pool by closing all the connections in the pool and releasing all pending `GetConnection` queries.
 
 ### Dependencies
 
 - `crypto`
-- `p2p/net` - Work with connections form `net`.
+- `p2p/net`
 
-## package `p2p/node`
+## Package `p2p/node`
 
 ### Description
 
