@@ -26,36 +26,38 @@ type Message interface {
 }
 ```
 
-### Struct `swarm`
+### Struct `Swarm`
 
 ### Description
 
-When a message is received, `swarm` unpack the message from its binary form to a structured format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`.  `swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the registered protocol.
-Any message payload that is sent by `swarm` is packed with this format exactly and sent using a `net.Connection`.
+When a message is received, `Swarm` unpack the message from its binary form to a structured format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`. `Swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the registered protocol.
+Any message payload that is sent by `Swarm` is packed with this format exactly and sent using a `net.Connection`.
 
-Protocols are registered to a `swarm` in order to receive messages holding their protocol name.
+Protocols are registered to a `Swarm` in order to receive messages holding their protocol name.
 
 ### Public API
 
 - `SendMessage(nodeID string, protocol string, payload []byte) error`
 
    Sends a direct P2P message to a specific nodeID.
-   When a message is sent using `Swarm.SendMessage`, `Swarm` will find the target peer in `dht` and ask `ConnectionPool` for a secured connection with that peer.
-Once the connection is achieved it will add a header to the payload and send the message to the remote `swarm` would be able to open it, read this metadata, validate signatures and route the message to the registered protocols.
+   When a message is sent using `Swarm.SendMessage`, `Swarm` will find the target peer in `DHT` and ask `ConnectionPool` for a secured connection with that peer.
+Once the connection is achieved it will add a header to the payload and send the message to the remote `Swarm` would be able to open it, read this metadata, validate signatures and route the message to the registered protocols.
 *NOTE* : this function will block and might take time to lookup the node or create the connection.
-- `Broadcast(protocol string, payload []byte)` *NOTE* TODO: implement with gossip.
+- `Broadcast(protocol string, payload []byte)` - 
 
+*NOTE* TODO: implement with gossip.
    Disseminates a message to the node's neighbours via the gossip protocol
 
 - `RegisterProtocol(Protocol string) chan Message` -
 
-  Associating a protocol with a channel, all messages carrying the protocol name in the header will be delivered on the returned channel and will be structured according to the 'Message' interface.
+  Associating a protocol with a channel, all messages carrying the protocol name in the header will be delivered on the returned channel and will be structured according to the `Message` interface.
 
 - `Bootstrap() error` - 
 
-Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` protocol for the local node and continue doing the same with the results nodes until there are no new results or until the routing table is full. *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
+Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` protocol for the local node and continue doing the same with the results nodes until there are no new results or until the routing table is full. 
+*NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
 
-### Message `Metadata` structure 
+### Message `Metadata` 
 
 ```protobuf
 message Metadata {
@@ -79,15 +81,15 @@ message Metadata {
    - `p2p/dht`
 
 ## Package `p2p/connectionpool`
-## Struct 'ConnectionPool'
+## Struct `ConnectionPool`
 ### Description
 `ConnectionPool` stores all `net.Connection`s and make them available to all users of `net.Connection`.
-All local connections are created by `ConnectionPool`, using 'Net'. Also 'ConnectionPool' is in charge of listening to new remote connections. Local and remote connections are treated the same by 'ConnectionPool' and at any given point there is at most one connection with any given peer.
+All local connections are created by `ConnectionPool`, using `Net`. Also `ConnectionPool` is in charge of listening to new remote connections. Local and remote connections are treated the same by `ConnectionPool` and at any given point there is at most one connection with any given peer.
 
 ### Public API
 
 - `NewConnectionPool(network networker, lPub crypto.PublicKey) *ConnectionPool` - 
-Constructs a new connection pool. Once created, the 'ConnectionPool' will start listening to new remote connections from the `networker` interface.
+Constructs a new connection pool. Once created, the `ConnectionPool` will start listening to new remote connections using the `networker` interface.
 - `GetConnection(address string, remotePub crypto.PublicKey) (net.Connection, error)` - 
 Tries to fetch a connection from the pool, if the connection doesn't exist it will establish one using the networker interface. This is a blocking function, it will block until a `net.Connection` or an error is returned. 
 - `Shutdown()` - 
