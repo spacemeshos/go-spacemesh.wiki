@@ -30,8 +30,8 @@ type Message interface {
 
 ### Description
 
-When a message is received in the `swarm` it unpacks the message from binary to a general format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`,  `swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the protocol.
-Any message payload that is sent to `swarm` is packed with this format exactly and sent through a `net.Connection`.
+When a message is received, `swarm` unpack the message from its binary form to a structured format which holds basic data about the message as `Timestamp`, `ClientVersion`, `AuthorSign` and `Protocol`.  `swarm` uses this metadata to check the validity of the message, after the message passed this check, it sends the payload to the registered protocol.
+Any message payload that is sent by `swarm` is packed with this format exactly and sent using a `net.Connection`.
 
 Protocols are registered to a `swarm` in order to receive messages holding their protocol name.
 
@@ -39,19 +39,18 @@ Protocols are registered to a `swarm` in order to receive messages holding their
 
 - `SendMessage(nodeID string, protocol string, payload []byte) error`
 
-   sends a direct P2P message to a specific nodeID.
-   to do so it creates or acquires a secured (encrypted) connection and sends the message with the protocol name attached as metadata.
+   Sends a direct P2P message to a specific nodeID.
+   To do so it creates or acquires a secured (encrypted) connection and sends the message with the protocol name attached in the message's header.
 *NOTE* : this function will block and might take time to lookup the node or create the connection.
 - `Broadcast(protocol string, payload []byte)` *NOTE* TODO: implement with gossip.
 
-   Disseminates a message to the node's neighbors and starting a gossip protocol
+   Disseminates a message to the node's neighbours via the gossip protocol
 
 - `RegisterProtocol(Protocol string) chan Message` -
 
-  Registering a protocol name to a channel that is sending messages as the `Message` interface.
-  the received channel should be listening to handle incoming messages from this protocol type. (See *Protocols*)
+  Associating a protocol with a channel, all messages carrying the protocol name in the header will be delivered on the returned channel and will be structured according to the 'Message' interface.
 
-- `Bootstrap() error` - Bootstrap starts by registering the pre-configurated nodes, query them `FindNode` protocol about ourselves, then do the same to the results they return until we don't see any new results or we filled out routing table with more then our minimum random connections. *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
+- `Bootstrap() error` - Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` protocol for the local node and continue doing the same with the results nodes until there are no new results or until the routing table is full. *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
  
 ### Under the hood
 
