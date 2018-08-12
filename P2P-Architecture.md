@@ -499,3 +499,29 @@ it creates nodes that satisfy the `p2p.Service` interface.
 
 - `node` 
 - `service`
+
+## P2P Test Plan
+
+* empty field - not relevant for the test
+
+|   |  |  |  |  |  |  |  |  |  |
+|  :------ | :------ | :------ | :------ | :------ | :------ | :------ | :------ | :------ | :------ |
+|  **Test Desc** | **Total Nodes** | **Faulty nodes** | **Faulty Behaviour** | **Boot nodes** | **Bucket Size** | **Buckets qty** | **Min Routing table nodes** | **Flow Description** | **Expected Result** |
+|  Simple message exchange  | 2 |  |  |  |  |  |  | * Send ping message from node1 to node2<br/>* The reciever will be able to decrypt and read the message, he will send response<br/>* The receiver will update itself with the sending node<br/>* The sender will receive and succesfully decrypt the response | - Reciever output he got the message<br/>- Sender output he got the resposne <br/> |
+|  Multiple messages with one target node. (ex: to a bootnode) | 500 |  |  | 1 |  |  |  | - First node boot up<br/>- Boot rest of nodes<br/>- Update all nodes with first node and send it a message | - First node will output all messages<br/>- All 500 nodes will output a response form first node |
+|  Send message to unknown node<br/> ( Simple FindNode ) | 3 |  |  | 1 |  |  | 2 | - Start 1 node<br/>- Start 2 more nodes with node 1 as updated node.<br/>- send message between the node 2 and 3 <br/><br/> | Node 3 will get the message |
+|  Bootstrap  | 10/100/1000 |  |  | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 | - Start 3 boot nodes <br/>- Start 10 nodes preconfigured with the 5 boot nodes and bootstrap<br/> | 10 nodes will output bootstrap success |
+|  Bootstrap with disconnects | 10/100/1000 | random % | Disconnect after starting | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | 10 - random nodes will output bootstrap success |
+|  Bootstrap with message drops | 10/100/1000 | random % | drop messages | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | 10 nodes will output bootstrap success |
+|  Bootstrap with message delay | 10/100/1000 | random % | delay messages | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | 10 nodes will output bootstrap success |
+|  Send message to node we don’t know after Bootstrap.<br/> | 10/100/1000 |  |  | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 | - All bootstrap stages<br/>- Pick a single node <br/>- Try send a message to a node that is not in its routing table | the node will output the message |
+|  Send message to node we don’t know after Bootstrap.<br/> | 10/100/1000 | random % |  | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 | - All bootstrap stages<br/>- Pick a single node <br/>- Try send a message to a node that is not in its routing table | the node will output the message |
+|  Send message to node we don’t know after Bootstrap.<br/> with disconnect | 10/100/1000 | random % | Disconnect after starting | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 | - All bootstrap stages<br/>- Pick a single node <br/>- Try send a message to a node that is not in its routing table | the node will output the message |
+|  Send message to node we don’t know after Bootstrap.<br/> with message drops | 10/100/1000 | random % | drop messages | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 | - All bootstrap stages<br/>- Pick a single node <br/>- Try send a message to a node that is not in its routing table | the node will output the message |
+|  Send message to node we don’t know after Bootstrap.<br/> with message delay | 10/100/1000 | random % | delay messages | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 | - All bootstrap stages<br/>- Pick a single node <br/>- Try send a message to a node that is not in its routing table | the node will output the message |
+|  **Benchmarks** |  |  |  |  |  |  |  |  |  |
+|  Measure message latency | 2 |  |  |  |  |  |  | Send message from node a to b | Measure pingpong<br/> time.  |
+|  Measure SendMessage to unknown after bootstrap | 10/100/1000 | random % |  | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | Metric :<br/>- Count FindNode operations (Hops)<br/>- Total time<br/>- avg findnode op time |
+|  Measure SendMessage to unknown after bootstrap with disconnect | 10/100/1000 | random % | disconnect | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | Metric :<br/>- Count FindNode operations (Hops)<br/>- Total time<br/>- avg findnode op time |
+|  Measure SendMessage to unknown after bootstrap with message drops | 10/100/1000 | random % | drops messages | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | Metric :<br/>- Count FindNode operations (Hops)<br/>- Total time<br/>- avg findnode op time |
+|  Measure SendMessage to unknown after bootstrap with message delay | 10/100/1000 | random % | delay messages | 3 / 5 / 10 | 20-100 | 16-128<br/> | 5-50 |  | Metric :<br/>- Count FindNode operations (Hops)<br/>- Total time<br/>- avg findnode op time |
