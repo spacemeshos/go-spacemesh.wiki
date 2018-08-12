@@ -67,3 +67,32 @@ The Dolev Strong implementation contains these main methods:
 ### DSC Testing
 TBD
 
+## Dolev String Test Plan
+
+|   |  |  |
+|  ------ | ------ | ------ |
+|  **Test Desc** | **Result** |  |
+|  **Sanity** |  |  |
+|  One honest sender | output received all nodes in layer | v |
+|  Multiple honest synchronous senders | all outputs are received | v |
+|  Sender joins layer with new message | all outputs are received | v |
+|  **Malicious Sender** |  |  |
+|  Invalid signature | protocol instance will fail |  |
+|  Sender sends 2 messages at start | protocol instance will fail | v |
+|  Sender sends message A to 50% and message B to 50% | protocol instance will fail | v |
+|  Sender sends message with delay of k rounds | protocol instance will fail | v |
+|  Sender sends 1 message at start and 1 message with delay of k rounds | protocol instance will fail | v |
+|  Sender signs message multiple times | All outputs received? | v |
+|  **Malicious Receiver** |  |  |
+|  Receiver sends different value after some other receivers signed it | protocol instance will fail - perhaps | v |
+|  Mafia: multiple malicious senders k send message with k signatures in round k | protocol instance will fail |  |
+|  Receiver withholding messages for k rounds | protocol instance will fail | v |
+|  Receiver re sends message in round k | ?? |  |
+|  T+2 malicious senders | ?? |  |
+|  Receiver sends output only to remaining_nodes / 2 | ?? |  |
+|  **Network** |  |  |
+|  Run happy flow with delays of up to 1 round time | output received all nodes in layer |  |
+|  K receivers do not send messages at all | output received all nodes in layer |  |
+|  **Benchmarking** |  |  |
+|  Send 8mb message | Check timing issues |  |
+
