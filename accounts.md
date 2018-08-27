@@ -1,5 +1,7 @@
 ## User Accounts
 
+**This spec is outdated an no longer valid - please ignore**
+
 A Spacemesh user account is a `secp256k1` key pair. The account id and address is its base58-encoded public key. It is the user's responsibility to secure his or her private account key.
 
 Users work with accounts in the `wallet app` which is part of the `Spacemesh UI App`.
