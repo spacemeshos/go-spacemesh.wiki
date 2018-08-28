@@ -7,7 +7,7 @@
 - We are using Cobra for the CLI app shell
 
 ### Runtime Metrics
-- We plan using [go-merics](https://github.com/rcrowley/go-metrics) for system metrics
+- We plan using [go-metrics](https://github.com/rcrowley/go-metrics) for system metrics
 
 ### Local DB
 - We are using go-leveldb for a key-value db
