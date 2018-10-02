@@ -1,17 +1,18 @@
 Our short-term high-level product plan is to build [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1) and [MVP2](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2) and release testnets and mainnets for this products according to the project [roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap).
 
-Our longer-term high-level prouct plan is to implement, test and roll-out additional capabilities and features to the platform in subsequent releases until the full platform is released as Spacemesh 1.0. 
+Our longer-term high-level product plan is to implement, test and roll-out additional capabilities and features to the platform in subsequent incremental releases until the full platform is released as Spacemesh 1.0. 
 
 ## Spacemesh 0.1
 The main use case case of MVP1 is to support [Spacemesh Coin]() cryptocurrency transactions between anyone and to award Spacemesh coins to validators who run full Spacemesh nodes on the Spacemesh mainent. The full node implements the Spacemesh consensus protocol and other protocols to support this use case.
 
-The release includes the following main software components:
+### The release includes the following main software components
 
 1. The Spacemesh [full node](go-spacemesh)
 2. Spacemesh [POET service](https://github.com/spacemeshos/POET)
 3. Spacemesh [App](https://github.com/spacemeshos/app) - wallet and dashboard
 4. `Spacemesh Gateway` - Foundation nodes providing the `Spacemesh API` over https-json
-5. `Spacemesh API` - Common API provided by gateways and full nodes.
+5. `Spacemesh API` - Common API provided by gateways and full nodes
+6. `Spacemesh Tap` - get `Spacemesh Coins` on testnets
 
 [Use cases here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
@@ -26,17 +27,17 @@ This release features and components:
 
 ## Release 0.3
 
-Main new features:
+### Main new features
 - Payment channels - many-to-many micro transactions support
 - Developers SDK - the Spacemesh SDK for building Spacemesh apps 
 
-Release new components:
+### Release new components
 - `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway` updates to support payment channels
 - `Spacemesh SDK` - Javascript library for node.js server apps and client-side web apps
 
 ## Release 1.0
 
-Release features and components:
+### Release features and components
 - Generalized state channels - offload app state from the blockmesh
 - `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway`, `Spacemesh SDK` updates to support state channels
 
