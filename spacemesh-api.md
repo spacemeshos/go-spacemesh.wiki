@@ -1,13 +1,28 @@
-## Spacemesh API
-The Spacemesh API is the main way for clients to interact with the OS.
-The API defines the platforms supported operations for clients. There are 3 main concrete implementation of the API:
-1. Internal Spacemesh API.
-This implementation is internal to the go-spacemesh node software. The implementation of this API communicate directly with internal OS Services via well-defined APIs to provide capabilities to clients.
-2. http-json API
-Provided by a Spacemesh p2p node to expose the API on a well known tcp/ip endpoint. The implementation forwards requests to the Spacemesh API.
-3. grpc API
-Provided by a Spacemesh p2p node to expose the Spacemesh API to grpc clients. The implementatoin forwards requests to the internal Spacemesh API. As an  example, the `Spacemesh UI App` uses the grpc API to provide wallet and dashboard functionality to end users.
+## About Spacemesh API
 
-The `Spacemesh HTTP gateway` also implements the http-json and grpc APIs to allow light clients to connect to the platform and execute transactions.
+The `Spacemesh API` should be the main way for clients to interact with the OS using various available end points. The API defines all platforms supported operations and services for clients regardless of their internal implementation details.
 
-Design question: does it suffice to provide a grpc API - how mature are web grpc/http2 clients ?
+The `Spacemesh API` is going to be well-defined and versioned.
+
+#### Spacemesh Full Node
+- The Spacemesh full node should implement the Spacemesh API.
+- This implementation is internal to the go-spacemesh full node software.
+- The implementation of this API communicates directly with internal OS Services via well-defined APIs to provide capabilities to clients.
+- All API endpoints exposed by the Spacemesh full node should use the internal API implementation.
+
+The Spacemesh full node should provide the following Spacemesh API endpoints to external clients.
+
+1. `http-json API`
+Provided by a Spacemesh p2p node to expose the API on a well known tcp/ip endpoint. The implementation forwards requests to the Spacemesh API
+
+2. `grpc API`
+Provided by a Spacemesh p2p node to expose the Spacemesh API to grpc clients. The implementation forwards requests to the internal Spacemesh API. As an  example, the `Spacemesh UI App` uses the grpc API to provide wallet and dashboard functionality to end users
+
+#### Spacemesh Gateway
+The `Spacemesh Gateway` implements the `http-json API` and the  `grpc API` to allow light clients, dapps and wallets to connect to the platform and execute transactions over the Internet using https or the grpc protocols.
+
+#### Spacemesh SDK
+- The `Spacemesh SDK` provides the Spacemesh API to clients as a npm Javascript library and will use the `Spacemesh Gateway` end point to provide the API functionality.
+
+#### Spacemesh Browser Extension
+- The `Spacemesh Browser Extension` will provide the API to web clients.

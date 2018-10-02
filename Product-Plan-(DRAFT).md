@@ -8,14 +8,15 @@ The main use case case of MVP1 is to support [Spacemesh Coin]() cryptocurrency t
 
 ### Release main software components
 
-1. The Spacemesh [full node](go-spacemesh)
-2. Spacemesh [POET service](https://github.com/spacemeshos/POET)
-3. Spacemesh [App](https://github.com/spacemeshos/app) - wallet and dashboard
+1. [Spacemesh full p2p node](go-spacemesh)
+2. [Spacemesh POET service](https://github.com/spacemeshos/POET)
+3. [Spacemesh App](https://github.com/spacemeshos/app) - Wallet and Dashboard
 4. `Spacemesh Gateway` - Foundation nodes providing the `Spacemesh API` over https-json
-5. `Spacemesh API` - Common API provided by gateways and full nodes
-6. `Spacemesh Tap` - get `Spacemesh Coins` on testnets
+5. [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api) - The common API provided by gateways and full nodes
+6. [Spacemesh Tap](https://github.com/spacemeshos/go-spacemesh/wiki/tap) - get `Spacemesh Coins` on testnets
 
-### [Use cases ](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
+### Use cases
+- [Available here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
 ## Release 0.2 (MVP2)
 The main new feature of MVP2 is [smart contracts](https://github.com/spacemeshos/go-spacemesh/wiki/Smart-Contracts) support. In additional to MVP1 functionality, MVP2 enables developers to code, test, deploy and update smart contracts on the Spacemesh global computer and for users to interact with smart contracts using smart contract transactions. We'd like to build a modern wasm-based VM with Rust or Typescript as the main smart contracts supported languages.
@@ -24,7 +25,8 @@ The main new feature of MVP2 is [smart contracts](https://github.com/spacemeshos
 1. Spacemesh smart contracts dev tools
 2. `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway` updates to support smart contract transactions and reading programs state
 
-### [Use cases](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2)
+### Use cases
+- [Available here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2)
 
 ## Release 0.3
 
