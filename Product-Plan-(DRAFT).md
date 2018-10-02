@@ -6,6 +6,9 @@ Our longer-term high-level product plan is to implement, test and roll-out addit
 
 The main use case case of MVP1 is to support [Spacemesh Coin]() cryptocurrency transactions between anyone and to award Spacemesh coins to validators who run full Spacemesh nodes on the Spacemesh mainent. The full node implements the Spacemesh consensus protocol and other protocols to support this use case.
 
+The main goal of this release is to provide a basic working version of a permissionless and trustless Internet money that is secure, decentralized and scalable without using POW or PoStake.
+
+
 ### Release main software components
 
 1. [Spacemesh full p2p node](go-spacemesh)
@@ -18,8 +21,18 @@ The main use case case of MVP1 is to support [Spacemesh Coin]() cryptocurrency t
 ### Use cases
 - [Available here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
+---
+
 ## Release 0.2 (MVP2)
-The main new feature of MVP2 is [smart contracts](https://github.com/spacemeshos/go-spacemesh/wiki/Smart-Contracts) support. In additional to MVP1 functionality, MVP2 enables developers to code, test, deploy and update smart contracts on the Spacemesh global computer and for users to interact with smart contracts using smart contract transactions. We'd like to build a modern wasm-based VM with Rust or Typescript as the main smart contracts supported languages.
+
+The main goal of this release is to add smart contracts capabilities to the Spacemesh platforms.
+
+The main new feature of MVP2 is [smart contracts](https://github.com/spacemeshos/go-spacemesh/wiki/Smart-Contracts) support.
+
+In additional to MVP1 functionality, MVP2 enables developers to code, test, deploy and update smart contracts on the Spacemesh global computer and for users to interact with smart contracts using smart contract transactions.
+
+We'd like to build a modern wasm-based VM with `Rust` or `Typescript` as the main smart contracts supported programming languages.
+
 
 ### Release features and components
 1. Spacemesh smart contracts dev tools
@@ -28,17 +41,21 @@ The main new feature of MVP2 is [smart contracts](https://github.com/spacemeshos
 ### Use cases
 - [Available here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2)
 
+---
+
 ## Release 0.3
 
 ### Main new features
-- Payment channels - many-to-many micro transactions support
-- Developers SDK - the Spacemesh SDK for building Spacemesh apps
+- `Payment channels` - many-to-many micro transactions support
+- The `Spacemesh SDK` - an SDK for building Spacemesh apps
 
 ### Release new components
 - `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway` updates to support payment channels
-- `Spacemesh SDK` - Javascript library for node.js server apps and client-side web apps
+- `Spacemesh SDK` - A Javascript npm library for node.js server apps and client-side web apps
 
 ### Use cases
+
+----
 
 ## Release 1.0
 
