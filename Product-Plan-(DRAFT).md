@@ -1,11 +1,12 @@
 Our short-term high-level product plan is to build [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1) and [MVP2](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2) and release testnets and mainnets for this products according to the project [roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap).
 
-Our longer-term high-level product plan is to implement, test and roll-out additional capabilities and features to the platform in subsequent incremental releases until the full platform is released as Spacemesh 1.0. 
+Our longer-term high-level product plan is to implement, test and roll-out additional capabilities and features to the platform in subsequent incremental releases until the full platform is released as `Spacemesh 1.0`.
 
-## Spacemesh 0.1
+## Spacemesh 0.1 (MVP1)
+
 The main use case case of MVP1 is to support [Spacemesh Coin]() cryptocurrency transactions between anyone and to award Spacemesh coins to validators who run full Spacemesh nodes on the Spacemesh mainent. The full node implements the Spacemesh consensus protocol and other protocols to support this use case.
 
-### The release includes the following main software components
+### Release main software components
 
 1. The Spacemesh [full node](go-spacemesh)
 2. Spacemesh [POET service](https://github.com/spacemeshos/POET)
@@ -14,26 +15,28 @@ The main use case case of MVP1 is to support [Spacemesh Coin]() cryptocurrency t
 5. `Spacemesh API` - Common API provided by gateways and full nodes
 6. `Spacemesh Tap` - get `Spacemesh Coins` on testnets
 
-[Use cases here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
+### [Use cases ](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
-## Release 0.2
-The main new feature of MVP2 is smart contracts support. In additional to MVP1 functionality, MVP2 enables developers to code, test, deploy and update smart contracts on the Spacemesh global computer and for users to interact with smart contracts using smart contract transactions. We'd like to build a modern wasm-based VM with Rust or Typescript as the main smart contracts supported languages.
+## Release 0.2 (MVP2)
+The main new feature of MVP2 is [smart contracts](https://github.com/spacemeshos/go-spacemesh/wiki/Smart-Contracts) support. In additional to MVP1 functionality, MVP2 enables developers to code, test, deploy and update smart contracts on the Spacemesh global computer and for users to interact with smart contracts using smart contract transactions. We'd like to build a modern wasm-based VM with Rust or Typescript as the main smart contracts supported languages.
 
-This release features and components:
+### Release features and components
 1. Spacemesh smart contracts dev tools
 2. `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway` updates to support smart contract transactions and reading programs state
 
-[Supported use cases here](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2)
+### [Use cases](https://github.com/spacemeshos/go-spacemesh/wiki/MVP2)
 
 ## Release 0.3
 
 ### Main new features
 - Payment channels - many-to-many micro transactions support
-- Developers SDK - the Spacemesh SDK for building Spacemesh apps 
+- Developers SDK - the Spacemesh SDK for building Spacemesh apps
 
 ### Release new components
 - `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway` updates to support payment channels
 - `Spacemesh SDK` - Javascript library for node.js server apps and client-side web apps
+
+### Use cases
 
 ## Release 1.0
 
@@ -41,7 +44,7 @@ This release features and components:
 - Generalized state channels - offload app state from the blockmesh
 - `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway`, `Spacemesh SDK` updates to support state channels
 
-Supported use cases here
+### Use cases
 
 ----
 
