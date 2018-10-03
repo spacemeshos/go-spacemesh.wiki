@@ -11,7 +11,7 @@ The main goal of this release is to provide a basic working version of a permiss
 
 ### Release main software components
 
-1. [Spacemesh full p2p node](go-spacemesh)
+1. [Spacemesh full p2p node](https://github.com/spacemeshos/go-spacemesh)
 2. [Spacemesh POET service](https://github.com/spacemeshos/POET)
 3. [Spacemesh App](https://github.com/spacemeshos/app) - Wallet and Dashboard
 4. `Spacemesh Gateway` - Foundation nodes providing the `Spacemesh API` over https-json
@@ -33,7 +33,6 @@ In additional to MVP1 functionality, MVP2 enables developers to code, test, depl
 
 We'd like to build a modern wasm-based VM with `Rust` or `Typescript` as the main smart contracts supported programming languages.
 
-
 ### Release features and components
 1. Spacemesh smart contracts dev tools
 2. `Spacemesh full node`, `Spacemesh API` and `Spacemesh Gateway` updates to support smart contract transactions and reading programs state
@@ -54,6 +53,9 @@ We'd like to build a modern wasm-based VM with `Rust` or `Typescript` as the mai
 - `Spacemesh SDK` - A Javascript npm library for node.js server apps and client-side web apps
 
 ### Use cases
+1. Add `Spacemesh Coins` or token payments features your app.
+
+This use case will be implemented using the `Spacemesh SDK` and a 'Spacemesh API Provider' such as the `Spacemesh Browser Extension` for web apps.
 
 ----
 
@@ -66,16 +68,18 @@ We'd like to build a modern wasm-based VM with `Rust` or `Typescript` as the mai
 ### Use cases
 
 ----
-## Product Entities
+## Resources
 
-### Spacemesh API
-### Spacemesh SDK
-### Spacemesh Gateway
-### Spacemesh Full Node
-### Spacemesh Browser Extension
-### Spacemesh Wallet
-### Spacemesh dashboard
-### Spacemesh App
+- [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api)
+- [Spacemesh Full Node](https://github.com/spacemeshos/go-spacemesh)
+- [Spacemesh Wallet](https://github.com/spacemeshos/app/wiki/wallet)
+- [Spacemesh App](https://github.com/spacemeshos/app)
+- [Spacemesh POET](https://github.com/spacemeshos/poet)
+- Spacemesh SDK
+- Spacemesh Gateway
+- Spacemesh API Provider
+- Spacemesh Browser Extension
+
 
 ### Testnets & Mainnet
 - All releases be deployed to testnets for testing, bug fixing and audits purposes before going live on the Spacemesh mainent
