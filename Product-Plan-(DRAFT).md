@@ -66,8 +66,18 @@ We'd like to build a modern wasm-based VM with `Rust` or `Typescript` as the mai
 ### Use cases
 
 ----
+## Product Entities
 
-## Testnets & Mainnet
+### Spacemesh API
+### Spacemesh SDK
+### Spacemesh Gateway
+### Spacemesh Full Node
+### Spacemesh Browser Extension
+### Spacemesh Wallet
+### Spacemesh dashboard
+### Spacemesh App
+
+### Testnets & Mainnet
 - All releases be deployed to testnets for testing, bug fixing and audits purposes before going live on the Spacemesh mainent
 - Once we are satisfied with the level of security and robustness of a release, we will release it to mainent
 
