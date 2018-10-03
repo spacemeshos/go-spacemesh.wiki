@@ -32,8 +32,10 @@ Transactions are signed by user in the wallet app
 
 ## Spacemesh API methods
 1. Read canonical account onchain meta-data and balance
-2. Access transactions history log
-3. Get current layer number, number of blocks and transactions.
+2. Get the confirmed transactions for a layer (transactions that modified the state, not just entered the blockmesh)
+3. Get current layer number, number of blocks and transactions
+4. Execute the a transaction
+5. Get transaction receipt based on a transaction hash if it was confirmed
 
 ## Network testing highlights
 Part of the goals of the testnet is to perform various tests required to finalize the platform for a mainent release.
