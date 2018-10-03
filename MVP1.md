@@ -31,11 +31,14 @@ Transactions are signed by user in the wallet app
 1. Transfer coins between any two accounts. On-chain accounts should be created on demand on first transaction to an account.
 
 ## Spacemesh API methods
-1. Read canonical account onchain meta-data and balance
+1. Read canonical account onchain meta-data (e.g. nonce) and balance
 2. Get the confirmed transactions for a layer (transactions that modified the state, not just entered the blockmesh)
 3. Get current layer number, number of blocks and transactions
-4. Execute the a transaction
+4. Execute the a transaction (signed and unsigned variants)
 5. Get transaction receipt based on a transaction hash if it was confirmed
+6. Get meta-data for a layer number
+7. Get account ids (requires user confirmation for Spacemesh Wallet or Spacemesh Browser Extension)
+
 
 ## Network testing highlights
 Part of the goals of the testnet is to perform various tests required to finalize the platform for a mainent release.
