@@ -4,4 +4,9 @@
 - Improved wallet and Spacemesh UI App
 
 ## Use Cases
-- To be added here
+1. Write a smart contract
+2. Deploy a smart contract to testnet
+3. Call a smart contract method from a client such as the Spacemesh Wallet
+4. Get smart contract state
+5. Test a smart contract
+6. Deploy a smart contract to mainnet
