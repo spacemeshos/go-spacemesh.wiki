@@ -21,7 +21,7 @@ Implemented by a Spacemesh p2p node to provide the Spacemesh API to grpc clients
 The `Spacemesh Gateway` implements the `http-json API` and the  `grpc API` to allow light clients, dapps and wallets to connect to the platform and execute transactions over the Internet using https or the grpc protocols. It provides the Spacemesh API via these endpoints.
 
 #### Spacemesh SDK
-- The `Spacemesh SDK` provides the Spacemesh API to clients as a npm Javascript library and using the `Spacemesh Gateway` end point.
+- The `Spacemesh SDK` provides the Spacemesh API to clients as a npm Javascript library and using the `Spacemesh Gateway` end point. The SDK enables Javascript apps to integrate Spacemesh functionality. In the future, additional sdks will be made available to enable Spacemesh integrate with non-javascript apps.
 
 #### Spacemesh Browser Extension
-- The `Spacemesh Browser Extension` will provide the API to web clients.
+- The `Spacemesh Browser Extension` provides the API to web clients via the Spacemesh SDK.
