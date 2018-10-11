@@ -53,10 +53,7 @@ Protocols are registered to a `Swarm` in order to receive messages holding their
    protocols.
    *NOTE* : this function will block and might take time to lookup the node or create the connection.
 - `Broadcast(protocol string, payload []byte)` - 
-
-   TODO: implement with gossip.
-   
-   Disseminates a message to the node's neighbours via the gossip protocol
+   Disseminates a message to the node's neighbors via the gossip protocol. check out [Gossip Protocol](https://github.com/spacemeshos/go-spacemesh/wiki/Gossip-Protocol)
 
 - `RegisterProtocol(Protocol string) chan Message` -
 
@@ -499,6 +496,10 @@ it creates nodes that satisfy the `p2p.Service` interface.
 
 - `node` 
 - `service`
+
+
+## Package `gossip` 
+Information about the gossip protocol is in - [Gossip Protocol](https://github.com/spacemeshos/go-spacemesh/wiki/Gossip-Protocol)
 
 ## P2P Test Plan
 
