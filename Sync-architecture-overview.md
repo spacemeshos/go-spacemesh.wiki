@@ -70,4 +70,4 @@ Public API
       * PeersLatestLayer() ![](https://drive.google.com/open?id=12UX9LNUxN_zM6Q5hAe9tcNcvyL551eSH)- get latest layer index known to peers 
 
 
-[https://drive.google.com/open?id=12UX9LNUxN_zM6Q5hAe9tcNcvyL551eSH]
+[(https://drive.google.com/open?id=12UX9LNUxN_zM6Q5hAe9tcNcvyL551eSH)]
