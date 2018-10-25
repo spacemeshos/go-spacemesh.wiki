@@ -13,7 +13,7 @@ Public API
         type Service interface {
             Start()
             ForceSync() chan bool
-            GetStatus() Status
+            Status() Status
             Close()
         }
   
@@ -22,7 +22,7 @@ Public API
         
         type Layers interface {
             AddLayer(layer []Block)
-            GetLayerCount() int
+            LayerCount() int
         }
 
 
@@ -38,7 +38,7 @@ Public API
             type Sync struct {   
                 p2p         p2p.Service
                 layers      Layers
-                sv          BlockValidator
+                bv          BlockValidator
                 config      Configuration
                 forceSync   chan bool
                 exit        chan bool
