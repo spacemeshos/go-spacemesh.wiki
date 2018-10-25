@@ -67,7 +67,12 @@ Public API
 
       * CheckSyntacticValidty(block Block) bool - validates block 
 
-      * PeersLatestLayer() ![](https://drive.google.com/open?id=12UX9LNUxN_zM6Q5hAe9tcNcvyL551eSH)- get latest layer index known to peers 
+      * PeersLatestLayer() - get latest layer index known to peers 
 
-![](https://drive.google.com/open?id=1CqhHX4d3ujNxyxCsLTboUNi-MGPyM3wY)
-![](https://drive.google.com/open?id=12UX9LNUxN_zM6Q5hAe9tcNcvyL551eSH)
+
+
+### sync sequence diagram 
+
+
+![](https://github.com/almogdepaz/pics/blob/master/sync.jpg)
+
