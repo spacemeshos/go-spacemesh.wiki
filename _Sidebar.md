@@ -1,5 +1,5 @@
 ### Getting Started
-* [Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
+* [Roadmap](https://github.com/spacemeshos/product/blob/master/roadmap.md)
 * [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
 * [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
