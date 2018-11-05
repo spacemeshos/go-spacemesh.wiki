@@ -12,18 +12,18 @@
 ## Milestone 1 - `Catch a Fire` - Q2 2018
 - Published [White Paper 1](https://spacemesh.io/whitepaper1/) with initial protocols tech specs 
 
-## Milestone 2 - `Nice & Smooth` - Q3 2018
+## Milestone 2 - `Nice & Smooth` - Q4 2018
 - Publish *White Paper 2* with full protocols specs and security proofs
 
-## Milestone 3 - `Rings of Saturn` - Q1 2019
+## Milestone 3 - `Rings of Saturn` - Q2 2019
 - MVP1 code-complete and testnet
 - Packaged node software for all major platforms running on testnet
 
-## Milestone 4 - `Giant Steps` - Q2 2019
+## Milestone 4 - `Giant Steps` - Q3 2019
 - MVP2 - code complete and testing on testnet
 - MVP1 mainnet launch - Spacemesh coin cryptocurrency 
 
-## Milestone 5 - `The Immortal` - Q3 2019
+## Milestone 5 - `The Immortal` - Q4 2019
 - MVP2 mainnet deployment
 - Integrated state channels, private transactions, and programability dev focus
 
