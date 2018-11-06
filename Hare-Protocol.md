@@ -50,6 +50,9 @@ The protocol iterates through four rounds until a consensus is reached. Each rou
 
 ### Package hare
 
+#### HL Block Diagram
+
+![Block Diagram](https://i.imgur.com/0GI7js1.png)
 
 ### Interfaces
 
