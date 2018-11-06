@@ -54,97 +54,101 @@ The protocol iterates through four rounds until a consensus is reached. Each rou
 ### Interfaces
 
 Byteable
-
-	Bytes() byte[]
-
+```golang
+Bytes() byte[]
+```
 
 Rolacle
-
-	Role(RoleRequest) RoleResponse
-
+```golang
+Role(RoleRequest) RoleResponse
+```
 Communicator
-
-	Broadcast(msg Byteable)	// broadcast msg
-	Inbox() chan Byteable	// channel to receive incoming message through
-
+```golang
+Broadcast(msg Byteable)	// broadcast msg
+Inbox() chan Byteable	// channel to receive incoming message through
+```
 
 Constants
-
-	MessageType: status, proposal, commit, notify
-	RoleType: passive, active, leader
-
+```golang
+MessageType: status, proposal, commit, notify
+RoleType: passive, active, leader
+```
 
 ### Structs
 
-RoleRequest
+#### RoleRequest
+```golang
+layerId
+iteration
+round
+nodeId
+```	
 
-	layerId
-	iteration
-	round
-	nodeId
-	
-
-RoleResponse
-
+#### RoleResponse
+```golang
 	role
 	proof
+```
 
+#### MockRolacle
+```golang
+Initialize()
+Role(RoleRequest) RoleResponse
+```
 
-MockRolacle
+#### Set
+```golang
+[]blocks // a set of blocks
+```
 
-	Initialize()
-	Role(RoleRequest) RoleResponse
+#### Parti
+```golang
+k    uint32 // the iteration number
+ki   uint32
+s    Set // the set of blocks
+cert Certificate
+```
 
-Set
-
-	blocks : map[BlockID]struct{}
-
-
+#### ConsensusInstance
+```golang
 Parti
+oracle    IRolacle
+comm	  Communicator
+startTime time.Time
+abort     chan struct{}
+round     uint32
+```
 
-	k    uint32 // the iteration number
-	ki   uint32
-	s    Set // the set of blocks
-	cert Certificate
+##### Public API
+```golang
+NewConsensusInstance(layer LayerId, comm Communicator, s Set, oracle Rolacle) ConsensusInstance
+Start()
+```
 
+#### Broker
+```golang
+p2p 		P2p.Service
+inbox 		map[LayerId]Communicator
+```
 
-ConsensusInstance
+##### PublicAPI
+```golang	
+NewBroker(p2p P2p.Service)				// create new broker
+Start()							// start listening to messages
+Communicator(layer LayerId) Communicator	// create new communicator	
+```	
 
-	Parti
-	oracle    IRolacle
-	comm	  Communicator
-	startTime time.Time
-	abort     chan struct{}
-	round     uint32
-	mutex     *sync.Mutex
+#### LayerCommunicator
+```golang
+layer LayerId
+p2p P2p.Service
+```
 
-	Public API
-		NewConsensusInstance(layer LayerId, comm Communicator, s Set, oracle Rolacle) ConsensusInstance
-		Start()
-
-
-Broker
-
-	p2p 		P2p.Service
-	inbox 		map[LayerId]Communicator
-
-PublicAPI
-	
-	NewBroker(p2p P2p.Service)				// create new broker
-	Start()							// start listening to messages
-	Communicator(layer LayerId) Communicator	// create new communicator	
-	
-
-LayerCommunicator
-
-	layer LayerId
-	p2p P2p.Service
-
-Public API
-
-	NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan Byteable) : Communicator
-	Broadcast(msg Byteable)
-	Inbox() : chan Byteable
-
+##### Public API
+```golang
+NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan Byteable) Communicator
+Broadcast(msg Byteable)
+Inbox() chan Byteable
+```
 
 ## Network Requirements
