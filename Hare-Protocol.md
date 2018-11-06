@@ -93,7 +93,7 @@ RoleResponse
 MockRolacle
 
 	Initialize()
-	Role(RoleRequest) : RoleResponse
+	Role(RoleRequest) RoleResponse
 
 Set
 
@@ -118,24 +118,29 @@ ConsensusInstance
 	round     uint32
 	mutex     *sync.Mutex
 
-
-
-Public API
-	NewAlgo(comm Communicator, s Set, oracle Rolacle)// add layer p2p
-	Start()
+	Public API
+		NewConsensusInstance(layer LayerId, comm Communicator, s Set, oracle Rolacle) ConsensusInstance
+		Start()
 
 
 Broker
+
 	p2p 		P2p.Service
 	inbox 		map[LayerId]Communicator
+
+PublicAPI
 	
 	NewBroker(p2p P2p.Service)				// create new broker
 	Start()							// start listening to messages
 	Communicator(layer LayerId) Communicator	// create new communicator	
 	
+
 LayerCommunicator
+
 	layer LayerId
-p2p P2p.Service
+	p2p P2p.Service
+
+Public API
 
 	NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan Byteable) : Communicator
 	Broadcast(msg Byteable)
