@@ -7,8 +7,8 @@ It is known in advance when an agreement process should start for each layer. On
 
 
 ## Definitions
-N - the number of active participants. <br />
-f - the number of active dishonest participants. <br />
+**N** - the number of active participants. <br />
+**f** - the number of active dishonest participants. <br />
 **Pi** - A participant in the consensus. <br />
 **Si** - The current set blocks observed by Pi. <br />
 **Byzantine Agreement on Sets** - parties {Pi} are said to achieve byzantine agreement on sets {Si} if three conditions are satisfied:
@@ -53,22 +53,22 @@ The protocol iterates through four rounds until a consensus is reached. Each rou
 
 ### Interfaces
 
-Byteable
+#### Byteable
 ```golang
 Bytes() byte[]
 ```
 
-Rolacle
+#### Rolacle
 ```golang
 Role(RoleRequest) RoleResponse
 ```
-Communicator
+#### Communicator
 ```golang
 Broadcast(msg Byteable)	// broadcast msg
 Inbox() chan Byteable	// channel to receive incoming message through
 ```
 
-Constants
+#### Constants
 ```golang
 MessageType: status, proposal, commit, notify
 RoleType: passive, active, leader
