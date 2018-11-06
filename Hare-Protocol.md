@@ -48,4 +48,98 @@ The protocol iterates through four rounds until a consensus is reached. Each rou
 
 ## Implementation
 
+### Package hare
+
+
+### Interfaces
+
+Byteable
+
+	Bytes() byte[]
+
+
+Rolacle
+
+	Role(RoleRequest) RoleResponse
+
+Communicator
+
+	Broadcast(msg Byteable)	// broadcast msg
+	Inbox() chan Byteable	// channel to receive incoming message through
+
+
+Constants
+
+	MessageType: status, proposal, commit, notify
+	RoleType: passive, active, leader
+
+
+### Structs
+
+RoleRequest
+
+	layerId
+	iteration
+	round
+	nodeId
+	
+
+RoleResponse
+
+	role
+	proof
+
+
+MockRolacle
+
+	Initialize()
+	Role(RoleRequest) : RoleResponse
+
+Set
+
+	blocks : map[BlockID]struct{}
+
+
+Parti
+
+	k    uint32 // the iteration number
+	ki   uint32
+	s    Set // the set of blocks
+	cert Certificate
+
+
+ConsensusInstance
+
+	Parti
+	oracle    IRolacle
+	comm	  Communicator
+	startTime time.Time
+	abort     chan struct{}
+	round     uint32
+	mutex     *sync.Mutex
+
+
+
+Public API
+	NewAlgo(comm Communicator, s Set, oracle Rolacle)// add layer p2p
+	Start()
+
+
+Broker
+	p2p 		P2p.Service
+	inbox 		map[LayerId]Communicator
+	
+	NewBroker(p2p P2p.Service)				// create new broker
+	Start()							// start listening to messages
+	Communicator(layer LayerId) Communicator	// create new communicator	
+	
+LayerCommunicator
+	layer LayerId
+p2p P2p.Service
+
+	NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan Byteable) : Communicator
+	Broadcast(msg Byteable)
+	Inbox() : chan Byteable
+
+
 ## Network Requirements
