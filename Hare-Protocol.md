@@ -64,8 +64,8 @@ Role(RoleRequest) RoleResponse
 ```
 #### Communicator
 ```golang
-Broadcast(msg Byteable)	// broadcast msg
-Inbox() chan Byteable	// channel to receive incoming message through
+Broadcast(msg Byteable)		// broadcast msg
+Inbox() chan *pb.HareMessage	// channel to receive incoming message through
 ```
 
 #### Constants
@@ -78,16 +78,16 @@ RoleType: passive, active, leader
 
 #### RoleRequest
 ```golang
-layerId
-iteration
-round
-nodeId
+layerId   uint32
+iteration uint32
+round     uint32
+nodeId    uint32
 ```	
 
 #### RoleResponse
 ```golang
-	role
-	proof
+role
+proof
 ```
 
 #### MockRolacle
@@ -133,8 +133,8 @@ inbox 		map[LayerId]Communicator
 
 ##### PublicAPI
 ```golang	
-NewBroker(p2p P2p.Service)				// create new broker
-Start()							// start listening to messages
+NewBroker(p2p P2p.Service) Broker		// create new broker
+Start()						// start listening to messages
 Communicator(layer LayerId) Communicator	// create new communicator	
 ```	
 
@@ -146,9 +146,9 @@ p2p P2p.Service
 
 ##### Public API
 ```golang
-NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan Byteable) Communicator
+NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan *pb.HareMessage) Communicator
 Broadcast(msg Byteable)
-Inbox() chan Byteable
+Inbox() chan *pb.HareMessage
 ```
 
 ## Network Requirements
