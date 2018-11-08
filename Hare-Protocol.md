@@ -65,11 +65,6 @@ Bytes() byte[]
 ```golang
 Role(RoleRequest) RoleResponse
 ```
-#### Communicator
-```golang
-Broadcast(msg Byteable)		// broadcast msg
-Inbox() chan *pb.HareMessage	// channel to receive incoming message through
-```
 
 #### Constants
 ```golang
@@ -138,20 +133,7 @@ inbox 		map[LayerId]Communicator
 ```golang	
 NewBroker(p2p P2p.Service) Broker		// create new broker
 Start()						// start listening to messages
-Communicator(layer LayerId) Communicator	// create new communicator	
+Inbox(layer LayerId) chan &pb.HareMessage	// create new communicator	
 ```	
-
-#### LayerCommunicator
-```golang
-layer LayerId
-p2p P2p.Service
-```
-
-##### Public API
-```golang
-NewLayerCommunicator(layer LayerId, p2p p2p.Service, inbox chan *pb.HareMessage) Communicator
-Broadcast(msg Byteable)
-Inbox() chan *pb.HareMessage
-```
 
 ## Network Requirements
