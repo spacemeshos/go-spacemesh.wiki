@@ -25,3 +25,4 @@
 * [Spacemesh App - Wallet and Dashboard](https://github.com/spacemeshos/spacemesh-app/wiki)
 * [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api)
 * [Tap](https://github.com/spacemeshos/go-spacemesh/wiki/tap)
+* [Global state](https://github.com/spacemeshos/go-spacemesh/wiki/Global-State)
