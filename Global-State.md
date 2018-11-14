@@ -81,7 +81,7 @@ If the global root hash will be determined only by blocks that have been receive
 
 
 
-###Other notes... TODO:
+### Other notes... TODO:
 * Data size limit: 50kb
 * Optimization: save only indexes of trans
 * Need to obtain consensus over values.
