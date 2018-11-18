@@ -70,21 +70,22 @@ These properties are needed for usability as well as for protocol constraints wh
 ## The problem of keeping state consistency in a mesh
 A challenge the mesh network poses is how to know what is the current correct global state tree of all accounts. In blockchain, this is again an easy task since the transformations of the global state tree originate from one single block at a time. In blockmesh, the same state tree hash will be received only if the same blocks were received and applied by all nodes in the network. If a node haven’t received all the blocks or has been attacked and received malicious data, it will produce a different root hash and it’s account balances may be different. Ethereum overcomes this by including the root hash of the current global state tree in it’s blocks. In our mesh it is not quite easy. Blocks are received constantly by validators, they are then aggregated into “layers”. The layers are verified by two consensus algorithms. One is a real time algorithm that tries to achieve consensus over the valid blocks in the previous layer, and another internal consensus protocol that over time will calculate the validity of each block using a vote counting algorithm. The slower “tortoise” algorithm determines if the blocks are valid or not. 
 
-## Global state consistency in spacemesh:
-In order to allow all new nodes to know if their state is accurate, a global state root hash must be published on the blockmesh. The published root hash must be derived from a state which is surely in consensus between all nodes. This state can be derived only by processing blocks and transactions from previous layers which are irreversible valid. A layer will be considered irreversible:
+## Global state consistency in Spacemesh:
+In order to allow all new nodes to know if their state is accurate, a global state root hash must be published on the blockmesh. The published root hash must be derived from a state which is surely in consensus between all nodes. This state can be derived only by processing blocks and transactions from previous layers which are irreversibly valid. A layer will be considered irreversible:
 * All blocks in that layer are irreversible
 * All layers prior to the processed layer are irreversible as well
 
 This period is called the “Global state threshold”. Each node will publish its own state tree root hash on a block that's being mined alongside an aggregated hash of all transactions that were applied to receive the published root.
 
 ## Performing transactions in real time 
-If the global root hash will be determined only by blocks that have been received some time ago the actual account balances will be outdated and irrelevant for current transactions. To overcome this we will define a “local threshold” of blocks from which it can update it’s global root hash. The local threshold can is the last contextually valid layer. A contextually valid layer is 
-* A layer which all blocks are contextually valid
+If the global root hash will be determined only by blocks that have been many layers ago the actual account balances will be outdated and irrelevant for current transactions. To overcome this we will define a “local threshold” of blocks from which it can update it’s global root hash. The local threshold is the last contextually valid layer. A contextually valid layer is defined by the following parameters:
+* A layer in which all blocks are contextually valid
 * All previous layers are contextually valid as well
 
 This will allow to perform transactions on the current state but on the other hand it will pose a security risk, since the blocks within the local threshold have not passed the global threshold for certain consensus, making it unclear whether the transactions are valid and should be applied to the global state tree. 
 
-A node can detect a wrong state monitoring the blocks that were used to create the state. If a block is downvoted to . be contextually invalid, The state machine will revert to a layer prior to the layer and all layers must be replayed
+### Block state change handling
+A node can detect a wrong state monitoring the blocks that were used to create the state. If a block is downvoted to be contextually invalid, The state machine will revert to a layer prior to the layer of the modified block and will replay all blocks until the current contextually valid layer. 
 (TODO: what about the revert function? How far to the past it will revert the state? What happens when the state is reverted to all transactions performed on the chain?)
 
 
