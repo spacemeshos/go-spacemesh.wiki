@@ -30,7 +30,10 @@ A key validation that must take place before trying to parse transactions from t
  
 ## Transaction Processing:
 Performing transactions is applying a transformation to the global state tree. for a state tree S applying transaction will produce a new state S\` in the following manner: T(S) = S\`.
-Each state transition produces a new root hash that identifies the state uniquely. In order for the state tree to be consistent in between different clients transactions from a specific layer must be processed in the same order across all nodes (canonical state). To do so transactions from all blocks need to be first sorted to a specific order. This sort must be defined by a deterministic function, in a way that for a given set of transactions the order of the sorted transaction will be the same in between all nodes. Only then the transaction data can be used to transform the global state tree and apply transactions to the accounts.
+Each state transition produces a new root hash that identifies the state uniquely. In order for the state tree to be consistent in between different clients transactions from a specific layer must be processed in the same order across all nodes (canonical state). 
+
+### Transaction sorting
+Transaction sorting must be defined by a deterministic function, in a way that for a given set of transactions the order of the sorted transaction will be the same in between all nodes. Only then the transaction data can be used to transform the global state tree and apply transactions to the accounts.
 The sorting algorithm poses a security issue, lets say that the values are sorted by the hash of the transaction, in case an attacker wishes his transaction to come first in the sorted order, he can grind the hash by changing some parameters of the transaction. To overcome this, transactions must be hashed by some random number which is known to all validators at the time of the validation such as the random beacon hash. TODO: discuss usage of the random beacon oracle for this.
 
 ### Duplicate Transactions: 
