@@ -66,6 +66,17 @@ Bytes() byte[]
 Role(RoleRequest) RoleResponse
 ```
 
+####Identifiable
+```golang
+Id() uint32
+```
+
+####NetworkService
+```golang
+RegisterProtocol(protocol string) chan service.Message
+Broadcast(protocol string, payload []byte) error
+```
+
 #### Constants
 ```golang
 MessageType: status, proposal, commit, notify
@@ -131,9 +142,9 @@ inbox 		map[LayerId]Communicator
 
 ##### PublicAPI
 ```golang	
-NewBroker(p2p P2p.Service) Broker		// create new broker
-Start()						// start listening to messages
-Inbox(layer LayerId) chan &pb.HareMessage	// create new communicator	
+NewBroker(p2p P2p.Service) Broker			// create new broker
+Start()							// start listening to messages
+CreateInbox(iden Identifiable) chan *pb.HareMessage	// create new communicator	
 ```	
 
 ## Network Requirements
