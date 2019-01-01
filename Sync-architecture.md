@@ -22,8 +22,12 @@ sync depends on these packages in the project:
 
 
 ### Messages
+
+All messages are comprised of Req and Resp couples 
+
+
 		message FetchBlockReq {
-      		uint32 Id = 1;
+      		        uint32 Id = 1;
 		}
 
 		message FetchBlockResp {
@@ -44,7 +48,7 @@ sync depends on these packages in the project:
 		}
 
 		message LayerIdsResp {
-		repeated  uint32 ids = 1;
+		          repeated  uint32 ids = 1;
 		}
 
 		message Block {
