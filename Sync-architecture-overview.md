@@ -4,6 +4,11 @@
 ##### Description: 
 sync  exposes a service that syncs the state of the known valid layers
 
+### sync sequence diagram 
+
+
+![](https://github.com/almogdepaz/pics/blob/master/Sync%20Protocol.png)
+
 
 Public API
 * ###### Interface Service -
@@ -67,8 +72,5 @@ Public API
       * CheckSyntacticValidty(block Block) bool - validates block 
 
 
-### sync sequence diagram 
 
-
-![](https://github.com/almogdepaz/pics/blob/master/Sync%20Protocol.png)
 
