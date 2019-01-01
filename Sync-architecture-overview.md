@@ -88,6 +88,7 @@ Public API
 All of Sync's methods.
 
       * Start() - this starts the service basically running a gorutine that runs the sync when needed (timer / force sync)   
+      
       * Close() - closes all resources related to Sync 
 
       * ForceSync() chan bool - force a new sync
