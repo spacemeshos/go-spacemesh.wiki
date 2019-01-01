@@ -57,7 +57,7 @@ Public API
         }
 
 
-* ###### Interface BlockValidator  - (needs a better name )  
+* ###### Interface BlockValidator  
         type BlockValidator interface {
             CheckSyntacticValidty(block Block) bool
         }
@@ -66,17 +66,17 @@ Public API
 ## Structs
 
 * ###### Struct Syncer
- type Syncer struct {
-	Peers
-	logging.Logger
-	mesh.Mesh
-	BlockValidator
-	Configuration
-	*server.MessageServer
-	SyncLock  uint32
-	startLock uint32
-	forceSync chan bool
-	exit      chan struct{}
+         type Syncer struct {
+	      Peers
+	      logging.Logger
+	      mesh.Mesh
+	      BlockValidator
+ 	      Configuration
+	      *server.MessageServer
+	      SyncLock  uint32
+	      startLock uint32
+	      forceSync chan bool
+	      exit      chan struct{}
 }
   ###### Description -
    Sync implements the Service interface 
