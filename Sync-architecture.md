@@ -31,7 +31,6 @@ All messages are comprised of Req and Resp couples (marked by suffix)
 		}
 
 		message FetchBlockResp {
-			uint32 Id = 1;
 			Block block = 3;
 		}
 
