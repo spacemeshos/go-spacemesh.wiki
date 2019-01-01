@@ -14,7 +14,7 @@ sync depends on these packages in the project:
 
 
 
-### sync sequence diagram 
+### sync protocol sequence diagram 
 
 
 ![](https://github.com/almogdepaz/pics/blob/master/Sync%20Protocol.png)
