@@ -27,33 +27,33 @@ All messages are comprised of Req and Resp couples (marked by suffix)
 
 
 		message FetchBlockReq {
-      		   uint32 Id = 1;
+      		   uint32 Id;
 		}
 
 		message FetchBlockResp {
-			Block block = 3;
+			Block block;
 		}
 
 		message LayerHashReq {
-			  uint32 layer = 1;
+			  uint32 layer;
 		}
 
 		message LayerHashResp {
-			bytes hash = 1;
+			bytes hash;
 		}
 
 		message LayerIdsReq {
-			  uint32 layer = 1;
+			  uint32 layer;
 		}
 
 		message LayerIdsResp {
-		          repeated  uint32 ids = 1;
+		          repeated  uint32 ids;
 		}
 
 		message Block {
-			uint32 Id = 1;
-			uint32 layer = 2;
-			repeated uint32 VisibleMesh = 3;
+			uint32 Id;
+			uint32 layer;
+			repeated uint32 VisibleMesh;
                         ...
 		}
 
