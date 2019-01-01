@@ -11,7 +11,7 @@ sync  exposes a service that syncs the state of the known valid layers
 
 
 
-###Messages
+### Messages
 		message FetchBlockReq {
       		uint32 Id = 1;
 		}
