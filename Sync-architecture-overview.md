@@ -49,26 +49,21 @@ Public API
 
 
   ###### Public API 
-  * func New(p2p p2p.Service, layers Layers, configuration Configuration) Service - creats a new Sync instance 
-
+  * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
     All of Sync's methods.
 
       * Start() - this starts the service basically running a gorutine that runs the sync when needed (timer / force sync)   
-
+`
       * Close() - closes all resources related to Sync 
 
       * ForceSync() chan bool - force a new sync
-
-      * Status() Status - returns the sync status (RUNNING / IDLE) 
+      
+      * getLayerHashes(index mesh.LayerID) (map[string]Peer, error) - gets hash of layer block ids from each peer
 
       * getBlockIdsByLayer(idx int) ([]string, error)  - gets block ids for a specific layer (sync stops if no ids)
-
       * getBlockById(id string) Block - gets a block by its id 
 
       * CheckSyntacticValidty(block Block) bool - validates block 
-
-      * PeersLatestLayer() - get latest layer index known to peers 
-
 
 
 ### sync sequence diagram 
