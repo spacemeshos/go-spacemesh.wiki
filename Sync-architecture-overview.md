@@ -52,16 +52,16 @@ Public API
     an interface that represents the methods needed for interacting with the local block database
      
        type Mesh interface {
-	    AddLayer(layer *Layer) error
-	    GetLayer(i LayerID) (*Layer, error)
-	    GetBlock(id BlockID) (*Block, error)
-	    AddBlock(block *Block) error
-	    GetContextualValidity(id BlockID) (bool, error)
-	    LatestLocalLayer() uint32
-	    LatestLayer() uint32
-	    SetLatestLayer(idx uint32)
-	    Close()
-        }
+	      AddLayer(layer *Layer) error
+	      GetLayer(i LayerID) (*Layer, error)
+	      GetBlock(id BlockID) (*Block, error)
+	      AddBlock(block *Block) error
+	      GetContextualValidity(id BlockID) (bool, error)
+	      LatestLocalLayer() uint32
+	      LatestLayer() uint32
+	      SetLatestLayer(idx uint32)
+	      Close()
+            }
 
 
 * ###### Interface BlockValidator  
