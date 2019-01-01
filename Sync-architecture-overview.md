@@ -83,11 +83,10 @@ Public API
 
 
   ###### API 
-  * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
+      * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
     All of Sync's methods.
 
       * Start() - this starts the service basically running a gorutine that runs the sync when needed (timer / force sync)   
-`
       * Close() - closes all resources related to Sync 
 
       * ForceSync() chan bool - force a new sync
