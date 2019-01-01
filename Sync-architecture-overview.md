@@ -60,7 +60,8 @@ Public API
       
       * getLayerHashes(index mesh.LayerID) (map[string]Peer, error) - gets hash of layer block ids from each peer
 
-      * getBlockIdsByLayer(idx int) ([]string, error)  - gets block ids for a specific layer (sync stops if no ids)
+      * getIdsForHash(m map[string]Peer, index mesh.LayerID) (chan mesh.BlockID, error) -gets block ids for each layer hash
+
       * getBlockById(id string) Block - gets a block by its id 
 
       * CheckSyntacticValidty(block Block) bool - validates block 
