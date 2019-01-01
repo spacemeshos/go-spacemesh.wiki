@@ -10,6 +10,42 @@ sync  exposes a service that syncs the state of the known valid layers
 ![](https://github.com/almogdepaz/pics/blob/master/Sync%20Protocol.png)
 
 
+
+###Messages
+		message FetchBlockReq {
+      		uint32 Id = 1;
+		}
+
+		message FetchBlockResp {
+			uint32 Id = 1;
+			Block block = 3;
+		}
+
+		message LayerHashReq {
+			  uint32 layer = 1;
+		}
+
+		message LayerHashResp {
+			bytes hash = 1;
+		}
+
+		message LayerIdsReq {
+			  uint32 layer = 1;
+		}
+
+		message LayerIdsResp {
+		repeated  uint32 ids = 1;
+		}
+
+		message Block {
+			 uint32 Id = 1;
+			uint32 layer = 2;
+			repeated uint32 VisibleMesh = 3;
+		}
+
+
+
+
 Public API
 * ###### Interface Service -
  
