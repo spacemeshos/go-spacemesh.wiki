@@ -82,7 +82,7 @@ Public API
    Sync implements the Service interface 
 
 
-  ###### Public API 
+  ###### API 
   * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
     All of Sync's methods.
 
