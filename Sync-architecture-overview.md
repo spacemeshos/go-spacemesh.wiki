@@ -78,9 +78,6 @@ Public API
 	      forceSync chan bool
 	      exit      chan struct{}
 }
-  ###### Description -
-   Sync implements the Service interface 
-
 
   ###### API 
       * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
