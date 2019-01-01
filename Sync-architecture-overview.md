@@ -70,5 +70,5 @@ Public API
 ### sync sequence diagram 
 
 
-![](https://github.com/almogdepaz/pics/blob/master/sync.jpg)
+![](https://github.com/almogdepaz/pics/blob/master/Sync%20Protocol.png)
 
