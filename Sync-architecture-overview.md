@@ -49,9 +49,8 @@ sync  exposes a service that syncs the state of the known valid layers
 Public API
   
 * ###### Interface Mesh -  
-    an interface that represents the methods needed for interacting with the current layers we know 
-        
-        type Mesh interface {
+    an interface that represents the methods needed for interacting with the local block database
+       type Mesh interface {
 	    AddLayer(layer *Layer) error
 	    GetLayer(i LayerID) (*Layer, error)
 	    GetBlock(id BlockID) (*Block, error)
@@ -65,7 +64,7 @@ Public API
 
 
 * ###### Interface BlockValidator  
-        type BlockValidator interface {
+       type BlockValidator interface {
             CheckSyntacticValidty(block Block) bool
         }
 
