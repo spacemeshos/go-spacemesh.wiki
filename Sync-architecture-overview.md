@@ -7,6 +7,7 @@ a node in the spacemesh network must keep its local block database synced in ord
 the sync package contains the modules needed for keeping the local block database synchronised,
 
 sync depends on these packages in the project: 
+      
       p2p -  interface for interacting with peers and. 
       mesh - interface for interacting with the local block database.  
       protobuf - message serialisation 
