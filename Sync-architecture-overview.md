@@ -61,7 +61,7 @@ Public API
 	      LatestLayer() uint32
 	      SetLatestLayer(idx uint32)
 	      Close()
-            }
+          }
 
 
 * ###### Interface BlockValidator  
