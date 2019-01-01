@@ -65,8 +65,7 @@ Public API
 
 ## Structs
 
-* ###### Struct Sync
-        type Syncer struct {
+* ###### Struct type Syncer struct {
 	Peers
 	logging.Logger
 	mesh.Mesh
