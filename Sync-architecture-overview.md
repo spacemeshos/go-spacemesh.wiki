@@ -1,7 +1,7 @@
 
 #### Package Sync
 
-##### Description: 
+##### Introduction: 
 sync  exposes a service that syncs the state of the known valid layers
 
 ### sync sequence diagram 
