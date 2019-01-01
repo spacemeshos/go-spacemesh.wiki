@@ -51,6 +51,7 @@ sync depends on these packages in the project:
 			uint32 Id = 1;
 			uint32 layer = 2;
 			repeated uint32 VisibleMesh = 3;
+                        ...
 		}
 
 
