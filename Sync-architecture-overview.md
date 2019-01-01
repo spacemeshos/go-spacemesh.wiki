@@ -47,18 +47,8 @@ sync  exposes a service that syncs the state of the known valid layers
 
 
 Public API
-* ###### Interface Service -
- 
-  An interface that represents the methods required for a sync service.
-
-        type Service interface {
-            Start()
-            ForceSync() chan bool
-            Status() Status
-            Close()
-        }
   
-* ###### Interface Layers -  
+* ###### Interface Mesh -  
     an interface that represents the methods needed for interacting with the current layers we know 
         
         type Layers interface {
@@ -76,15 +66,18 @@ Public API
 ## Structs
 
 * ###### Struct Sync
-            type Sync struct {   
-                p2p         p2p.Service
-                layers      Layers
-                bv          BlockValidator
-                config      Configuration
-                forceSync   chan bool
-                exit        chan bool
-            }
-
+     type Syncer struct {
+	Peers
+	logging.Logger
+	mesh.Mesh
+	BlockValidator
+	Configuration
+	*server.MessageServer
+	SyncLock  uint32
+	startLock uint32
+	forceSync chan bool
+	exit      chan struct{}
+}
   ###### Description -
    Sync implements the Service interface 
 
