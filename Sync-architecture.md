@@ -23,11 +23,11 @@ sync depends on these packages in the project:
 
 ### Messages
 
-All messages are comprised of Req and Resp couples 
+All messages are comprised of Req and Resp couples (marked by suffix)
 
 
 		message FetchBlockReq {
-      		        uint32 Id = 1;
+      		   uint32 Id = 1;
 		}
 
 		message FetchBlockResp {
