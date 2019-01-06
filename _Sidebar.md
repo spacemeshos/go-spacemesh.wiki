@@ -4,6 +4,7 @@
 * [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
 
 ### Dev Guides
+* [Dev Milestones](https://github.com/spacemeshos/go-spacemesh/wiki/Dev-Milestones)
 * [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
 * [Coding](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 * [Design](https://github.com/spacemeshos/go-spacemesh/wiki/design)
