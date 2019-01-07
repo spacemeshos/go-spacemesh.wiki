@@ -23,6 +23,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 ## Requirements
 * PoST initialisation, proof and verification 
 * PoET proof, verification
+*
 
 ## Expected date
 TBD
