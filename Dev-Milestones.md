@@ -1,4 +1,4 @@
-# MS-1.0 - Expected date Fab 3rd, 2019
+# MS-1.0
 ## Requirements
 * P2P layer supporting DHT based on Kademlia, secured and authenticated sessions and proprietary Gossip protocol 
 * Synchronise newcomers with latest mesh
@@ -8,10 +8,13 @@
 * Maintaining accounts state (balance, nonce) up until the point of consensus 
 * Offchain BA on layer structure - complete Hare protocol support 
 
-## How will it be tested? 
+## Expected date
+Fab 3rd, 2019
+
+## Supported players 
 * Only honest miners
 * Only valid transactions
-* Malicious hare players (limited by half of the hare committee)
+* With malicious hare players (limited by half of the hare committee)
 
-Test plan - TBD
-Backlog - TBD
+## MS board
+https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-59f1e073ac463071b57d474f/boards?milestones=MS-1.0%232019-02-03&filterLogic=any&repos=108372143
