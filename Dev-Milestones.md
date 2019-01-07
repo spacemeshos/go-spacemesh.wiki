@@ -18,3 +18,17 @@ Fab 3rd, 2019
 
 ## MS board
 https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-59f1e073ac463071b57d474f/boards?milestones=MS-1.0%232019-02-03&filterLogic=any&repos=108372143
+
+# MS-2.0
+## Requirements
+* PoST initialisation, proof and verification 
+* PoET proof, verification
+
+## Expected date
+TBD
+
+## Supported players 
+TBD
+
+## MS board
+TBD
