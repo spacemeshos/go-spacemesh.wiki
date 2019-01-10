@@ -9,7 +9,7 @@
 * Offchain BA on layer structure - complete Hare protocol support 
 
 ## Expected date
-Fab 3rd, 2019
+Fab 14th, 2019
 
 ## Supported players 
 * Only honest miners
