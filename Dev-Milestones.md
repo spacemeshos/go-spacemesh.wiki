@@ -23,7 +23,23 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 ## Requirements
 * PoST initialisation, proof and verification 
 * PoET proof, verification
-*
+* VRF for layer committee
+* VRF for Hare committee
+* 
+
+## Expected date
+TBD
+
+## Supported players 
+TBD
+
+## MS board
+TBD
+
+# MS-3.0
+## Requirements
+* Full Tortoise impl. w/ self-healing
+* 
 
 ## Expected date
 TBD
