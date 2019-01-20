@@ -11,11 +11,14 @@ To read about the hare protocol itself please refer to this [page](https://githu
 **Hare Orchestrator** - orchestrates the collection of running consensus processes. The orchestrator is also in charge of collecting the outputs of the consensus processes
 
 
+#### High Level Block Diagram
+
+![Hare Orchestrator](https://i.imgur.com/Chp2YZm.png)
+
+![Consensus Process](https://i.imgur.com/6YfdDZ1.png)
+
+
 ### Package hare
-
-#### HL Block Diagram
-
-![Block Diagram](https://i.imgur.com/0GI7js1.png)
 
 ### Interfaces
 
