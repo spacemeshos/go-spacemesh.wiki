@@ -10,6 +10,7 @@ To read about the hare protocol itself please refer to this [page](https://githu
 
 **Hare Orchestrator** - orchestrates the collection of running consensus processes. The orchestrator is also in charge of collecting the outputs of the consensus processes
 
+### Design
 
 #### High Level Block Diagram
 
