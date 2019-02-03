@@ -4,7 +4,7 @@
 * Synchronise newcomers with the latest mesh
 * New tx API - receive tx from CLI wallet, broadcast it and store it in the tx pool
 * Offchain BA on layer structure - complete Hare protocol support (w/o signature validation)
-* Minimal mining w/o PoST commitment - publishing block based on fake oracle's eligibility with the real view, votes (i.e. hare result), and txs
+* Minimal mining w/o PoST commitment - publishing block based on fake oracle's eligibility with the real view, votes (i.e. hare result), and txs out of the tx pool
 * Minimal syntactic validation of new blocks - only validating eligibility based on fake oracle
 * Contextual validation of new blocks - optimized Tortoise, no self-healing
 * Maintaining accounts state (balance, nonce) up until the point of consensus  
