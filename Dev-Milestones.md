@@ -26,7 +26,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * PoET proof, verification
 * VRF for layer committee
 * VRF for Hare committee
-* 
+* Optimized Gossip
 
 ## Expected date
 TBD
