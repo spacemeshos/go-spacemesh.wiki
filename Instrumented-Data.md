@@ -21,13 +21,14 @@ Gauges are typically used for measured values like temperatures or current memor
 
 `OutboundPeers` - Gauge (prometheus: `peers`, `type: outbound`)
 The number of peers we have live outbound connection with.
- `InboundPeers` - Gauge  (prometheus: `peers`, `type: inbound`)
+
+`InboundPeers` - Gauge  (prometheus: `peers`, `type: inbound`)
 The number of peers we have live inbound connection with.
 
- `PeerRecv` - Counter   (prometheus: `peer_recv_bytes_total`)
+`PeerRecv` - Counter   (prometheus: `peer_recv_bytes_total`)
 The number of bytes recieved from a peer. (per peer)
 
- `PeerSend` - Counter  (prometheus: `peer_send_bytes_total`)
+`PeerSend` - Counter  (prometheus: `peer_send_bytes_total`)
 The number of bytes sent to a peer. (per peer)
 
 `NewGossipMessage` - Counter (prometheus: “total_gossip_message”, `message_type: new`)
