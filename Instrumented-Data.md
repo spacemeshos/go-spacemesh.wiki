@@ -32,7 +32,9 @@ The number of bytes sent to a peer. (per peer)
 
 `NewGossipMessage` - Counter (prometheus: “total_gossip_message”, `message_type: new`)
 The number of new gossip messages we have seen.
+
 `OldGossipMessages` - Counter (prometheus: “total_gossip_message”, `message_type: old`)
 The number of old (duplicate) gossip messages we have seen.
-`Invalid` - Counter (prometheus: “total_gossip_message”, `message_type: oldinvalid
+
+`InvalidGossipMessages` - Counter (prometheus: “total_gossip_message”, `message_type: invalid`)
 The number of invalid gossip messages we have seen.
