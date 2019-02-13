@@ -19,9 +19,7 @@ This implementation supports having more than one consensus concurrently as you 
 
 ![Hare Orchestrator](https://i.imgur.com/Chp2YZm.png)
 
-
-![Consensus Process](https://i.imgur.com/6YfdDZ1.png)
-
+![Consensus Process](https://i.imgur.com/tZ8Srbm.png)
 
 ## Implementation
 
