@@ -42,4 +42,4 @@ The orchestrator keeps track of the collection of running consensus processes. I
 ## Links
 [The hare protocol itself](https://github.com/spacemeshos/protocol/tree/master/hare)
 
-[The hare documentation documentation](https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
+[The hare documentation](https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
