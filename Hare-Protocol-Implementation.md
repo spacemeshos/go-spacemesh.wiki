@@ -26,11 +26,11 @@ This implementation supports having more than one consensus concurrently as you 
 
 ### The Broker
 Since there could be multiple consensus processes at a time, we are using a broker to dispatch the incoming messages of the protocol to the matching consensus process instance.
-The broker supports registration and unregistration of identifiable instances.
+The broker supports registration and un-registration of identifiable instances.
 On an incoming hare message, the broker will pick to see to which instance the message is intended to and write it to the registered channel.
 
 ### A Consensus Process
-A consensus processes is the implementation of the logic of the hare protocol.
+A consensus process is the implementation of the logic of the hare protocol.
 Since the moment the CP starts the protocol follows the rounds logic.
 Since each round has different messages and logic, we delegate some of that logic to **trackers**. Each message type has its corresponding tracker that is in charge to keep track of the relevant state for the specific message type.
 
