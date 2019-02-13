@@ -9,7 +9,7 @@ It is suggested to have a good understanding of [the hare protocol itself](https
 
 ### Background
 The hare protocol is used to achieve consensus on a given set of values.
-Most of the protocol logic is done in the ConsensusProcess.
+Most of the protocol's logic is done in the ConsensusProcess.
 This implementation supports having more than one consensus concurrently as you shall see later on when we describe the broker and the orchestrator.
 
 
