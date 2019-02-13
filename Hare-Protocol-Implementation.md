@@ -40,4 +40,5 @@ Orchestrates the collection of running consensus processes. The orchestrator is 
 
 ## Links
 [The hare protocol itself] (https://github.com/spacemeshos/protocol/tree/master/hare)
+
 [The hare documentation documentation] (https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
