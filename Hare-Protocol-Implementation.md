@@ -5,7 +5,7 @@
 ### Audience
 This page will describe the design and implementation details of the hare protocol.
 It is mainly intended for programmers who want to use it as a reference implementation.
-It is suggested to have a good understanding of [the hare protocol itself] (https://github.com/spacemeshos/protocol/tree/master/hare)
+It is suggested to have a good understanding of [the hare protocol itself](https://github.com/spacemeshos/protocol/tree/master/hare).
 
 ### Background
 The hare protocol is used to achieve consensus on a given set of values.
@@ -26,19 +26,20 @@ This implementation supports having more than one consensus concurrently as you 
 ## Implementation
 
 
-
 ### The Broker
-The broker is in charge of dispatching the messages of the hare protocol to the matching consensus process instance for handling
+Since there could be multiple consensus processes at a time, we are using a broker to dispatch the incoming messages of the protocol to the matching consensus process instance.
+The broker supports registration and unregistration of identifiable instances.
+On an incoming hare message, the broker will pick to see to which instance the message is intended to and write it to the registered channel.
 
 ### A Consensus Process
-A process of a consensus on a single set of values
+A consensus processes is the implementation of the logic of the hare protocol.
+Since the moment the CP starts the protocol follows the rounds logic.
+Since each round has different messages and logic, we delegate some of that logic to **trackers**. Each message type has its corresponding tracker that is in charge to keep track of the relevant state for the specific message type.
 
-#### Trackers
-
-### The Hare Orchestrator
-Orchestrates the collection of running consensus processes. The orchestrator is also in charge of collecting the outputs of the consensus processes
+### The Orchestrator
+The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
 
 ## Links
-[The hare protocol itself] (https://github.com/spacemeshos/protocol/tree/master/hare)
+[The hare protocol itself](https://github.com/spacemeshos/protocol/tree/master/hare)
 
-[The hare documentation documentation] (https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
+[The hare documentation documentation](https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
