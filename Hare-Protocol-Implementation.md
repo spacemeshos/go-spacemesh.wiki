@@ -36,11 +36,12 @@ Since each round has different messages and logic, we delegate some of that logi
 
 ### Trackers
 We have five trackers corresponding to the five message types:
-1. PreRoundTracker - can be asked to check if a set is provable by pre-round messages and to filter non-provable values.
-2.StatusTracker - can be asked to analyze the status messages, retrieve a proposal set, build an SVP for a proposal and check if an SVP is ready.
+1. PreRoundTracker - can be asked to check if a set is provable by pre-round messages and to filter non-provable values from a given set.
+2. StatusTracker - can be asked to analyze the status messages, retrieve a proposal set, build an SVP for a proposal and check if an SVP is ready.
 3. ProposalTracker - keeps track of conflicting proposals and the leading proposed set.
 4. CommitTracker - tracks if we have enough commits on the proposed set we are tracking. If so, it can build the corresponding certificate.
 5. NotifyTracker - can be asked for the number of notifications we witnessed for a specific set and check if we witnessed a specific certificate (since certificates are sent only as part of notification messages).
+
 Note: all trackers assume that the messages they receive are completely valid.
 
 ### Message Validator
