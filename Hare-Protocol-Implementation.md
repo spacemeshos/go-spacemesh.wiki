@@ -5,7 +5,7 @@
 ### Audience
 This page will describe the design and implementation details of the hare protocol.
 It is mainly intended for programmers who want to use it as a reference implementation.
-It is suggested to have a good understanding of [the hare protocol itself](https://github.com/spacemeshos/protocol/tree/master/hare).
+It is suggested to have a good understanding of [the hare protocol](https://github.com/spacemeshos/protocol/tree/master/hare).
 
 ### Background
 The hare protocol is used to achieve consensus on a given set of values.
