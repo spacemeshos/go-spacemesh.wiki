@@ -66,6 +66,6 @@ Due to time drifts, messages may appear as too early for some nodes. We want to 
 
 
 ## Links
-[The Hare protocol itself](https://github.com/spacemeshos/protocol/tree/master/hare)
+[The Hare protocol](https://github.com/spacemeshos/protocol/tree/master/hare)
 
 [The Hare documentation](https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
