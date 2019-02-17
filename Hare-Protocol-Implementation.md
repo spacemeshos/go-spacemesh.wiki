@@ -31,7 +31,7 @@ Since there could be multiple consensus processes at a time, we are using a brok
 The broker supports registration and un-registration of identifiable instances.
 On an incoming Hare message, the broker will pick in the message to check the instance id to which the message is intended to and pass it to the registered instance (through the corresponding channel).
 
-### Consensus Process
+### ConsensusProcess
 The consensus process is the implementation of the Hare protocol's logic.
 Since the moment the CP starts the protocol follows the rounds logic.
 Since each round has different messages and logic, we delegate some of that logic to **trackers**. Each message type has its corresponding tracker which keeps track of the relevant state for the specific message type.
@@ -46,7 +46,7 @@ We have five trackers corresponding to the five message types:
 
 Note: all trackers assume that the messages they receive are completely valid.
 
-### Message Validator
+### MessageValidator
 The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for three reasons:
 1. The Hare should report back to the p2p about result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p.
 2. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages).
@@ -57,9 +57,11 @@ The message validator exposes two main validation methods, one to validate synta
 The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
 
 
+## Special Cases
+
 ### Early Messages
 Due to time drifts, messages may appear as too early for some nodes. We want to allow buffering of messages that are intended for round r+1 even if they have arrived on round r. This required adjustments in two parts:
-1. Broker - if an early message is received before the corresponding ConsensusProcess has registered, we will not have an instance to dispatch the messages to. We currently buffer all early messages and send them on registration of the corresponding instance. A more complete solution is a work in progress. 
+1. Broker - if an early message is received before the corresponding ConsensusProcess has registered, we will not have an instance to dispatch the messages to. We currently buffer all early messages and send them on registration of the corresponding instance. A more complete solution is a work in progress [#544](https://github.com/spacemeshos/go-spacemesh/issues/544). 
 2. ConsensusProcess - after validating the syntax we use contextual validation to decide whether we should process the message in this round (contextually valid), buffer the message for the next round (early message) or ignore the message otherwise (contextually invalid)
 
 
