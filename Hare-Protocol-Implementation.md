@@ -61,7 +61,7 @@ The orchestrator keeps track of the collection of running consensus processes. I
 
 ### Early Messages
 Due to time drifts, messages may appear as too early for some nodes. We want to allow buffering of messages that are intended for round r+1 even if they have arrived on round r. This required adjustments in two parts:
-1. Broker - if an early message is received before the corresponding ConsensusProcess has registered, we will not have an instance to dispatch the messages to. We currently buffer all early messages and send them on registration of the corresponding instance. A more complete solution is a work in progress [#544](https://github.com/spacemeshos/go-spacemesh/issues/544). 
+1. Broker - if an early message is received before the corresponding ConsensusProcess has registered, we will not have an instance to dispatch the messages to. We currently buffer all early messages and send them on registration of the corresponding instance. A more complete solution is a work in progress ([#544](https://github.com/spacemeshos/go-spacemesh/issues/544)). 
 2. ConsensusProcess - after validating the syntax we use contextual validation to decide whether we should process the message in this round (contextually valid), buffer the message for the next round (early message) or ignore the message otherwise (contextually invalid)
 
 
