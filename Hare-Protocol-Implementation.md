@@ -45,7 +45,11 @@ We have five trackers corresponding to the five message types:
 Note: all trackers assume that the messages they receive are completely valid.
 
 ### Message Validator
-The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for two reasons: 1. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages). 2. Inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
+The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for three reasons:
+1. The Hare should report back to the p2p about result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p.
+2. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages).
+3. Inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
+
 
 ### Orchestrator
 The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
