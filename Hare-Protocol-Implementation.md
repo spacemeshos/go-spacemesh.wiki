@@ -65,6 +65,19 @@ Due to time drifts, messages may appear as too early for some nodes. We want to 
 2. ConsensusProcess - after validating the syntax we use contextual validation to decide whether we should process the message in this round (contextually valid), buffer the message for the next round (early message) or ignore the message otherwise (contextually invalid)
 
 
+## Testing
+
+### FixedRolacle
+The FixedRolacle is an intermediate implementation to the eligibility oracle which is meant to be used mainly for testing purposes. The reasons for this implementation are:
+1. Choosing a committee size of fixed size without worrying about the probability to get significantly bigger/smaller committee size. This is especially required for the testing since the typical numbers used are much lower and hence introduces higher variance.
+2. For the same reason, we want to have better control over the number of active honest/dishonest nodes.
+
+### Unit Tests
+
+
+### Complete & Integration Tests
+
+
 ## Links
 [The Hare protocol](https://github.com/spacemeshos/protocol/tree/master/hare)
 
