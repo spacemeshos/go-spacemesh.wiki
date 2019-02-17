@@ -32,7 +32,19 @@ On an incoming Hare message, the broker will pick in the message to check the in
 ### Consensus Process
 The consensus process is the implementation of the Hare protocol's logic.
 Since the moment the CP starts the protocol follows the rounds logic.
-Since each round has different messages and logic, we delegate some of that logic to **trackers**. Each message type has its corresponding tracker that is in charge to keep track of the relevant state for the specific message type.
+Since each round has different messages and logic, we delegate some of that logic to **trackers**. Each message type has its corresponding tracker which keeps track of the relevant state for the specific message type.
+
+### Trackers
+We have five trackers corresponding to the five message types:
+1. PreRoundTracker - can be asked to check if a set is provable by pre-round messages and to filter non-provable values.
+2.StatusTracker - can be asked to analyze the status messages, retrieve a proposal set, build an SVP for a proposal and check if an SVP is ready.
+3. ProposalTracker - keeps track of conflicting proposals and the leading proposed set.
+4. CommitTracker - tracks if we have enough commits on the proposed set we are tracking. If so, it can build the corresponding certificate.
+5. NotifyTracker - can be asked for the number of notifications we witnessed for a specific set and check if we witnessed a specific certificate (since certificates are sent only as part of notification messages).
+Note: all trackers assume that the messages they receive are completely valid.
+
+### Message Validator
+The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for two reasons: 1. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages). 2. Inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
 
 ### Orchestrator
 The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
