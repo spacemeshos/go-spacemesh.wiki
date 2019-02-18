@@ -12,6 +12,7 @@ It is suggested to have a good understanding of [the Hare protocol](https://gith
 The Hare protocol is used to achieve consensus on a given set of values.
 Most of the protocol's logic is done in the ConsensusProcess.
 This implementation supports having more than one consensus concurrently as you shall see later on when we describe the broker and the orchestrator.
+In order to achieve mesh validation faster and in a more secure way the results of the Hare protocol are used as votes in the mined block. I.e. each block created by a miner will include explicit votes on a set of valid blocks as received from the Hare consensus protocol.
 
 
 ## Design
