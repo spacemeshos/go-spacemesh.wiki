@@ -27,3 +27,4 @@
 * [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api)
 * [Tap](https://github.com/spacemeshos/go-spacemesh/wiki/tap)
 * [Global state](https://github.com/spacemeshos/go-spacemesh/wiki/Global-State)
+* [Reward Model](https://github.com/spacemeshos/go-spacemesh/wiki/Reward-model)
