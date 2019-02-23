@@ -1,4 +1,4 @@
-# The Hare Protocol Implementation
+# Hare Protocol Implementation
 
 ## Description
 
