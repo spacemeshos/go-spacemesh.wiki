@@ -93,8 +93,6 @@ All of Sync's methods.
 
       * getBlockById(id string) Block - gets a block by its id 
 
-      * CheckSyntacticValidty(block Block) bool - validates block 
-
 
 
 
