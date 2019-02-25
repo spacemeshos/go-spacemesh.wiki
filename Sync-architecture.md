@@ -8,7 +8,7 @@ the sync package contains the modules needed for keeping the local block databas
 
 sync depends on these packages in the project: 
       
-      p2p -  interface for interacting with peers and. 
+      p2p -  interface for interacting with peers. 
       mesh - interface for interacting with the local block database.  
       protobuf - message serialisation 
 
