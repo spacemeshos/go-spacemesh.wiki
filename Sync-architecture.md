@@ -9,7 +9,7 @@ the sync package contains the modules needed for keeping the local block databas
 sync depends on these packages in the project: 
       
       p2p -  interface for interacting with peers. 
-      mesh - interface for interacting with the local block database.  
+      mesh - struct representing the local block database.  
       protobuf - message serialisation 
 
 
@@ -61,30 +61,6 @@ All messages are comprised of Req and Resp couples (marked by suffix)
 
 
 Public API
-  
-* ###### Interface Mesh -  
-    an interface that represents the methods needed for interacting with the local block database
-     
-       type Mesh interface {
-	      AddLayer(layer *Layer) error
-	      GetLayer(i LayerID) (*Layer, error)
-	      GetBlock(id BlockID) (*Block, error)
-	      AddBlock(block *Block) error
-	      GetContextualValidity(id BlockID) (bool, error)
-	      LatestLocalLayer() uint32
-	      LatestLayer() uint32
-	      SetLatestLayer(idx uint32)
-	      Close()
-         }
-
-
-* ###### Interface BlockValidator  
-       type BlockValidator interface {
-            CheckSyntacticValidty(block Block) bool
-        }
-
-
-## Structs
 
 * ###### Struct Syncer
          type Syncer struct {
