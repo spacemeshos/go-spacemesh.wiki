@@ -5,7 +5,8 @@
 # Additional Units
 - Killocents (KCents). 1 Killocents equals to 10^3 Spacemesh cents
 - Megacents (MCents). 1 Megacents equals to 10^6 Spacemesh cents
-- Gigacents (GCents). 1 Gigacents equals to 10^9 Spacemesh cents and to 1 Spacemesh coin
+- Gigacents (GCents). 1 Gigacents equals to 10^9 Spacemesh cents
+- Spacemesh coin. 10^18 Spacemesh cents
 
 # Reasoning
 - We'd like to keep the units simple and to a minimum
