@@ -1,11 +1,11 @@
 # Basic Units
-- `Spacemesh Cent` - the basic unit of accounting for the native coin. Used mostly by developers in the code.
+- `Spacemesh Cent`(LERNER) - the basic unit of accounting for the native coin. Used mostly by developers in the code.
 - `Spacemesh Coin (SMC)`. 1 Spacemesh Coin equals 10^18 Spacemesh cents. Used for validation awards and as the name of the native coin of the Spacemesh mainnet.
 
 # Additional Units
-- `Killocents (KCents)`. 1 Killocents equals to 10^3 Spacemesh cents
-- `Megacents (MCents)`. 1 Megacents equals to 10^6 Spacemesh cents
-- `Gigacents (GCents)`. 1 Gigacents equals to 10^9 Spacemesh cents
+- `Killocents (KCents)(GAVRAD)`. 1 Killocents equals to 10^3 Spacemesh cents
+- `Megacents (MCents)(YOSHER)`. 1 Megacents equals to 10^6 Spacemesh cents
+- `Gigacents (GCents)(ALMOG)`. 1 Gigacents equals to 10^9 Spacemesh cents
 
 # Reasoning
 - We'd like to keep the units simple and to a minimum
