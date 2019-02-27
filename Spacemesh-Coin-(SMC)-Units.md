@@ -1,5 +1,5 @@
 # Basic Units
-- `Spacemesh Cent`(LERNER) - the basic unit of accounting for the native coin. Used mostly by developers in the code.
+- `Spacemesh Cent(LERNER)` - the basic unit of accounting for the native coin. Used mostly by developers in the code.
 - `Spacemesh Coin (SMC)`. 1 Spacemesh Coin equals 10^18 Spacemesh cents. Used for validation awards and as the name of the native coin of the Spacemesh mainnet.
 
 # Additional Units
