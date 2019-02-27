@@ -22,16 +22,26 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 
 # MS-2.0
 ## Requirements
-* PoST initialisation, proof and verification 
+### Node
+* PoST initialization, proof, and verification 
 * PoET proof, verification
 * VRF for layer committee
 * VRF for Hare committee
 * Optimized Gossip
-
+### App
+* Sign In / Sign Up screens
+* Send / Receive screen
+* Full node configuration screen
+### Automation
+* Construct Automation Pipeline to run tests on new code pushed to develop branch -The pipeline will include 1) build 2) deploy 3) test
+* Create stable cloud architecture to accommodate tests (including k8s cluster, elasticsearch, kibana, grafana, etc.)
+* Prevent vendor locking by utilizing both AWS and GCP
+* Verify optimized performance of elasticsearch in scale - design  indexes handling
+* Prepare test configuration management - enable control tests by explicit configuration
+* Design and implement an easy way to interact with Spacemesh nodes in k8s cluster through gRPC
+* Design and implement an easy way to write queries for elasticsearch through tests.
+* Make sure we are able to run Spacemesh network at scale.
 ## Expected date
-TBD
-
-## Supported players 
 TBD
 
 ## MS board
