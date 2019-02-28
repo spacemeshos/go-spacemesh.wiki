@@ -49,7 +49,7 @@ Note: all trackers assume that the messages they receive are completely valid.
 
 ### Message Validator
 The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for three reasons:
-1. The Hare should report back to the p2p about result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p.
+1. The Hare should report back to the p2p about the result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p (See Reporting Validation to P2P).
 2. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages).
 3. Inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
 
@@ -57,6 +57,9 @@ The message validator exposes two main validation methods, one to validate synta
 The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
 
 ## Special Cases
+
+### Reporting Validation to P2P
+The P2P has a mechanism to allow consuming protocols to report back to it with the validation result of the received message. This optimization allows honest nodes to not propagate invalid messages to the gossip network. We decided to include in the report only the eligibility and signature validations as both are independent of time drifts and context. Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
 
 ### Early Messages
 Due to time drifts, messages may appear as too early for some nodes. We want to allow buffering of messages that are intended for round `r+1` even if they have arrived on round `r`. This required adjustments in two parts:
