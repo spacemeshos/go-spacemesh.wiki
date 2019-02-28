@@ -69,9 +69,9 @@ Due to time drifts, messages may appear as too early for some nodes. We want to 
 ## Testing
 
 ### FixedRolacle
-The FixedRolacle is an intermediate implementation of the `eligibility oracle` which is meant to be used mainly for testing purposes. The reasons for this implementation are:
-1. Choosing a committee size of fixed size without worrying about the probability to get significantly bigger/smaller committee size. This is especially required for testing since the typical numbers used are much lower and hence introduces higher variance.
-2. For the same reason, we want to have better control over the number of active honest/dishonest nodes.
+The FixedRolacle is an intermediate implementation of the `eligibility oracle` which is meant to be used mainly for testing purposes. A fixed size committee is free of probability and hence:
+1. We cannot get a significantly bigger/smaller committee, just the exact provided size. This is especially required for testing since the typical numbers used are much lower and hence introduces higher variance.
+2. We have better control over the number of active honest/dishonest nodes.
 
 ### Unit Tests
 
