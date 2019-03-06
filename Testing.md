@@ -1,4 +1,4 @@
-## Testing
+## Unit Testing
 
 - We strive to get to **100% code coverage** to ensure high-quality but this is hard to achieve in practice - yes, this is not a typo :-)
 - Tests are the the best code documentation as they demonstrate how to use apis (functions, types, flows between types to achieve a goal)
@@ -62,3 +62,5 @@ make pkg=<NAME OF PACKAGE> cover
 - Local-node logging goes to console and to `/data-dir/log-id/node.log`
 - To log local-node specific entries use LocalNode.Info(),Debug(),etc....
 - Ti log app-level non local-node related entires use logger.Info(),etc....
+
+## System Testing
