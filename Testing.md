@@ -82,3 +82,9 @@ for overview and comparison of different options.
 * Configure **_`kubectl`_** command line access by running: [gcloud container clusters get-credentials.....](https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials)
 
 Now you should be able to run **_`kubectl`_** command to interact with the cluster.
+
+## Running the tests
+### Setup test execution framework
+* Install [Python 3.7](https://www.python.org/downloads/)
+* Install [pip3](https://pip.pypa.io/en/stable/installing/)
+* Install required python libraries (requirements)
