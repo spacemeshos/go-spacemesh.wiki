@@ -11,6 +11,7 @@
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
 * [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
+  *[Python required libraries]
 * [P2P Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/P2P-Architecture)
 * [Consensus Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Consensus-Architecture)
 * [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
