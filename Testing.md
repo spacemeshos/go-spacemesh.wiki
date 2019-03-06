@@ -1,4 +1,4 @@
-## Unit Testing
+# Unit Testing
 
 - We strive to get to **100% code coverage** to ensure high-quality but this is hard to achieve in practice - yes, this is not a typo :-)
 - Tests are the the best code documentation as they demonstrate how to use apis (functions, types, flows between types to achieve a goal)
@@ -63,4 +63,21 @@ make pkg=<NAME OF PACKAGE> cover
 - To log local-node specific entries use LocalNode.Info(),Debug(),etc....
 - Ti log app-level non local-node related entires use logger.Info(),etc....
 
-## System Testing
+# System Testing
+We execute system testing on top of Kubernetes cluster
+
+## Setup a Kubernetes cluster
+1. locally using [Minikube](https://github.com/kubernetes/minikube)
+2. on GCE with a single click in the web UI
+3. on AWS using [Kubernetes Operations](https://github.com/kubernetes/kops/blob/master/docs/aws.md)
+
+Please refer to [The official documentation](https://kubernetes.io/docs/getting-started-guides)
+for overview and comparison of different options. 
+
+## Running tests on Google Cloud Engine (GCE)
+### Connect to GCE
+* Install **_`gcloud`_** as part of [Google Cloud SDK](https://cloud.google.com/sdk)
+* Make sure you have credentials for GCloud. Run **_`gcloud auth login`_**
+* In order to run API calls, Run **_`gcloud auth application-default login`_**
+* Configure **_`kubectl`_** command line access by running: [gcloud container clusters get-credentials.....](https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials)
+Now you should be able to run **_`kubectl`_** command to interact with the cluster.
