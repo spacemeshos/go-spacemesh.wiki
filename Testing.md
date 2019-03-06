@@ -88,3 +88,7 @@ Now you should be able to run **_`kubectl`_** command to interact with the clust
 * Install [Python 3.7](https://www.python.org/downloads/)
 * Install [pip3](https://pip.pypa.io/en/stable/installing/)
 * Install required python libraries ([Requirements](https://github.com/spacemeshos/go-spacemesh/wiki/Python-required-libraries))
+### Run the tests
+We use [pytest](https://docs.pytest.org/en/latest/index.html) framework to run the tests
+1. Tests are are located in ....
+2. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
