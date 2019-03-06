@@ -80,4 +80,5 @@ for overview and comparison of different options.
 * Make sure you have credentials for GCloud. Run **_`gcloud auth login`_**
 * In order to run API calls, Run **_`gcloud auth application-default login`_**
 * Configure **_`kubectl`_** command line access by running: [gcloud container clusters get-credentials.....](https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials)
+
 Now you should be able to run **_`kubectl`_** command to interact with the cluster.
