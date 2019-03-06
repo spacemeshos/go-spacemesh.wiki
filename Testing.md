@@ -92,5 +92,5 @@ Now you should be able to run **_`kubectl`_** command to interact with the clust
 We use [pytest](https://docs.pytest.org/en/latest/index.html) framework to run the tests
 1. Tests are are located in ....
 2. export ElasticSearch password as environment variable. 
-   Run **_`export ES_PASSWD=<YOUR_PASSWORD>`_**
+   * Run **_`export ES_PASSWD=<YOUR_PASSWORD>`_**
 3. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
