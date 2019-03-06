@@ -24,9 +24,14 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 ## Requirements
 ### Node
 * PoST initialization, proof, and verification 
-* PoET proof, verification
+* PoET proof, verification, and service
+* NIPST orchestration 
+* Block syntactic validity including miner's activation and eligibility validation
 * VRF for layer committee
 * VRF for Hare committee
+* Integrating the signature schemes (Hare messages, tx/block validation)
+* Data deduplication on state
+* Finalizing swarm
 * Optimized Gossip
 ### App
 * Sign In / Sign Up screens
@@ -41,8 +46,9 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * Design and implement an easy way to interact with Spacemesh nodes in k8s cluster through gRPC
 * Design and implement an easy way to write queries for elasticsearch through tests.
 * Make sure we are able to run Spacemesh network at scale.
+
 ## Expected date
-TBD
+Apr 10th, 2019
 
 ## MS board
 TBD
