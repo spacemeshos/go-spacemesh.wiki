@@ -87,4 +87,4 @@ Now you should be able to run **_`kubectl`_** command to interact with the clust
 ### Setup test execution framework
 * Install [Python 3.7](https://www.python.org/downloads/)
 * Install [pip3](https://pip.pypa.io/en/stable/installing/)
-* Install required python libraries (requirements)
+* Install required python libraries ([Requirements](https://github.com/spacemeshos/go-spacemesh/wiki/Python-required-libraries))
