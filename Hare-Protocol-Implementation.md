@@ -68,14 +68,17 @@ Due to time drifts, messages may appear as too early for some nodes. We want to 
 
 ## Testing
 
-### FixedRolacle
+### Fixed Roles Oracle
 The FixedRolacle is an intermediate implementation of the `eligibility oracle` which is meant to be used mainly for testing purposes. A fixed size committee is free of probability and hence:
 1. We cannot get a significantly bigger/smaller committee, just the exact provided size. This is especially required for testing since the typical numbers used are much lower and hence introduces higher variance.
 2. We have better control over the number of active honest/dishonest nodes.
 
 ### Unit Tests
+Unit tests use many mocks in order to achieve high coverage. For example, you can find mocks of the p2p, message validation, roles oracle, different trackers and consensus process. When approaching to write unit tests we recommend to have a look at your need and the available mocks. Of course, you are encouraged to add new ones as needed.
 
-### Complete & Integration Tests
+### E2E & Integration Tests
+1. E2E tests use the p2p simulator. Examples can be found on consensus_test.go.
+2. Integration tests use the real p2p implementation in our system. Examples can be found on integration_test.go.
 
 ## Links
 [Hare protocol](https://github.com/spacemeshos/protocol/tree/master/hare)
