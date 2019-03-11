@@ -47,11 +47,14 @@ We have five trackers corresponding to the five message types:
 
 Note: all trackers assume that the messages they receive are completely valid.
 
-### Message Validator
-The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for three reasons:
-1. The Hare should report back to the p2p about the result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p (see Reporting Validation to P2P).
-2. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages).
-3. Inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
+### Message Validation
+Message validation is separated into two parts, the **MessageValidator** and **EligibilityValidator**. The former is used in the **CP** while the latter is used in the **broker**. The Hare should report back to the p2p about the result of a message validation. Contextual validation in CP is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p (see Reporting Validation to P2P). That is the reason for the separation of these two validators.
+
+#### Message Validator
+The message validator is used to validate messages in the CP. It exposes two main validation methods, one to validate syntax and the other to validate the context. This separation is beneficial since inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
+
+#### Eligibility Validator
+The validator used to validate messages on the broker level. This validation is part of the report sent back to the p2p (see Reporting Validation to P2P). It exposes a Validate method that validates the role of the sender and the signature of the message.
 
 ### Orchestrator
 The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
