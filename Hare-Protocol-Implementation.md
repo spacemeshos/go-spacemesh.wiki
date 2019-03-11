@@ -62,7 +62,7 @@ The orchestrator keeps track of the collection of running consensus processes. I
 ## Special Cases
 
 ### Reporting Validation to P2P
-The P2P has a mechanism to allow consuming protocols to report back to it with the validation result of the received message. This optimization allows honest nodes to discard invalid messages and save the cost of propagation in the gossip network. We decided to include in the report only the **contextual** (broke-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context.
+The P2P has a mechanism that requires gossip-based protocols to report back to it with the result of the message validation. This mechanism prevents honest nodes from propagating invalid messages over the gossip network. We decided to include in the report only the **contextual** (broke-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context.
 
 Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Contextual, eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
 
@@ -76,7 +76,7 @@ Due to time drifts, messages may appear as too early for some nodes. We want to 
 ## Testing
 
 ### Fixed Roles Oracle
-The FixedRolacle is an intermediate implementation of the `eligibility oracle` which is meant to be used mainly for testing purposes. A fixed size committee is free of probability and hence:
+The FixedRolacle is an intermediate implementation of the `eligibility oracle` which is used only for testing purposes. A fixed size committee is free of probability and hence:
 1. We cannot get a significantly bigger/smaller committee, just the exact provided size. This is especially required for testing since the typical numbers used are much lower and hence introduces higher variance.
 2. We have better control over the number of active honest/dishonest nodes.
 
