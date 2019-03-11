@@ -29,7 +29,7 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 ### Broker
 Since there could be multiple consensus processes at a time, we are using a broker to dispatch the incoming messages of the protocol to the matching consensus process instance.
 The broker supports registration and un-registration of instances.
-On an incoming Hare message, the broker will check message validity and report back to the p2p (see Reporting Validation to P2P). If validation succeeds, the broker will pick in the message to check the instance id to which the message is intended to and pass it to the registered instance (through the corresponding channel).
+On an incoming Hare message, the broker will check message validity and report back to the p2p (see Reporting Validation to P2P). If validation succeeds, the broker will pick in the message to check the instance id to which the message is intended to. If there is no registered process for this instance id, it will be buffered and passed later (see Early Messages). Otherwise, the broker will pass the messages to the registered instance (through the corresponding channel).
 
 ### Consensus Process
 The consensus process (CP) is the implementation of the Hare protocol's logic.
@@ -49,7 +49,7 @@ Note: all trackers assume that the messages they receive are completely valid.
 
 ### Message Validator
 The message validator exposes two main validation methods, one to validate syntax and the other to validate the context. The separation of these two validations is important for three reasons:
-1. The Hare should report back to the p2p about the result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p (See Reporting Validation to P2P).
+1. The Hare should report back to the p2p about the result of a message syntax validation. Contextual validation is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p (see Reporting Validation to P2P).
 2. We can check multiple contexts without repeating the whole validation. It is useful since we buffer messages that are intended for the next round (see Early Messages).
 3. Inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
 
@@ -59,7 +59,10 @@ The orchestrator keeps track of the collection of running consensus processes. I
 ## Special Cases
 
 ### Reporting Validation to P2P
-The P2P has a mechanism to allow consuming protocols to report back to it with the validation result of the received message. This optimization allows honest nodes to discard invalid messages and save the cost of propagation in the gossip network. We decided to include in the report only the **contextual** (broke-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context. Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Contextual, eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
+The P2P has a mechanism to allow consuming protocols to report back to it with the validation result of the received message. This optimization allows honest nodes to discard invalid messages and save the cost of propagation in the gossip network. We decided to include in the report only the **contextual** (broke-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context.
+
+Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Contextual, eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
+
 Please note that while referring to contextual validation in both the broker and the CP, the former refers to **layer context** while the latter refers to **round/iteration context**.
 
 ### Early Messages
