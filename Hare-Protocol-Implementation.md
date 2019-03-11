@@ -19,9 +19,9 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 
 ### High-Level Block Diagram
 
-![Hare Orchestrator](https://i.imgur.com/Chp2YZm.png)
+![Hare Orchestrator](https://i.imgur.com/jGYrF6l.png)
 
-![Consensus Process](https://i.imgur.com/ZMxf6zA.png)
+![Consensus Process](https://i.imgur.com/CaGLpCt.png)
 
 
 ## Implementation
