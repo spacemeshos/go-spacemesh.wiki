@@ -28,8 +28,8 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 
 ### Broker
 Since there could be multiple consensus processes at a time, we are using a broker to dispatch the incoming messages of the protocol to the matching consensus process instance.
-The broker supports registration and un-registration of identifiable instances.
-On an incoming Hare message, the broker will pick in the message to check the instance id to which the message is intended to and pass it to the registered instance (through the corresponding channel).
+The broker supports registration and un-registration of instances.
+On an incoming Hare message, the broker will check message validity and report back to the p2p (see Reporting Validation to P2P). If validation succeeds, the broker will pick in the message to check the instance id to which the message is intended to and pass it to the registered instance (through the corresponding channel).
 
 ### Consensus Process
 The consensus process (CP) is the implementation of the Hare protocol's logic.
@@ -59,7 +59,8 @@ The orchestrator keeps track of the collection of running consensus processes. I
 ## Special Cases
 
 ### Reporting Validation to P2P
-The P2P has a mechanism to allow consuming protocols to report back to it with the validation result of the received message. This optimization allows honest nodes to not propagate invalid messages to the gossip network. We decided to include in the report only the eligibility and signature validations as both are independent of time drifts and context. Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
+The P2P has a mechanism to allow consuming protocols to report back to it with the validation result of the received message. This optimization allows honest nodes to discard invalid messages and save the cost of propagation in the gossip network. We decided to include in the report only the **contextual** (broke-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context. Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Contextual, eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
+Please note that while referring to contextual validation in both the broker and the CP, the former refers to **layer context** while the latter refers to **round/iteration context**.
 
 ### Early Messages
 Due to time drifts, messages may appear as too early for some nodes. We want to allow buffering of messages that are intended for round `r+1` even if they have arrived on round `r`. This required adjustments in two parts:
