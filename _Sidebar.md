@@ -12,7 +12,7 @@
 * [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
 * [P2P Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/P2P-Architecture)
-* [Consensus Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Consensus-Architecture)
+* [Hare Protocol Implementation](https://github.com/spacemeshos/go-spacemesh/wiki/Hare-Protocol-Implementation)
 * [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
 * [Working with dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
 * [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
