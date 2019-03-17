@@ -93,4 +93,6 @@ We use [pytest](https://docs.pytest.org/en/latest/index.html) framework to run t
 1. Tests are are located in ....
 2. export ElasticSearch password as environment variable. 
    * Run **_`export ES_PASSWD=<YOUR_PASSWORD>`_**
-3. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
+3. Set environment variable: **_`GOOGLE_APPLICATION_CREDENTIALS`_**. This environment variable should hold a path to a json file that holds the service account credentials to access google cloud.
+**_`export GOOGLE_APPLICATION_CREDENTIALS="[PATH]"`_**
+4. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
