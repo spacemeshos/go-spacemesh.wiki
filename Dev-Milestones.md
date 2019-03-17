@@ -29,6 +29,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * Block syntactic validity including miner's activation and eligibility validation
 * VRF for layer committee
 * VRF for Hare committee
+* Reward scheme (block reward and tx fees)
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Data deduplication on state
 * Finalizing swarm
