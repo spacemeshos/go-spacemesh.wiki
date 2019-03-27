@@ -32,7 +32,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * Reward scheme (block reward and tx fees)
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Data deduplication on state
-* Finalizing swarm
+* P2P discovery over secured UDP
 * Optimized Gossip
 ### App
 * Sign In / Sign Up screens
