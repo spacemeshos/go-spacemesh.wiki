@@ -52,7 +52,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 Apr 10th, 2019
 
 ## MS board
-TBD
+https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-59f1e073ac463071b57d474f/boards?milestones=MS-2.0%232019-04-10&filterLogic=any&repos=108372143,169250432&showPipelineDescriptions=false
 
 # MS-3.0
 ## Requirements
