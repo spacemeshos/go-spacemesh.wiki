@@ -74,7 +74,7 @@ Public API
 	      startLock uint32
 	      forceSync chan bool
 	      exit      chan struct{}
-   }
+            }
 
   ###### API 
       * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
