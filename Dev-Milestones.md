@@ -57,12 +57,17 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 # MS-3.0
 ## Requirements
 ### Node
-* Multiple IDs on a single node
+* Multiple node (miner) IDs on a single go-spacemesh instance
 * Replace Protobuf with XDR
 * Dedup on the wire - support data references
 * Test sync, NIPST, PoET, reward scheme
 * Replace DHT with random sampling
 * Add weight and ticks support to the optimized tortoise
+* Finalize PoET
+* Mempool (TBD)
+
+### Automation
+* Local network simulation for integration testing
 
 ## Expected date
 TBD
