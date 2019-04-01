@@ -65,6 +65,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Add weight and ticks support to the optimized tortoise
 * Finalize PoET
 * Mempool (TBD)
+* Integrating the signature schemes (Hare messages, tx/block validation)
 
 ### Automation
 * Local network simulation for integration testing
