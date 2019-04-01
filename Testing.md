@@ -84,15 +84,16 @@ for overview and comparison of different options.
 Now you should be able to run **_`kubectl`_** command to interact with the cluster.
 
 ## Running the tests
-### Setup test execution framework
+### Setup test execution framework on your desktop
 * Install [Python 3.7](https://www.python.org/downloads/)
 * Install [pip3](https://pip.pypa.io/en/stable/installing/)
 * Install required python libraries ([Requirements](https://github.com/spacemeshos/go-spacemesh/wiki/Python-required-libraries))
-### Run the tests
-We use [pytest](https://docs.pytest.org/en/latest/index.html) framework to run the tests
-1. Tests are are located in ....
-2. export ElasticSearch password as environment variable. 
-   * Run **_`export ES_PASSWD=<YOUR_PASSWORD>`_**
-3. Set environment variable: **_`GOOGLE_APPLICATION_CREDENTIALS`_**. This environment variable should hold a path to a json file that holds the service account credentials to access google cloud.
-**_`export GOOGLE_APPLICATION_CREDENTIALS="[PATH]"`_**
-4. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
+    #### Run the tests
+    We use [pytest](https://docs.pytest.org/en/latest/index.html) framework to run the tests
+    1. Tests are are located in ....
+    2. export ElasticSearch password as environment variable. 
+       * Run **_`export ES_PASSWD=<YOUR_PASSWORD>`_**
+    3. Set environment variable: **_`GOOGLE_APPLICATION_CREDENTIALS`_**. This environment variable should hold a 
+    path to a json file that holds the service account credentials to access google cloud.
+    **_`export GOOGLE_APPLICATION_CREDENTIALS="[PATH]"`_**
+    4. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
