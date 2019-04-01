@@ -56,6 +56,25 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 
 # MS-3.0
 ## Requirements
+### Node
+* Multiple IDs on a single node
+* Replace Protobuf with XDR
+* Dedup on the wire - support data references
+* Test sync, NIPST, reward scheme
+* Replace DHT with random sampling
+* Add weight and ticks support to the optimized tortoise
+
+## Expected date
+TBD
+
+## Supported players 
+TBD
+
+## MS board
+TBD
+
+# MS-4.0
+## Requirements
 * Full Tortoise impl. w/ self-healing
 * 
 
