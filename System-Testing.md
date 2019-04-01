@@ -36,4 +36,13 @@ There are 2 options:
         4. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
 2. ### Run tests on Docker container
     * Expose Environment variables
+    ```
+    export GCLOUD_KEY=`cat <GCLOUD_KEY_JSON_PATH> | base64`
+    export PROJECT_NAME=<PROJECT_NAME>
+    export CLUSTER_NAME=<CLUSTER_NAME>
+    export CLUSTER_ZONE=<CLUSTER_ZONE>
+    export ES_PASSWD=<ELASTIC_SEARCH_PASSWORD>
+    ```
+    * Activate service account. 
+      Run: **_`gcloud auth activate-service-account $GCLOUD_EMAIL --key-file <PATH_TO_KEY_FILE>`_**
     * Run **_`make dockerrun-test`_**
