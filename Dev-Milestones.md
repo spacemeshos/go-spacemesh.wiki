@@ -68,7 +68,14 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Genesis flow
 ### App
-*
+* Integrating the signature schemes
+* Test tx/full node init flow against local node
+* Test app installation
+* Txs log screen
+* Settings screen
+* Network screen
+* Local node actions
+* Contacts screen
 ### Automation
 * Local network simulation for integration testing
 
