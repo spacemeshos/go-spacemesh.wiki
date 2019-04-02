@@ -63,15 +63,16 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Test sync, NIPST, PoET, reward scheme
 * Replace DHT with random sampling
 * Add weight and ticks support to the optimized tortoise
-* Finalize PoET
-* Mempool (TBD)
+* Finalize PoET (P2P integration, technical debts)
+* Finalize transactions (mempool, syntactic validation)
 * Integrating the signature schemes (Hare messages, tx/block validation)
-
+### App
+*
 ### Automation
 * Local network simulation for integration testing
 
 ## Expected date
-TBD
+May 29th, 2019
 
 ## Supported players 
 TBD
