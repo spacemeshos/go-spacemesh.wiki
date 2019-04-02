@@ -66,6 +66,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Finalize PoET (P2P integration, technical debts)
 * Finalize transactions (mempool, syntactic validation)
 * Integrating the signature schemes (Hare messages, tx/block validation)
+* Genesis flow
 ### App
 *
 ### Automation
