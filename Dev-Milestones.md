@@ -60,7 +60,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Multiple node (miner) IDs on a single go-spacemesh instance
 * Replace Protobuf with XDR
 * Dedup on the wire - support data references
-* Test sync, NIPST, PoET, reward scheme
+* Test Gossip, sync, NIPST, PoET, reward scheme
 * Replace DHT with random sampling
 * Add weight and ticks support to the optimized tortoise
 * Finalize PoET (P2P integration, technical debts)
