@@ -14,8 +14,8 @@ for overview and comparison of different options.
 * Install **_`gcloud`_** as part of [Google Cloud SDK](https://cloud.google.com/sdk)
 * Make sure you have credentials for GCloud. Run **_`gcloud auth login`_**
 * In order to run API calls, Run **_`gcloud auth application-default login`_**
-* gcloud config set project PROJECT_ID (from google cloud console)                                                                                                                                                                                       
-* gcloud container clusters get-credentials CLUSTER_NAME --region REGION (https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials)
+* **_`gcloud config set project`_** PROJECT_ID (from google cloud console)                                                                                                                                                                                       
+* **_`gcloud container clusters get-credentials`_** CLUSTER_NAME **_`--region`_** REGION (https://cloud.google.com/sdk/gcloud/reference/container/clusters/get-credentials)
 
 Now you should be able to run **_`kubectl`_** command to interact with the cluster.
 
