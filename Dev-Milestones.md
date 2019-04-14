@@ -28,7 +28,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * NIPST orchestration 
 * Block syntactic validity including miner's activation and eligibility validation
 * VRF for layer committee
-* VRF for Hare committee
+* ~VRF for Hare committee~
 * Reward scheme (block reward and tx fees)
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Data deduplication on state
@@ -57,6 +57,8 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 # MS-3.0
 ## Requirements
 ### Node
+* VRF for Hare committee
+* Epoch beacon
 * Multiple node (miner) IDs on a single go-spacemesh instance
 * Replace Protobuf with XDR
 * Dedup on the wire - support data references
@@ -67,6 +69,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Finalize transactions (mempool, syntactic validation)
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Genesis flow
+* Blacklisting and rate limiting
 ### App
 * Integrating the signature schemes
 * Test tx/full node init flow against local node
