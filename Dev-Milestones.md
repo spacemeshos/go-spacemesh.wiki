@@ -71,6 +71,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Finalize transactions (mempool, syntactic validation)
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Genesis flow
+* Software upgrade
 * Blacklisting and rate limiting
 ### App
 * Integrating the signature schemes
