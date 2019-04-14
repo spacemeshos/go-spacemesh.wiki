@@ -76,7 +76,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Network screen
 * Local node actions
 * Contacts screen
-### Automation
+### Automation - TBD
 * Local network simulation for integration testing
 
 ## Expected date
