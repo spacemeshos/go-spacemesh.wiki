@@ -33,7 +33,7 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * Integrating the signature schemes (Hare messages, tx/block validation)
 * Data deduplication on state
 * P2P discovery over secured UDP
-* Optimized Gossip
+* ~Optimized Gossip~
 ### App
 * Sign In / Sign Up screens
 * Send / Receive screen
@@ -62,6 +62,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Multiple node (miner) IDs on a single go-spacemesh instance
 * Replace Protobuf with XDR
 * Dedup on the wire - support data references
+* Finalize Gossip
 * Test Gossip, sync, NIPST, PoET, reward scheme
 * Replace DHT with random sampling
 * Add weight and ticks support to the optimized tortoise
