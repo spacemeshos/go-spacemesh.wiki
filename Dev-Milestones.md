@@ -66,6 +66,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Test Gossip, sync, NIPST, PoET, reward scheme
 * Replace DHT with random sampling
 * Add weight and ticks support to the optimized tortoise
+* Finalize PoST (core affinity, concurrent execution)
 * Finalize PoET (P2P integration, ticks, technical debts)
 * Finalize transactions (mempool, syntactic validation)
 * Integrating the signature schemes (Hare messages, tx/block validation)
