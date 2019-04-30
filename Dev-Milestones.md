@@ -82,8 +82,12 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Network screen
 * Local node actions
 * Contacts screen
-### Automation - TBD
+### Automation
 * Local network simulation for integration testing
+* PoET automation in system testing 
+* Automate collection and presentation of Time-Series data by Prometheus & Grafana
+* Construct and monitor longevity tests - phase 1
+* Initial infrastructure implementation for TestNet 
 
 ## Expected date
 May 29th, 2019
