@@ -92,11 +92,8 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 ## Expected date
 May 29th, 2019
 
-## Supported players 
-TBD
-
 ## MS board
-TBD
+https://github.com/spacemeshos/go-spacemesh/wiki/Dev-Milestones#ms-30
 
 # MS-4.0
 ## Requirements
