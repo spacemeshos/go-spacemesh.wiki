@@ -22,7 +22,7 @@ The Spacemesh consensus protocol is considerably different than Ethereum and doe
 Yes! we strongly believe that we can build a better decentralized computer using learnings from the issues that have surfaced over years of using of older existing protocols and networks.
 
 ### How secure is Spacemesh?
-Security is one of the top project priorities. We are going to provide full security, safety, liveness and incentive compatibility proofs for all of our our protocols. We are also going to have a security bounty program with substantial awards for reporting vulnerabilities.
+Security is one of the top project priorities. We are going to provide full security, safety, liveness and incentive compatibility proofs for all of our protocols. We are also going to have a security bounty program with substantial awards for reporting vulnerabilities.
 
 ### How does Spacemesh different form new proof-of-stake blockchain projects?
 We avoid the open issues of proof of stake class of protocols by relying on proof of space time and proof of sequential work protocols.
