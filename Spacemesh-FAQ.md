@@ -64,7 +64,7 @@ To participate in the network, your node must go through an initial setup phase,
 Yes, Spacemesh is 100% free open source software licensed under the MIT open source license.
 
 ### Who is building Spacemesh?
-A: A team of blockchain enthusiasts from around the world and a dedicated core development team with members who allocate their waking state brain cycles to the project.
+A team of blockchain enthusiasts from around the world and a dedicated core development team with members who allocate their waking state brain cycles to the project.
 
 ### How do I get in touch with the development team?
 We hang out on https://gitter.im/spacemesh-os/Lobby - come by, introduce yourself and ask any questions you may have on the project.
