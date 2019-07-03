@@ -34,7 +34,7 @@ There are 2 options:
         3. Set environment variable: **_`GOOGLE_APPLICATION_CREDENTIALS`_**. This environment variable should hold a 
         path to a json file that holds the service account credentials to access google cloud.
         **_`export GOOGLE_APPLICATION_CREDENTIALS="[PATH]"`_**
-        4. Run **_`pytest --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
+        4. Run **_`pytest -s -v --tc-file=config.yaml --tc-format=yaml test_bs.py`_** 
 2. ### Run tests on Docker container
     * Expose Environment variables
     ```
