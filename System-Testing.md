@@ -46,4 +46,10 @@ There are 2 options:
     ```
     * Activate service account. 
       Run: **_`gcloud auth activate-service-account $GCLOUD_EMAIL --key-file <PATH_TO_KEY_FILE>`_**
-    * Run **_`make dockerrun-test`_**
+    * Tests:
+      * p2p tests: Run **_`make dockertest-p2p`_**
+      * mining tests: Run **_`make dockertest-mining`_**
+      * hare tests: Run **_`make dockertests-hare`_**
+      * sync tests: Run **_`make dockertests-sync`_**
+
+      Run all tests sequencly **_`make dockerrun-all`_**
