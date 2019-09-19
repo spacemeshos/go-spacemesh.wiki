@@ -1,5 +1,7 @@
 ## Spacemesh data folders structure
 
+Note: this is outdated and needs to be properly documented...
+
 - `spacemesh-data`/   
     - `nondes/`  
        - `[node-Id1]`

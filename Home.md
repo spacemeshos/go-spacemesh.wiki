@@ -17,22 +17,24 @@
 Start with the following pages or check out all the available wiki pages in the module on the right.
 
 ### Getting Started
-3 pages everybody should read.
-* [Project Roadmap](https://github.com/spacemeshos/go-spacemesh/wiki/Roadmap)
-* [FAQ](https://github.com/spacemeshos/go-spacemesh/wiki/Spacemesh-FAQ)
-* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
+* [Roadmap](https://github.com/spacemeshos/product/blob/master/roadmap.md)
+* [FAQ](https://spacemesh.io/faq/)
+* [MVP1](https://github.com/spacemeshos/product/blob/master/mvp1.md)
 
 ### Dev Guides
-Spacemesh development guides for contributors and collaborators.
+* [Dev Milestones](https://github.com/spacemeshos/go-spacemesh/wiki/Dev-Milestones)
 * [Software Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Architecture)
+* [Global State](https://github.com/spacemeshos/go-spacemesh/wiki/Global-State)
+* [Gossip Protocol](https://github.com/spacemeshos/go-spacemesh/wiki/Gossip-Protocol)
+* [Hare Protocol Implementation](https://github.com/spacemeshos/go-spacemesh/wiki/Hare-Protocol-Implementation)
+
 * [Coding](https://github.com/spacemeshos/go-spacemesh/wiki/code)
-* [Design](https://github.com/spacemeshos/go-spacemesh/wiki/design)
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
-* [Building](https://github.com/spacemeshos/go-spacemesh/wiki/build)
 * [Testing](https://github.com/spacemeshos/go-spacemesh/wiki/testing)
+    * [Unit Testing](https://github.com/spacemeshos/go-spacemesh/wiki/Unit-Testing)
+    * [System Testing](https://github.com/spacemeshos/go-spacemesh/wiki/System-Testing)
 * [P2P Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/P2P-Architecture)
-* [Sync Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Sync-architecture)
-* [Consensus Architecture](https://github.com/spacemeshos/go-spacemesh/wiki/Consensus-Architecture)
+
 * [Protobufs](https://github.com/spacemeshos/go-spacemesh/wiki/working-with-Protobufs)
 * [Working with dependencies](https://github.com/spacemeshos/go-spacemesh/wiki/deps)
 * [Node Tech Notes](https://github.com/spacemeshos/go-spacemesh/wiki/node)
@@ -40,15 +42,8 @@ Spacemesh development guides for contributors and collaborators.
 * [Merkle-dag Tech Notes](https://github.com/spacemeshos/go-spacemesh/tree/develop/merkle)
 
 ### Product Specs
-Detailed product requirements - WIP and under heavy active development.
-* [MVP1](https://github.com/spacemeshos/go-spacemesh/wiki/MVP1)
-* [Node, Accounts, Keys and Ids](https://github.com/spacemeshos/go-spacemesh/wiki/node)
-* [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/Accounts)
-* [Wallet](https://github.com/spacemeshos/go-spacemesh/wiki/wallet)
-* [Dashboard](https://github.com/spacemeshos/go-spacemesh/wiki/dashboard)
-* [Spacemesh UI](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-ui)
-* [Spacemesh API](https://github.com/spacemeshos/go-spacemesh/wiki/spacemesh-api)
-* [Tap](https://github.com/spacemeshos/go-spacemesh/wiki/tap)
+* All product specs are available in [this repo](https://github.com/spacemeshos/product)
+
 ---
 
 [feedback / comments / suggestions](mailto:devteam@spacemesh.io)

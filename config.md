@@ -1,4 +1,4 @@
-## Spacemesh Config
+## go-spacemesh Config
 
 *Note: this section needs an update to reflect switch to viper for config file management*
 

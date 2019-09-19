@@ -1,5 +1,7 @@
 ## Dependencies Management
 
+- Note: this is outdated and needs to be properly documented
+
 - We use the full github path for local packages names.
 - We use [govendor](https://github.com/kardianos/govendor) for all 3rd party packages.
 - We add all vendored libs to the repo so there's no reliance on external repos, all added dependencies are versioned and we don't auto-pick unexpected external api changes that might break Spacemesh.
