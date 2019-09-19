@@ -1,20 +1,20 @@
-
+# Sync architecture
 #### Package Sync
 
-##### Introduction: 
+##### Introduction:
 a node in the spacemesh network must keep its local block database synced in order to participate in the spacemesh protocol.
 
 the sync package contains the modules needed for keeping the local block database synchronised,
 
-sync depends on these packages in the project: 
-      
-      p2p -  interface for interacting with peers. 
+sync depends on these packages in the project:
+
+      p2p -  interface for interacting with peers.
       mesh - struct representing the local block database.  
-      protobuf - message serialisation 
+      protobuf - message serialisation
 
 
 
-### sync protocol sequence diagram 
+### sync protocol sequence diagram
 
 
 ![](https://github.com/almogdepaz/pics/blob/master/Sync%20Protocol.png)
@@ -76,23 +76,19 @@ Public API
 	      exit      chan struct{}
             }
 
-  ###### API 
-      * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer 
-   
+  ###### API
+      * func NewSync(srv server.Service, layers mesh.Mesh, bv BlockValidator, conf Configuration, log logging.Logger) *Syncer
+
 All of Sync's methods.
 
       * Start() - this starts the service basically running a gorutine that runs the sync when needed (timer / force sync)   
-      
-      * Close() - closes all resources related to Sync 
+
+      * Close() - closes all resources related to Sync
 
       * ForceSync() chan bool - force a new sync
-      
+
       * getLayerHashes(index mesh.LayerID) (map[string]Peer, error) - gets hash of layer block ids from each peer
 
       * getIdsForHash(m map[string]Peer, index mesh.LayerID) (chan mesh.BlockID, error) -gets block ids for each layer hash
 
-      * getBlockById(id string) Block - gets a block by its id 
-
-
-
-
+      * getBlockById(id string) Block - gets a block by its id

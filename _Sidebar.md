@@ -9,6 +9,9 @@
 * [Global State](https://github.com/spacemeshos/go-spacemesh/wiki/Global-State)
 * [Gossip Protocol](https://github.com/spacemeshos/go-spacemesh/wiki/Gossip-Protocol)
 * [Hare Protocol Implementation](https://github.com/spacemeshos/go-spacemesh/wiki/Hare-Protocol-Implementation)
+* [Instrumented Data](https://github.com/spacemeshos/go-spacemesh/wiki/Instrumented-Data)
+* [Sync Arc](https://github.com/spacemeshos/go-spacemesh/wiki/Sync-architecture)
+* [System Testing](https://github.com/spacemeshos/go-spacemesh/wiki/System-Testing)
 
 * [Coding](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)
