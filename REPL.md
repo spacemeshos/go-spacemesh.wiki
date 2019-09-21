@@ -1,3 +1,5 @@
+# Full p2p Node - REPL docs
+
 ## REPL Overview
 The Spacemesh REPL is an interactive console API enabling local users to execute various commands, execute transactions, get accounts and balances data and get computer state information. The REPL uses the grpc server or the http-json server endpoints to execute commands and get back state data. Some commands are one-step commands, for example, get account coin balance and some may involve multiple interactive steps, for example, setting up a POST commitment.
 

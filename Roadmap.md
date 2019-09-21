@@ -1,1 +1,0 @@
-Moved to https://github.com/spacemeshos/product/blob/master/roadmap.md

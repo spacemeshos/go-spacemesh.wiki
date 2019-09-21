@@ -1,8 +1,8 @@
 ## About Spacemesh API
 
-The `Spacemesh API` should be the main way for clients to interact with the OS using various available end points. The API defines all platforms supported operations and services for clients regardless of their internal implementation details. The API is provided to clients by several `Spacemesh API Providers`.
+The `Spacemesh API` should be the main way for clients to interact with the Spacemesh platform using various available end points. The API defines all platforms supported operations and services for clients regardless of their internal implementation details. The API is provided to clients by several `Spacemesh API Providers`.
 
-#### Spacemesh Full Node
+#### Spacemesh Full 2p2 Node
 - The Spacemesh full node should implement the Spacemesh API
 - This implementation is internal to the go-spacemesh full node software
 - The implementation of this API communicates directly with internal OS Services via well-defined APIs to provide capabilities to clients
@@ -22,6 +22,3 @@ The `Spacemesh Gateway` implements the `http-json API` and the  `grpc API` to al
 
 #### Spacemesh SDK
 - The `Spacemesh SDK` provides the Spacemesh API to clients as a npm Javascript library and using the `Spacemesh Gateway` end point. The SDK enables Javascript apps to integrate Spacemesh functionality. In the future, additional sdks will be made available to enable Spacemesh integrate with non-javascript apps.
-
-#### Spacemesh Browser Extension
-- The `Spacemesh Browser Extension` provides the API to web clients via the Spacemesh SDK.
