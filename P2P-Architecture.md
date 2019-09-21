@@ -1,21 +1,21 @@
-## Package  `p2p`
+## Package `p2p`
 
-### Description 
+### Description
 
 `p2p` package exposes minimal peer-to-peer functionality as a service to other components in Spacemesh. Any protocol in Spacemesh can
 send a direct p2p message, broadcast to all peers or register a callback to handle incoming messages of a specified type.
 
 ### Public API
 
-- Interface `Service` - 
+- Interface `Service` -
 
    An interface that represents the methods required for a `p2p` service.
 - Interface `Message` -
 
    An interface that represents a message that will be sent or received by `Service`'s methods.
 - `New(p2p.config)` -
-   
-   Creates a new `swarm`, `swarm` satisfies the `Service` interface. 
+
+   Creates a new `swarm`, `swarm` satisfies the `Service` interface.
 
 *NOTE* : `Service` and `Message` are declared in `p2p/service` but re-declared and exposed in `p2p` to expose them out of the `p2p` package easily.
 
@@ -46,27 +46,27 @@ Protocols are registered to a `Swarm` in order to receive messages holding their
 - `SendMessage(nodeID string, protocol string, payload []byte) error`
 
    Sends a direct P2P message to a specific nodeID.
-   When a message is sent using `Swarm.SendMessage`, `Swarm` will find the target peer in `DHT` and ask 
+   When a message is sent using `Swarm.SendMessage`, `Swarm` will find the target peer in `DHT` and ask
    `ConnectionPool` for a secured connection with that peer.
-   Once the connection is achieved it will add a header to the payload and send the message to the remote `Swarm` 
-   would be able to open it, read this metadata, validate signatures and route the message to the registered 
+   Once the connection is achieved it will add a header to the payload and send the message to the remote `Swarm`
+   would be able to open it, read this metadata, validate signatures and route the message to the registered
    protocols.
    *NOTE* : this function will block and might take time to lookup the node or create the connection.
-- `Broadcast(protocol string, payload []byte)` - 
+- `Broadcast(protocol string, payload []byte)` -
    Disseminates a message to the node's neighbors via the gossip protocol. check out [Gossip Protocol](https://github.com/spacemeshos/go-spacemesh/wiki/Gossip-Protocol)
 
 - `RegisterProtocol(Protocol string) chan Message` -
 
   Associating a protocol with a channel, all messages carrying the protocol name in the header will be delivered on the returned channel and will be structured according to the `Message` interface.
 
-- `Bootstrap() error` - 
+- `Bootstrap() error` -
 
-   Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode` 
-   protocol for the local node and continue doing the same with the results nodes until there are no new results 
-   or until the routing table is full. 
+   Bootstrap starts by registering the pre-configurated bootstrap nodes, query them according to the `FindNode`
+   protocol for the local node and continue doing the same with the results nodes until there are no new results
+   or until the routing table is full.
    *NOTE*: `Bootstrap()` blocks until finished or returns an error, but it should be used as a background process
 
-### Message `Metadata` 
+### Message `Metadata`
 
 ```protobuf
 message Metadata {
@@ -97,37 +97,37 @@ Package `node` implements containers that hold basic information about nodes in 
 the most basic struct is `Node`, it also implements `LocalNode` and `DhtID`.
 
 ### Public API
-- `New(key crypto.PublicKey, address string) Node` - 
-   
-   Creates a basic node identity from a `PublicKey` and an IP address.
-- `NewNodeFromString(data string) (Node, error)` - 
+- `New(key crypto.PublicKey, address string) Node` -
 
-   Tries to break a node string descriptor into a `Node`. example string: 
+   Creates a basic node identity from a `PublicKey` and an IP address.
+- `NewNodeFromString(data string) (Node, error)` -
+
+   Tries to break a node string descriptor into a `Node`. example string:
    `127.0.0.1:3572/r9gJRWVB9JVPap2HKnduoFySvHtVTfJdQ4WG8DriUD82`
-- `StringFromNode(node Node) string` - 
+- `StringFromNode(node Node) string` -
 
    Creates the above format string from a `Node`
-- `Union(list1 []Node, list2 []Node) []Node` - 
+- `Union(list1 []Node, list2 []Node) []Node` -
 
    Combine two `Node` slices without duplicates.
-- `SortByDhtID(nodes []Node, id DhtID) []Node` - 
+- `SortByDhtID(nodes []Node, id DhtID) []Node` -
 
    Sort a node slice by DhtID.
-- `NewLocalNode(Address string, config nodeconfig, persist bool) (*LocalNode, error)` - 
+- `NewLocalNode(Address string, config nodeconfig, persist bool) (*LocalNode, error)` -
 
-   Tries to create a node from an existing file, if it can't be found it generates a new node with 
+   Tries to create a node from an existing file, if it can't be found it generates a new node with
    `NewNodeIdentity`, `persist` boolean - save the node to the disk or not.
-- `NewNodeIdentity(config config.Config, address string, persist bool) (*LocalNode, error) - 
+- `NewNodeIdentity(config config.Config, address string, persist bool) (*LocalNode, error) -
 
-   Generates a private-public key pair and creates a `LocalNode` from it. `persist` boolean - save the node to the 
+   Generates a private-public key pair and creates a `LocalNode` from it. `persist` boolean - save the node to the
    disk or not.
-- `NewDhtID(key []byte) DhtID` - 
+- `NewDhtID(key []byte) DhtID` -
 
    Creates a `DhtID` from a `PublicKey` byte array
-- `NewDhtIDFromBase58(s string) DhtID` - 
+- `NewDhtIDFromBase58(s string) DhtID` -
 
   Creates a `DhtID` from a `base58` encoded `PublicKey`
-- `NewDhtIDFromHex(s string) (DhtID, error)` - 
+- `NewDhtIDFromHex(s string) (DhtID, error)` -
 
   Creates a `DhtID` from an hex encoded string.
 
@@ -139,16 +139,16 @@ A basic identity node struct that is included in more complicated structs to imp
 
 ### Public API -
 
-- `PublicKey() crypto.PublicKey` - 
+- `PublicKey() crypto.PublicKey` -
 
    The node's public key
-- `DhtID() DhtID` - 
+- `DhtID() DhtID` -
 
    A `DhtID` created from the node's ID
-- `String() string` - 
-   
+- `String() string` -
+
    An hex-encoded string representation of the node ID. Implements go's `Stringer` interface.
-- `Address() string` - 
+- `Address() string` -
 
    The `Node`'s IP address
 
@@ -164,10 +164,10 @@ It holds a Private and Public key.
 ### Public API
 
 - All of `Node`'s methods.
-- `PrivateKey() crypto.PrivateKey` - 
+- `PrivateKey() crypto.PrivateKey` -
 
    The node's Private Key used for signing messages.
-- `NetworkID() int8` - 
+- `NetworkID() int8` -
 
    The `NetworkID` this nodes belongs to.
 
@@ -175,9 +175,9 @@ It holds a Private and Public key.
 
 ### Description
 
-`DhtID` is implemented in `Node` to arrange all identity entities in one place and make `dht` agnostic of its 
-`DhtID` implementation. For further details on `DhtID`'s implementation please see `The XOR Space` in 
-`DHT`. 
+`DhtID` is implemented in `Node` to arrange all identity entities in one place and make `dht` agnostic of its
+`DhtID` implementation. For further details on `DhtID`'s implementation please see `The XOR Space` in
+`DHT`.
 
 ### Dependencies
 
@@ -261,21 +261,21 @@ this is why we hold only 20 buckets.
 
 ### Public API
 
-- `New(p2p.Config) DHT` - 
+- `New(p2p.Config) DHT` -
 
    Creates a new `DHT` with the config parameters passed.
-- `Bootstrap() error` - 
+- `Bootstrap() error` -
 
    Bootstrap the routing table with the bootstrapped nodes configured, a blocking operation.
-- `Update(node node.Node)` - 
+- `Update(node node.Node)` -
 
    Updates a node in the routing table. If we already know this peer we move it to the top of the `Bucket`
-   If we never heard of this peer, we try to insert it to the appropriate bucket. If this bucket is full we ping 
-   the last contacted peer (which should be the last in the bucket) and only if the ping fails we add the new 
+   If we never heard of this peer, we try to insert it to the appropriate bucket. If this bucket is full we ping
+   the last contacted peer (which should be the last in the bucket) and only if the ping fails we add the new
    peer.
-- `Lookup(id string) (node.Node, error)` - 
+- `Lookup(id string) (node.Node, error)` -
 
-   Tries to lookup the node in the local `RoutingTable` if it wasn't found, issues a network `FindNode` operation 
+   Tries to lookup the node in the local `RoutingTable` if it wasn't found, issues a network `FindNode` operation
    to find it.
 
 ### Dependencies
@@ -292,10 +292,10 @@ Our `KadDHT` implementation holds a `FindNode` protocol. this protocol is the ac
 The protocol is created by passing a `p2p.Service` and a `RoutingTable` the constructing function is only exposed to the `dht` package.
 
 ### Public API
- 
-- `FindNode(serverNode node.Node, target string) ([]node.Node, error)` - 
-   The only method this protocol exposes, it asks the `serverNode` about the `target` ID. it returns a sorted 
-   slice with the closest nodes to this ID with the requested node ID as the first one if found. this function is 
+
+- `FindNode(serverNode node.Node, target string) ([]node.Node, error)` -
+   The only method this protocol exposes, it asks the `serverNode` about the `target` ID. it returns a sorted
+   slice with the closest nodes to this ID with the requested node ID as the first one if found. this function is
    blocking while sending the message and waiting for response.
 
 ### Bootstrapping protocol
@@ -323,29 +323,29 @@ Package `p2p/net` is the package that handles all network communications.
 
 ### Public API
 
-- `Dial(address string, remotePublicKey crypto.PublicKey) (Connection, error)` - 
+- `Dial(address string, remotePublicKey crypto.PublicKey) (Connection, error)` -
 
-   Initiate a  secured connection with another peer , returns error or nil. Blocks until session is created or 
+   Initiate a  secured connection with another peer , returns error or nil. Blocks until session is created or
    failure.
-- `SubscribeOnNewRemoteConnections() chan Connection` - 
+- `SubscribeOnNewRemoteConnections() chan Connection` -
 
    Subscribe to get updates on new established remote connections.
-- `HandlePreSessionIncomingMessage(c Connection, message []byte) error` - 
+- `HandlePreSessionIncomingMessage(c Connection, message []byte) error` -
 
-   Handles an incoming message which received before a session was created (expected to be the session creation 
+   Handles an incoming message which received before a session was created (expected to be the session creation
    request). Returns error when session creation failed.
-- `GetClosingConnections()` - 
+- `GetClosingConnections()` -
 
    The channel where closing connection events are reported.
-- `IncomingMessages() chan IncomingMessageEvent` - 
+- `IncomingMessages() chan IncomingMessageEvent` -
 
    A channel that bridges incoming messages from all the connections in a fan-in fashion.
 
-### Session message format 
+### Session message format
 
   ```protobuf
-  // The initiator creates a HandshakeData object with a random IV based on the requested node Public Key and our 
-  // own Private Key. The request also contains basic details about the initiator to decide if we can can create a 
+  // The initiator creates a HandshakeData object with a random IV based on the requested node Public Key and our
+  // own Private Key. The request also contains basic details about the initiator to decide if we can can create a
   // session.
   // Handshake protocol data used for both request and response - sent unencrypted over the wire
 message HandshakeData {
@@ -360,7 +360,7 @@ message HandshakeData {
     bytes pubKey = 9; // 65 bytes (uncompressed) ephemeral public key
     bytes hmac = 10; // HMAC-SHA-256 32 bytes
     string sign = 11; // hex encoded string 32 bytes sign of all above data by node public key (verifies he has the priv key and he wrote the data
-} 
+}
 ```
 
 ## Struct `Connection`
@@ -369,26 +369,26 @@ message HandshakeData {
 
  A struct wrapping the go `net.Conn` TCP connection that pipes messages through the passed wire formatter.
 `Connection` is wire format agnostic, at this moment we use binary delimited protobuf messages, we do it using the `delimited` package. `delimited` wraps the connections and reads/writes length delimited messages over it.
-  
+
 ### Public API -
 
-- `ID() string` - 
+- `ID() string` -
 
    Returns the connection;s `UUID`
-- `Send(message) error` - 
+- `Send(message) error` -
 
    Sends a message on the connection, returns an error if failed. This method is blocking.
 
-- `Session() NetworkSession` - 
+- `Session() NetworkSession` -
 
    Returns the connection's session or nil if no session.
-- `Close()` - 
+- `Close()` -
 
    Closes the connection.
-- `RemoteAddr() net.Addr` - 
+- `RemoteAddr() net.Addr` -
 
    Returns the remote peer's address.
-- `RemotePublicKey() crypto.PublicKey` - 
+- `RemotePublicKey() crypto.PublicKey` -
 
    Returns the remote peer's `crypto.PublicKey`
 
@@ -400,7 +400,7 @@ message HandshakeData {
 
 ## Struct `NetworkSession`
 
-### Description 
+### Description
 `NetworkSession` is an authenticated network session between two peers. Sessions may be used between 'connections' until they expire. Session provides the encryptor/decryptor for all messages exchanged between two peers.
 enc/dec is using an ephemeral symmetric key exchanged securely between the peers via the secured connection handshake protocol.
 
@@ -409,7 +409,7 @@ enc/dec is using an ephemeral symmetric key exchanged securely between the peers
 - `Decrypt(in []byte) ([]byte, error)` -
 
    Decrypt data using session dec key
-- `Encrypt(in []byte) ([]byte, error)` - 
+- `Encrypt(in []byte) ([]byte, error)` -
 
    Encrypt data using session enc key
 
@@ -425,22 +425,22 @@ We need to use length prefixed protobufs messages because `protobuf`s data doesn
 
 ### Public API
 
-- `NewReader(r io.Reader) *delimited.Reader` - 
+- `NewReader(r io.Reader) *delimited.Reader` -
 
    Creates a `delimited` wrapped reader. not used directly.
-- `NewWriter(r io.Writer) *delimited.Writer` - 
+- `NewWriter(r io.Writer) *delimited.Writer` -
 
    Creates a `delimited` wrapped writer. not used directly.
-- `Pipe(io.ReadWriteCloser)` - 
+- `Pipe(io.ReadWriteCloser)` -
 
    Pipe an `io.ReadWriteCloser` through the `delimited` format.
-- `In() chan []byte` - 
+- `In() chan []byte` -
 
    The incoming messages channel
-- `Out(message []byte) error` - 
+- `Out(message []byte) error` -
 
    Sends out a message on the wire, it is a blocking operation.
-- `Close()` - 
+- `Close()` -
 
    Closes the internal connection and the channels.
 
@@ -454,18 +454,18 @@ All local connections are created by `ConnectionPool`, using `Net`. Also `Connec
 
 ### Public API
 
-- `NewConnectionPool(network networker, lPub crypto.PublicKey) *ConnectionPool` - 
+- `NewConnectionPool(network networker, lPub crypto.PublicKey) *ConnectionPool` -
 
-   Constructs a new connection pool. Once created, the `ConnectionPool` will start listening to new remote 
+   Constructs a new connection pool. Once created, the `ConnectionPool` will start listening to new remote
    connections using the `networker` interface.
-- `GetConnection(address string, remotePub crypto.PublicKey) (net.Connection, error)` - 
+- `GetConnection(address string, remotePub crypto.PublicKey) (net.Connection, error)` -
 
-   Tries to fetch a connection from the pool, if the connection doesn't exist it will establish one using the 
-   networker interface. This is a blocking function, it will block until a `net.Connection` or an error is 
-   returned. 
-- `Shutdown()` - 
+   Tries to fetch a connection from the pool, if the connection doesn't exist it will establish one using the
+   networker interface. This is a blocking function, it will block until a `net.Connection` or an error is
+   returned.
+- `Shutdown()` -
 
-   Gracefully shuts down the connection pool by closing all the connections in the pool and releasing all pending 
+   Gracefully shuts down the connection pool by closing all the connections in the pool and releasing all pending
    `GetConnection` queries.
 
 ### Dependencies
@@ -475,30 +475,30 @@ All local connections are created by `ConnectionPool`, using `Net`. Also `Connec
 
 ## `p2p/sim` - the p2p simulator
 
-### Description 
+### Description
 
 The p2p simulator is used for testing and simulating a p2p network of nodes without actually listening to ports and sending network messages.
 it creates nodes that satisfy the `p2p.Service` interface.
 
 ### Public API
 
-- `New() *Simulator` - 
+- `New() *Simulator` -
 
    Creates a simulator that acts as services factory and bridge
-- `Simulator.NewNode() *Node` - 
+- `Simulator.NewNode() *Node` -
 
-   Creates a node on the receiving `Simulator` network. 
-- `Simulator.NewNodeFrom(node.Node) *Node` - 
+   Creates a node on the receiving `Simulator` network.
+- `Simulator.NewNodeFrom(node.Node) *Node` -
 
    Creates a node on the receiving `Simulator` network from an existing node data.
 
-### Dependencies 
+### Dependencies
 
-- `node` 
+- `node`
 - `service`
 
 
-## Package `gossip` 
+## Package `gossip`
 Information about the gossip protocol is in - [Gossip Protocol](https://github.com/spacemeshos/go-spacemesh/wiki/Gossip-Protocol)
 
 ## P2P Test Plan

@@ -11,7 +11,7 @@
 * [Hare Protocol Implementation](https://github.com/spacemeshos/go-spacemesh/wiki/Hare-Protocol-Implementation)
 * [Instrumented Data](https://github.com/spacemeshos/go-spacemesh/wiki/Instrumented-Data)
 * [Sync Arc](https://github.com/spacemeshos/go-spacemesh/wiki/Sync-architecture)
-* [System Testing](https://github.com/spacemeshos/go-spacemesh/wiki/System-Testing)
+* [System Testing](https://github.com/spacemeshos/go-spacemesh/wiki/System-)
 
 * [Coding](https://github.com/spacemeshos/go-spacemesh/wiki/code)
 * [Open Source Contributions Guide](https://github.com/spacemeshos/go-spacemesh/blob/master/CONTRIBUTING.md)

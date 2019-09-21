@@ -1,4 +1,4 @@
-
+# Gossip Protocol
 
 A gossip protocol is a protocol used to disseminate messages across the network. We must employ a robust and measurable protocol since some of Spacemesh’s core protocols are bound to message propagation latency. This protocol will ensure all peers will get a message within a certain time and harden the network's security since nodes can receive and send message without knowing the origin/destination physical address.
 
@@ -6,7 +6,7 @@ The gossip protocol is plugged to the `swarm`, it consists of two parts -
   - Neighborhood maintenance
   - Message dissemination and termination
 
-Upon recieveing a message with the gossip header it will be forwarded to the gossip protocol.
+Upon receiving a message with the gossip header it will be forwarded to the gossip protocol.
 
 ## package `gossip`
 
@@ -33,7 +33,7 @@ Message {
 
 ### Neighborhood
 
-The neighborhood is in charge of holding `config.RandomConnections` number of peers with active connection. Whenever there are less then this number of peers (e.g. peers went offline, during startup) it asks DHT for the new peers, using the PeerSampler and tries to connect with them. It will continue fetching new peers until it got sufficient number of peers or until it exhausted the number of retries. The number of retries is derived from the number of peers existing in DHT. 
+The neighborhood is in charge of holding `config.RandomConnections` number of peers with active connection. Whenever there are less then this number of peers (e.g. peers went offline, during startup) it asks DHT for the new peers, using the PeerSampler and tries to connect with them. It will continue fetching new peers until it got sufficient number of peers or until it exhausted the number of retries. The number of retries is derived from the number of peers existing in DHT.
 
 #### Interface PeerSampler
 Struct in charge of fetching peers from DHT. We would like to examine several methods of peer selection:
@@ -59,9 +59,6 @@ On receiving a new Gossip message `swarm` will call Gossip.Broadcast which will 
 
 The Gossip protocol will iterate on all peers it has in its cache and enqueue the message to every one of them. The message will be added to a cache of known messages.
 
-#### Saving bandwith optimization - Push-Pull
+#### Saving bandwidth optimization - Push-Pull
 
-To save bandwith on big messages, we add an optimization to make sure they will only be sent once. The gossip protocol will use a push-pull mechanism, it will inform its neighbors that it got a new message and will share an identifier of the message, if the recieving node didn’t get the message already it will request it and we will send it.
-
-
-
+To save bandwidth on big messages, we add an optimization to make sure they will only be sent once. The gossip protocol will use a push-pull mechanism, it will inform its neighbors that it got a new message and will share an identifier of the message, if the receiving node didn’t get the message already it will request it and we will send it.

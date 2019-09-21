@@ -1,4 +1,5 @@
-# Sync architecture
+# Sync Architecture
+
 #### Package Sync
 
 ##### Introduction:
@@ -10,7 +11,7 @@ sync depends on these packages in the project:
 
       p2p -  interface for interacting with peers.
       mesh - struct representing the local block database.  
-      protobuf - message serialisation
+      protobuf - message serialization
 
 
 
@@ -81,7 +82,7 @@ Public API
 
 All of Sync's methods.
 
-      * Start() - this starts the service basically running a gorutine that runs the sync when needed (timer / force sync)   
+      * Start() - this starts the service basically running a go-rutine that runs the sync when needed (timer / force sync)   
 
       * Close() - closes all resources related to Sync
 
