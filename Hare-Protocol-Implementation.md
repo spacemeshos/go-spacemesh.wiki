@@ -9,8 +9,8 @@ It is suggested to have a good understanding of [the Hare protocol](https://gith
 
 
 ### Background
-The Hare protocol is used to achieve consensus on a given set of values.
-Most of the protocol's logic is done in the ConsensusProcess.
+The Hare protocol is used to achieve consensus on a set of values.
+Most of the protocol's logic is done in algorithhm.go.
 This implementation supports having more than one consensus concurrently as you shall see later on when we describe the broker and the orchestrator.
 The role of the Hare protocol in the Spacemesh stack is to achieve a faster and more secure mesh validation by using the results of the Hare protocol as votes in the mined block. I.e. each block created by a miner will include explicit votes on a set of valid blocks as received from the Hare protocol.
 
