@@ -38,39 +38,39 @@ Since each round has different messages and logic, we delegate some of that logi
 Each message type has its corresponding tracker which keeps track of the relevant state for the specific message type.
 
 ### Trackers
-We have five trackers corresponding to the five message types:
+We have five trackers corresponding to five message types:
 1. `PreRoundTracker` - for each value, tracks the number of unique pre-round messages that included that value. It can be queried to check if a set is provable by pre-round messages and to filter non-provable values from a given set.
 2. `StatusTracker` - tracks status messages. It can be asked to validate the current status messages, check if the SVP is ready, build an SVP for a proposal and retrieve the proposal set.
 3. `ProposalTracker` - Tracks proposal messages in order to keep track of the leading proposed set and detect conflicting proposals.
 4. `CommitTracker` - tracks commit messages so we can build the corresponding certificate if we have collected sufficient commits.
 5. `NotifyTracker` - track notification messages per set. It can be asked for the number of notifications we witnessed (for a specific set) and if we witnessed a specific certificate.
 
-Note: all trackers assume that the messages they receive are completely valid.
+Note: all trackers assume that the messages they receive are syntactically valid.
 
 ### Message Validation
-Message validation is separated into two parts, the **MessageValidator** and **EligibilityValidator**. The former is used in the **CP** while the latter is used in the **broker**. The Hare should report back to the p2p about the result of a message validation. Contextual validation in CP is more delicate as the result may change between nodes and hence, is not taken into account in the report back to the p2p (see Reporting Validation to P2P). That is the reason for the separation of these two validators.
+Message validation is separated into two parts, the **MessageValidator** and **EligibilityValidator**. The former is used in the **CP** while the latter is used in the **broker**. The Hare should report back to the p2p about the result of a message validation. Contextual validation in CP is more delicate as the result may change between nodes and hence, not taken into account in the report back to the p2p (see Reporting Validation to P2P). That is the reason for the separation of these two validators.
 
 #### Message Validator
 The message validator is used to validate messages in the CP. It exposes two main validation methods, one to validate syntax and the other to validate the context. This separation is beneficial since inner messages (for example, in a certificate or an SVP) wouldn't require contextual validation.
 
 #### Eligibility Validator
-The validator used to validate messages on the broker level. This validation is part of the report sent back to the p2p (see Reporting Validation to P2P). It exposes a Validate method that validates the role of the sender and the signature of the message.
+The validator used to validate messages on the broker level. This validation is part of the report sent back to the p2p (see Reporting Validation to P2P). It exposes a Validate method that validates the role of the sender.
 
 ### Orchestrator
-The orchestrator keeps track of the collection of running consensus processes. It is also in charge of collecting the last X outputs of the consensus processes and can be queried later for the output matching a specific instance.
+The orchestrator keeps track of all running consensus processes. It is also in charge of collecting the outputs of the consensus processes and can be queried for the output matching a specific instance (with a limited buffer).
 
 ## Special Cases
 
 ### Reporting Validation to P2P
-The P2P has a mechanism that requires gossip-based protocols to report back to it with the result of the message validation. This mechanism prevents honest nodes from propagating invalid messages over the gossip network. We decided to include in the report only the **contextual** (broke-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context.
+The P2P has a mechanism that requires gossip-based protocols to report back to it with the result of the message validation. This mechanism prevents honest nodes from propagating invalid messages over the gossip network. We decided to include in the report only the **contextual** (broker-wise, meaning we accept only messages close to the current layers we are handling) **eligibility** and **signature** validations as both are independent of time drifts and context.
 
-Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the ConsensusProcess. 2. Contextual, eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
+Currently, syntax validation is not included in the report since it is not as important in terms of malicious behavior. Following that need, we divide the validation logic into two: 1. Syntax and contextual validation used in the CP. 2. Contextual, eligibility and signature validation used in the broker. This way, the broker can unburden the ConsensusProcess from the responsibility to report back to the P2P.
 
-Please note that while referring to contextual validation in both the broker and the CP, the former refers to **layer context** while the latter refers to **round/iteration context**.
+Note: 1. While referring to contextual validation in both the broker and the CP, the former refers to **layer context** while the latter refers to **round/iteration context**. 2. We are using ED25519 with public key extraction. So message validation is more tricky - the messages do not include the public key, it is extracted from the message and then checked against the system if we already know this sender.
 
 ### Early Messages
 Due to time drifts, messages may appear as too early for some nodes. We want to allow buffering of messages that are intended for round `r+1` even if they have arrived on round `r`. This required adjustments in two parts:
-1. `Broker` - if an early message is received before the corresponding `Consensus Process` has registered, we will not have an instance to dispatch the messages to. We currently buffer all early messages and send them on registration of the corresponding instance. A more complete solution is a work in progress (See [#544](https://github.com/spacemeshos/go-spacemesh/issues/544)). 
+1. `Broker` - if an early message is received before the corresponding `Consensus Process` has registered, we will not have an instance to dispatch the messages to. We currently buffer all early messages and pass them to the instance when it registers. A more complete solution is a work in progress (See [#544](https://github.com/spacemeshos/go-spacemesh/issues/544)). 
 2. `Consensus Process` - after validating the syntax we use `contextual validation` to decide whether we should process the message in this round (contextually valid), buffer the message for the next round (early message) or ignore the message otherwise (contextually invalid)
 
 ## Testing
@@ -83,11 +83,12 @@ The FixedRolacle is an intermediate implementation of the `eligibility oracle` w
 ### Unit Tests
 Unit tests use many mocks in order to achieve high coverage. For example, you can find mocks of the p2p, message validation, roles oracle, different trackers and consensus process. When approaching to write unit tests we recommend to have a look at your need and the available mocks. Of course, you are encouraged to add new ones as needed.
 
-### E2E & Integration Tests
-1. E2E tests use the p2p simulator. Examples can be found on consensus_test.go.
-2. Integration tests use the real p2p implementation in our system. Examples can be found on integration_test.go.
+### E2E, Integration & Abnormality Tests
+1. E2E tests use the p2p simulator. Examples can be found in consensus_test.go.
+2. Integration tests use the real p2p implementation in our system. Examples can be found in integration_test.go.
+3. Abnormality tests use an advanced p2p mock to create abnormal behavior. Examples can be found in flows_test.go.
 
 ## Links
-[Hare protocol](https://github.com/spacemeshos/protocol/tree/master/hare)
+[Hare Protocol](https://github.com/spacemeshos/protocol/tree/master/hare)
 
-[Hare go docs](https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
+[Hare Go-Docs](https://godoc.org/github.com/spacemeshos/go-spacemesh/hare)
