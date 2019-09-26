@@ -1,5 +1,7 @@
 # Sync Architecture
 
+> This doc is outdated and needs to be updated.
+
 #### Package Sync
 
 ##### Introduction:
