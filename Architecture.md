@@ -1,8 +1,11 @@
-# Node Software Architecture
+# Full Node Software Architecture
 This document provides a high-level overview of the various OS APIs, components and protocols.
 
+TODO: Update this.
+
 ## Spacemesh Node
-The go-spacemesh software is packaged as a cross-platform cli executable for linux, os X and Windows.
+The go-spacemesh software is packaged as a cross-platform cli executable for Linux, OS X and Windows.
+
 The following diagram outlines the node's main components and layers as well as the main node clients. The software package is using the host OS TCP/IP services for networking, host CPU for computation and host OS mounted storage for accessing local storage.
 
 ![](https://raw.githubusercontent.com/spacemeshos/go-spacemesh/master/research/sm_arch_4.png)

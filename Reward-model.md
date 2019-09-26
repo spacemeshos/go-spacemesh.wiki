@@ -6,8 +6,8 @@
 - There is a transaction quota per block Q
 - Mined blocks are allowed to have 0 txs
 - Bonus is taken from miners who failed to reach the transaction quota and spread amongst all blocks
-- Miners are incentivized to choose arbitrary 15 (the quota num) txs into block
-- Activation transaction will include the dest account
+- Miners are incentivized to choose arbitrary 15 (the quota num) TXs into a block
+- Activation transaction will include the dest account (award account)
 - Account creation will cost more gas
 
 ## Open questions
