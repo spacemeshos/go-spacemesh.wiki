@@ -1,8 +1,10 @@
-# Spacemesh reward model
+# Spacemesh Coin Awards Desig Notes
+
+> WARNING: This doc is outdated and needs to be updated.
 
 ## base guidelines:
-- Give out reward (update state) only after k layers
-- Reward scheme - distribute reward among all contextually valid blocks in a single layer, total reward shall be - 50 coins at first, and will be replaced by some sort of decay function according to layerID
+- Give out award (update state) only after k layers
+- Award scheme - distribute reward among all contextually valid blocks in a single layer, total reward shall be - 50 coins at first, and will be replaced by some sort of decay function according to layerID
 - There is a transaction quota per block Q
 - Mined blocks are allowed to have 0 txs
 - Bonus is taken from miners who failed to reach the transaction quota and spread amongst all blocks

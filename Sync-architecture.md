@@ -1,13 +1,13 @@
 # Sync Architecture
 
-> This doc is outdated and needs to be updated.
+> WARNING: This doc is outdated and needs to be updated.
 
 #### Package Sync
 
 ##### Introduction:
 a node in the spacemesh network must keep its local block database synced in order to participate in the spacemesh protocol.
 
-the sync package contains the modules needed for keeping the local block database synchronised,
+the sync package contains the modules needed for keeping the local block database synchronized,
 
 sync depends on these packages in the project:
 

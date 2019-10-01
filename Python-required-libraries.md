@@ -1,3 +1,7 @@
+# Python Required libraries
+
+TODO: Required for what? Test Suites? Which ones?
+
 * decorator==4.3.2
 * elasticsearch==6.3.1
 * elasticsearch-dsl==6.3.1

@@ -1,4 +1,4 @@
-# Hare Protocol Implementation
+# Hare Protocol Implementation Notes
 
 ## Description
 
@@ -34,7 +34,7 @@ On an incoming Hare message, the broker will check message validity and report b
 ### Consensus Process
 The consensus process (CP) is the implementation of the Hare protocol's logic.
 Since the moment the CP starts the protocol follows the rounds logic.
-Since each round has different messages and logic, we delegate some of that logic to `trackers`. 
+Since each round has different messages and logic, we delegate some of that logic to `trackers`.
 Each message type has its corresponding tracker which keeps track of the relevant state for the specific message type.
 
 ### Trackers

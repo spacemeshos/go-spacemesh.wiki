@@ -1,4 +1,4 @@
-# Gossip Protocol
+# P2P Gossip Protocol Design Notes
 
 A gossip protocol is a protocol used to disseminate messages across the network. We must employ a robust and measurable protocol since some of Spacemesh’s core protocols are bound to message propagation latency. This protocol will ensure all peers will get a message within a certain time and harden the network's security since nodes can receive and send message without knowing the origin/destination physical address.
 

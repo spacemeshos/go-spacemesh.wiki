@@ -1,6 +1,12 @@
+# Instrumented Data notes
+
+> WARNING: This doc is outdated and needs to be updated.
+
+TODO: Provide context here.
+
 TODO: decide if to use this page to describe reported events as well
 
-This page describes how we instrument and expose insightful data from the Spacemesh node in tests and over time. 
+This page describes how we instrument and expose insightful data from the Spacemesh node in tests and over time.
 
 # Quick introduction to metrics
 
@@ -8,7 +14,7 @@ Collecting metrics in a time series database will help us see how processes work
 
 *Note*: this page is a work in progress, new metrics and metric type will be added in the future.
 
-## Metric Types 
+## Metric Types
 
 `Counter` - A counter is a cumulative metric that represents a single monotonically increasing counter whose value can only increase or be reset to zero on restart. For example, you can use a counter to represent the number of requests served, tasks completed, or errors.
 
@@ -17,7 +23,7 @@ Gauges are typically used for measured values like temperatures or current memor
 
 ..TBD
 
-# P2P 
+# P2P
 
 `OutboundPeers` - Gauge (prometheus: `peers`, `type: outbound`)
 The number of peers we have live outbound connection with.

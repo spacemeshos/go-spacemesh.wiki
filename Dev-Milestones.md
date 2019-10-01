@@ -1,10 +1,11 @@
 # MS-1.0
+
 ## Requirements
-* P2P layer supporting DHT based on Kademlia, secured and authenticated sessions and proprietary Gossip protocol 
-* Synchronise newcomers with the latest mesh
+* P2P layer supporting DHT based on Kademlia, secured and authenticated sessions and proprietary Gossip protocol
+* Synchronize newcomers with the latest mesh
 * New tx API - receive tx from CLI wallet, broadcast it and store it in the tx pool
-* Offchain BA on layer structure - complete Hare protocol support (w/o signature validation)
-* Minimal mining w/o PoST commitment - publishing block based on fake oracle's eligibility with the real view, votes (i.e. hare result), and txs out of the tx pool
+* Off-chain BA on layer structure - complete Hare protocol support (w/o signature validation)
+* Minimal mining w/o PoST commitment - publishing block based on fake oracle's eligibility with the real view, votes (i.e. hare result), and TXs out of the TX pool
 * Minimal syntactic validation of new blocks - only validating eligibility based on fake oracle
 * Contextual validation of new blocks - optimized Tortoise, no self-healing
 * Maintaining accounts state (balance, nonce) up until the point of consensus  
@@ -12,7 +13,7 @@
 ## Expected date
 Fab 14th, 2019
 
-## Supported players 
+## Supported players
 * Only honest miners
 * Only valid transactions
 * Honest and malicious hare players (limited by half of the hare committee)
@@ -23,9 +24,9 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 # MS-2.0
 ## Requirements
 ### Node
-* PoST initialization, proof, and verification 
+* PoST initialization, proof, and verification
 * PoET proof, verification, and service
-* NIPST orchestration 
+* NIPST orchestration
 * Block syntactic validity including miner's activation and eligibility validation
 * VRF for layer committee
 * ~VRF for Hare committee~
@@ -34,10 +35,12 @@ https://github.com/spacemeshos/go-spacemesh/milestone/2#workspaces/go-spacemesh-
 * Data deduplication on state
 * P2P discovery over secured UDP
 * ~Optimized Gossip~
+
 ### App
 * Sign In / Sign Up screens
 * Send / Receive screen
 * Full node configuration screen
+
 ### Automation
 * Construct Automation Pipeline to run tests on new code pushed to develop branch -The pipeline will include 1) build 2) deploy 3) test
 * Create stable cloud architecture to accommodate tests (including k8s cluster, elasticsearch, kibana, grafana, etc.)
@@ -55,7 +58,9 @@ Apr 10th, 2019
 https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-59f1e073ac463071b57d474f/boards?milestones=MS-2.0%232019-04-10&filterLogic=any&repos=108372143,169250432&showPipelineDescriptions=false
 
 # MS-3.0
+
 ## Requirements
+
 ### Node
 * VRF for Hare committee
 * Epoch beacon
@@ -73,6 +78,7 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Genesis flow
 * Software upgrade
 * Blacklisting and rate limiting
+
 ### App
 * Integrating the signature schemes
 * Test tx/full node init flow against local node
@@ -82,12 +88,13 @@ https://github.com/spacemeshos/go-spacemesh/issues/602#workspaces/sm-workspace-5
 * Network screen
 * Local node actions
 * Contacts screen
+
 ### Automation
 * Local network simulation for integration testing
-* PoET automation in system testing 
+* PoET automation in system testing
 * Automate collection and presentation of Time-Series data by Prometheus & Grafana
 * Construct and monitor longevity tests - phase 1
-* Initial infrastructure implementation for TestNet 
+* Initial infrastructure implementation for TestNet
 
 ## Expected date
 May 29th, 2019
@@ -98,12 +105,11 @@ https://github.com/spacemeshos/go-spacemesh/wiki/Dev-Milestones#ms-30
 # MS-4.0
 ## Requirements
 * Full Tortoise impl. w/ self-healing
-* 
 
 ## Expected date
 TBD
 
-## Supported players 
+## Supported players
 TBD
 
 ## MS board

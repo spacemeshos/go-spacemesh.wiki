@@ -1,5 +1,7 @@
 ## Package `p2p`
 
+> WARNING: This doc is outdated and needs to be updated.
+
 ### Description
 
 `p2p` package exposes minimal peer-to-peer functionality as a service to other components in Spacemesh. Any protocol in Spacemesh can

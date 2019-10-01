@@ -1,4 +1,6 @@
-# Global computer state in spacemesh
+# Global State and Transaction Processing Notes
+
+> WARNING: This doc is outdated and needs to be updated.
 
 The first stage of creating Spacemesh global computer is to allow users to transfer tokens between each other on the network. For this we need a way to represent
 There are currently two main methods to code transactions into the network: Bitcoins UTXO and Ethereums global state machine.
@@ -25,7 +27,7 @@ This is the basic block of data that each of the clients can accept, additional 
 - List\<Transactions\>
 
 ### Block body validations:
-All blocks are validated for syntactic validity as described in the spacemeh protocol.
+All blocks are validated for syntactic validity as described in the Spacemesh protocol.
 A key validation that must take place before trying to parse transactions from the block is the transaction size limit, currently set to 50K (TODO: at which state is this validated? If there are 2 parts to a block, are all of them downloaded by miners and nodes who are not mining now?)
 
 ## Transaction Processing:

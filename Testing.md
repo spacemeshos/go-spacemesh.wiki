@@ -1,4 +1,5 @@
 # Testing Notes
 
-1. ##  [Unit Testing](https://github.com/spacemeshos/go-spacemesh/wiki/Unit-Testing)
-2. ##  [System Testing](https://github.com/spacemeshos/go-spacemesh/wiki/System-Testing)
+> WARNING: This doc is outdated and needs to be updated.
+
+TODO: explain here how to run various test suites
