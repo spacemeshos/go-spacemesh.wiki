@@ -6,6 +6,5 @@
 ### Dev Guides
 * [Dev Milestones](https://github.com/spacemeshos/go-spacemesh/wiki/Dev-Milestones)
 
-
 ### Product Specs
-* All product specs are available in [this repo](https://github.com/spacemeshos/product)
+* Start [here](https://github.com/spacemeshos/product/blob/master/README.md)
