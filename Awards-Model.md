@@ -1,4 +1,4 @@
-# Spacemesh Coin Awards Desig Notes
+# Spacemesh Coin Awards Design Notes
 
 > WARNING: This doc is outdated and needs to be updated.
 
@@ -9,7 +9,7 @@
 - Mined blocks are allowed to have 0 txs
 - Bonus is taken from miners who failed to reach the transaction quota and spread amongst all blocks
 - Miners are incentivized to choose arbitrary 15 (the quota num) TXs into a block
-- Activation transaction will include the dest account (award account)
+- Activation transaction will include the dest account (we call it coin awards account)
 - Account creation will cost more gas
 
 ## Open questions
