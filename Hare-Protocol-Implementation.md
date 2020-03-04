@@ -29,11 +29,11 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 ### Broker
 Since there could be multiple consensus processes at a time, we are using a broker to dispatch the incoming messages of the protocol to the matching consensus process instance.
 The broker supports registration and un-registration of instances.
-On an incoming Hare message, the broker will check message validity and report back to the p2p (see Reporting Validation to P2P). If validation succeeds, the broker will pick in the message to check the instance id to which the message is intended to. If there is no registered process for this instance id, it will be buffered and passed later (see Early Messages). Otherwise, the broker will pass the messages to the registered instance (through the corresponding channel).
+On an incoming Hare message, the broker will check message validity and report back to the p2p (see Reporting Validation to P2P). If validation succeeds, the broker will peek in the message to check the instance id to which the message is intended to. If there is no registered process for this instance id, it will be buffered and passed later (see Early Messages). Otherwise, the broker will pass the messages to the registered instance (through the corresponding channel).
 
 ### Consensus Process
 The consensus process (CP) is the implementation of the Hare protocol's logic.
-Since the moment the CP starts the protocol follows the rounds logic.
+Since the moment the CP starts, the protocol follows the rounds logic.
 Since each round has different messages and logic, we delegate some of that logic to `trackers`.
 Each message type has its corresponding tracker which keeps track of the relevant state for the specific message type.
 
