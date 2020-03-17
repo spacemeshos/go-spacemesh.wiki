@@ -23,6 +23,7 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 
 ![Consensus Process](https://i.imgur.com/FgR0MCv.png)
 
+![Message Flow](https://i.imgur.com/A5EmuDa.png)
 
 ## Implementation
 
