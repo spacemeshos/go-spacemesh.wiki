@@ -4,9 +4,7 @@
 
 ### Audience
 
-This page will describe the design and implementation details of the hare protocol.
-It is mainly intended for programmers who want to use it as a reference implementation.
-It is suggested to have a good understanding of the [Hare protocol](https://github.com/spacemeshos/protocol/tree/master/hare).
+This page will describe the design and implementation details of the hare protocol. It is mainly intended for programmers who want to use it as a reference implementation. It is suggested to have a good understanding of the Hare protocol. See the [suggested reading](#links) below for a good starting point.
 
 ### Background
 
@@ -55,7 +53,7 @@ Note: all trackers assume that the messages they receive are syntactically valid
 
 The eligibility package provides the ability to manage roles, i.e., to decide if a participant (including the current node) is eligible to participate in a given round of some layer.
 
-We have two requirements from such oracle:
+We have two requirements for the oracle that achieves this:
 
 1. All participants should **agree** on the eligibility of all other participants (consensus over eligibility).
 2. Each **round** of each layer, a new set of participants should be picked randomly.
