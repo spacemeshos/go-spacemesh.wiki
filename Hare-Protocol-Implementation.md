@@ -52,9 +52,9 @@ Note: all trackers assume that the messages they receive are syntactically valid
 The eligibility package provides the ability to manage roles, i.e. decide if a participant (including ourselves) is eligible to participate in a given round of some layer.
 We have two requirements from such oracle: 1. All participants should **agree** on the eligibility of all other participants (consensus over eligibility). 2. A participant may be active **randomly** for each **round**.
 Consensus over eligibility is achieved by the beacon which provides the value in consensus by going back a (configurable) number of layers and hashing the contextually valid blocks.
-In order to randomize eligibility, a participant is required to sign a vrfMessage and provide the signature in his Hare message. The vrfMessage consists of the beacon value, the round, and the layer.
+In order to randomize eligibility, a participant is required to sign a vrfMessage and provide the signature in his Hare message. The vrfMessage consists of the beacon value, the round, and the layer. A receiver only needs to validate the signature, hash it and check if it passes the threshold (which is adjusted by the number of active participants.
+Note: leadership and activeness are the same they only differ by the thresholds. We set the expected number of leaders to more than one since we want to lower the probability that the proposal round will end with no leaders (we trade communication for lower probability). In order to deal with more than one leader in a proposal round, we rank the leaders (all actives in the proposal round) and pick the lowest-ranked leader (see proposal tracker).
 
-*leader
 
 ### Message Validation
 Message validation is separated into two parts, the **MessageValidator** and **EligibilityValidator**. The former is used in the **CP** while the latter is used in the **broker**. The Hare should report back to the p2p about the result of a message validation. Contextual validation in CP is more delicate as the result may change between nodes and hence, not taken into account in the report back to the p2p (see Reporting Validation to P2P). That is the reason for the separation of these two validators.
