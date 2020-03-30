@@ -53,16 +53,10 @@ Note: all trackers assume that the messages they receive are syntactically valid
 
 The eligibility package provides the ability to manage roles, i.e., to decide if a participant (including the current node) is eligible to participate in a given round of some layer.
 
-We have two requirements for the oracle that achieves this:
+The Hare Beacon provides the value under consensus.
+The Hare Oracle manages the eligibility queries by validating the VRF message and checking that the participant passed the active threshold for this round.
 
-1. All participants should **agree** on the eligibility of all other participants (consensus over eligibility).
-2. Each **round** of each layer, a new set of participants should be picked randomly.
-
-Consensus over eligibility is achieved by the beacon which provides the value in consensus by going back a (configurable) number of layers and hashing the contextually valid blocks.
-
-In order to randomize eligibility, a participant is required to sign a `vrfMessage` and provide the signature in their Hare message. The `vrfMessage` consists of the beacon value, the round, and the layer. A receiver only needs to validate the signature, hash it and check if it passes the threshold (which is adjusted by the number of active participants).
-
-Note: the "active" and "leader" roles are determined the same way: they only differ by the thresholds. We set the expected number of leaders to more than one since we want to lower the probability that the proposal round will end with no leaders (we trade communication for lower probability). In order to deal with more than one leader in a proposal round, we rank the leaders (all actives in the proposal round) and pick the lowest-ranked leader (see proposal tracker).
+Note: the "active" and "leader" roles are determined the same way: they only differ by the thresholds. We set the expected number of leaders to more than one since we want to lower the probability that the proposal round will end with no leaders (we trade communication for lower probability). In order to deal with more than one leader in a proposal round (which can happen even with 1 **expected** leader), we rank the leaders (all actives in the proposal round) and pick the lowest-ranked leader (see proposal tracker).
 
 ### Message Validation
 
