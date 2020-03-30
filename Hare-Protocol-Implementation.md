@@ -109,7 +109,8 @@ Unit tests use many mocks in order to achieve high coverage. For example, you ca
 
 1. E2E tests use the p2p simulator. Examples can be found in `consensus_test.go`.
 2. Integration tests use the real p2p implementation in our system. Examples can be found in integration_test.go.
-3. Abnormality tests use an advanced p2p mock to create abnormal behavior. Examples can be found in flows_test.go.
+3. A customizable p2p mock is used to create abnormal behavior in the P2P. Examples can be found in flows_test.go.
+4. cmd/hare is the app for running E2E tests of hare&p2p in a single app. We used it in our automation tests.
 
 ## Links
 
