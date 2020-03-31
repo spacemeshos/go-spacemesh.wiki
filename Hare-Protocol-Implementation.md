@@ -60,7 +60,7 @@ aggregatedMessages struct {
 }
 ```
 
-Values are optimized out in the case of commit messages in a certificate since it can be recovered since it is the same set for all commit messages.
+Values are optimized out of commit messages in a certificate. The set of values can be recovered since it is the same set for all commit messages.
 ```
 certificate struct {
 	Values  []types.BlockID // the committed set S (same for all messages)
