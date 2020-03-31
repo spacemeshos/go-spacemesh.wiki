@@ -23,6 +23,51 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 
 ![Message Flow](https://i.imgur.com/sITpaza.png)
 
+
+## Messages Structure
+We are using XDR3 for message serialization which optional values.
+
+All messages are the tuple of a message and a signature.
+```
+Message struct {
+	Sig      []byte
+	InnerMsg *innerMessage
+}
+```
+
+An inner message is an actual message. The message can take different forms depending on the provided type (PreRound/Status/Proposal/Commit/Notify):
+(Status, instanceID, K, Ki, Values)
+(Proposal, instanceID, K, Ki, Values, SVP)
+(Commit, instanceID, K, Ki, Values)
+(Notify, instanceID, K, Ki, Values, Certificate)
+
+```
+innerMessage struct {
+	Type       messageType
+	InstanceID instanceID
+	K          int32 // the round counter
+	Ki         int32
+	Values     []types.BlockID     // the set. optional for commit InnerMsg in a certificate
+	RoleProof  []byte              // role is implicit by InnerMsg type, this is the proof
+	Svp        *aggregatedMessages // optional. only for proposal Messages
+	Cert       *certificate        // optional
+}
+```
+
+```
+aggregatedMessages struct {
+	Messages []*Message
+}
+```
+
+Values are optimized out in the case of commit messages in a certificate since it can be recovered since it is the same set for all commit messages.
+```
+certificate struct {
+	Values  []types.BlockID // the committed set S (same for all messages)
+	AggMsgs *aggregatedMessages
+}
+```
+
 ## Implementation
 
 ### Broker
