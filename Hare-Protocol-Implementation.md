@@ -24,7 +24,7 @@ The role of the Hare protocol in the Spacemesh stack is to achieve a faster and 
 ![Message Flow](https://i.imgur.com/sITpaza.png)
 
 
-## Messages Structure
+## Message Structure
 We are using XDR3 for message serialization which optional values.
 
 All messages are the tuple of a message and a signature.
