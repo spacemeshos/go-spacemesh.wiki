@@ -32,3 +32,4 @@ Bump the version and commit the change, tag it and push the tag, build a Docker 
 ```
 make tag-and-build VERSION=v0.1.11
 ```
+(the version bump commit will not be pushed automatically, so remember to `git push` at the end)
