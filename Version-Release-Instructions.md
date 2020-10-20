@@ -1,6 +1,6 @@
 List previous releases:
 ```
-git fetch
+git fetch --tags
 make list-versions
 ```
 
@@ -16,19 +16,27 @@ Major/minor release? (not a patch)
 </summary>
 
 ***
-If the release is based on the `develop` branch, rather than the previous release:
+If the release is based on the `develop` branch, rather than the previous release (replace `develop` with any other branch or commit hash):
 ```
 git checkout develop
 ```
 
 Apply any non-`develop`, release specific changes, e.g. changing the tap accounts:
 ```
-git cherry-pick f66a6fd4 c81a43a1
+git cherry-pick 64006284 14544551
 ```
+
+Notable commits to apply:
+
+* `64006284` setup testnet tap
+* `14544551` Node id file to be stored on datadir instead of post-datadir
+* `250d6a11` gcp profiler poc
+* `f64c33b9` Add NTP servers accessible in China
+
 ***
 </details>
 
-Bump the version and commit the change, tag it and push the tag, build a Docker image and push it to Dockerhub (replace `v0.1.11` with desired version):
+Bump the version and commit the change, tag it and push the tag, build a Docker image and push it to Dockerhub (replace `v0.1.15` with desired version):
 ```
-make tag-and-build VERSION=v0.1.11
+make tag-and-build VERSION=v0.1.15
 ```
