@@ -31,8 +31,6 @@ Notable commits to apply:
 
 * `64006284` setup testnet tap
 * `14544551` Node id file to be stored on datadir instead of post-datadir
-* `7865620d` gcp profiler poc
-* `f64c33b9` Add NTP servers accessible in China
 
 ***
 </details>
