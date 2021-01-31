@@ -16,7 +16,7 @@ After setting the ELK cluster we wait for it to be ready, this process might tak
 Node pools provide a physical test objects separation in oppose to namespacing.\
 When ELK is ready we add the node pool that will serve the Spacemesh pods, this node pool is necessary in order to get all of the resources needed (only for the SM-clients) in advance so our deployment will happen in a shorter and more predictable time.\
 The process of creating\deleting\altering a node pool is blocking since only one action can be made simultaneously, this means that if someone just started a test and wants to create a node pool he will have to wait for previous started action to end.\
-Node pool creation\deletion is polling every 10 seconds to see if it can start, in case it can't (for the reason mentioned above) it creates a single `Error` message for the first time it tries, this message can be ignored for it will start once GCP is ready to take another action.
+Node pool creation\deletion is polling every 10 seconds to see if it can start, in case it can't (for the reason mentioned above) it creates a single `Error` message for the first time it tries, this message can be ignored for the process will start once GCP is ready to take another action.
 
 ### Curl
 In order to communicate with SM-clients we use a CURL pod.\
