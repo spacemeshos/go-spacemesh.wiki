@@ -1,7 +1,7 @@
 SM-automation is written in Python3.7 and uses pytest Python package for running tests on cloud machines that are managed by GKE (google kubernetes engine).\
 Each test folder holds a test file (test_testname.py) and a config yaml file that contains test configurations, k8s configurations and SM-client arguments.
 
-Currently we use logs parsing in order to assert our tests but that will be changed to using the node's API.
+Notice: currently we use logs parsing in order to assert our tests but that will be changed to using the node's API.
 
 ### Logical Test Objects Separation
 When starting a new test a namespace will be created for that test and that test only.\
