@@ -24,13 +24,13 @@ git checkout develop
 Apply any non-`develop`, release specific changes, e.g. changing the tap accounts:
 ```
 git checkout --detach
-git cherry-pick 64006284 14544551
+git cherry-pick 0b5636ff 9d2f1c0e
 ```
 
 Notable commits to apply:
 
-* `64006284` setup testnet tap
-* `14544551` Node id file to be stored on datadir instead of post-datadir
+* `0b5636ff` setup testnet tap
+* `9d2f1c0e` Node id file to be stored on datadir instead of post-datadir
 
 ***
 </details>
