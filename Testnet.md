@@ -36,5 +36,5 @@ These commits should be cherry-picked onto any new testnet release (if they're n
 
 These commits have been merged into `develop` but have not yet been included in any testnet build, so they should be included in future builds. Please maintain this list in **first-in, first-out order** (i.e., the things at the _top_ of the list are oldest and should be included _first_).
 
-- #2128 (basic impl of node fetcher)
-- #2212 (Golden ATX)
+- [basic impl of node fetcher](https://github.com/spacemeshos/go-spacemesh/pull/2128)
+- [Golden ATX](https://github.com/spacemeshos/go-spacemesh/pull/2212)
