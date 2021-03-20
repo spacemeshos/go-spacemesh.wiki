@@ -4,6 +4,10 @@ This document contains instructions on creating and launching a new testnet (or 
 
 Last update: tweedledee-126
 
+## Testnet lifecycle
+
+
+
 ## Creating a new testnet
 
 ### Cut a new testnet build of go-spacemesh
@@ -38,3 +42,11 @@ These commits have been merged into `develop` but have not yet been included in 
 
 - [basic impl of node fetcher](https://github.com/spacemeshos/go-spacemesh/pull/2128)
 - [Golden ATX](https://github.com/spacemeshos/go-spacemesh/pull/2212)
+
+## Testnet maintenance
+
+## Known issues
+
+- Late messages. Nodes report sending messages on time, but sometimes they're received very late by peers (45-60+ secs late). If enough Hare messages arrive very late, Hare fails since it doesn't have enough commits to finalize.
+  - Cause: Likely culprits include [#1517](https://github.com/spacemeshos/go-spacemesh/issues/1517) and [#1868](https://github.com/spacemeshos/go-spacemesh/issues/1868). The relevant P2P code [has been improved](https://github.com/spacemeshos/go-spacemesh/blame/develop/p2p/net/conn.go), and the stack (Hare consensus process, Hare broker, gossip) don't block on outgoing messages, so it's not 100% clear whether this is the cause of the problem, or why, but this is the most likely explanation. The testnet is fine in the very beginning when it's just managed nodes, but when many community nodes join, in many places and (sometimes) on flaky internet connections, sends may begin to timeout.
+  - Mitigation: No easy fix. We probably need to improve handling of outgoing P2P messages. See [#1911](https://github.com/spacemeshos/go-spacemesh/issues/1911).
