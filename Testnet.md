@@ -32,8 +32,8 @@ Our philosophy for what to include and what to exclude in a testnet build is as 
 1. Run `make test-fmt && make lint` to quickly check for errors
 1. At this point, you should have a candidate branch for the new testnet. Name this branch `testnet-build-XXX` (where `XXX` is the netid, e.g., `testnet-build-123`) and push it. While not strictly necessary, you can then open a PR against the `testnet` branch (which makes running system tests easier: see next bullet item).
 1. Run all of the system tests located in stage 3 of the [CI config](https://github.com/spacemeshos/go-spacemesh/blob/develop/.github/workflows/ci.yml) to make sure the build is viable. There are two ways to do this:
-  - Run them manually. Make sure to run `make dockerpush` first, then you can run the commands such as `make dockertest-late-nodes-elk`. You'll need the GCP and docker environment to run these tests locally; check with the devops staff if you need this information.
-  - To run the tests in CI instead, you'll need to open a PR. Since you don't want to merge anything into `develop`, the easiest way to do this is to open a PR against `testnet`. You can run `bors try` here to run the system tests.
+    - Run them manually. Make sure to run `make dockerpush` first, then you can run the commands such as `make dockertest-late-nodes-elk`. You'll need the GCP and docker environment to run these tests locally; check with the devops staff if you need this information.
+    - To run the tests in CI instead, you'll need to open a PR. Since you don't want to merge anything into `develop`, the easiest way to do this is to open a PR against `testnet`. You can run `bors try` here to run the system tests.
 1. Once tests are passing, you can cut a new release. Check the latest release by running `git fetch --tags && make list-versions`.
 1. Cut a new release by running `make tag-and-build VERSION=<version>` (after incrementing the latest version)
 1. Write release notes on the [Releases](https://github.com/spacemeshos/go-spacemesh/releases) page. Use previous release notes as a template. In particular, list significant changes that were both included and excluded from the release.
