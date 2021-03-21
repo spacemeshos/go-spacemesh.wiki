@@ -17,9 +17,16 @@ Here is a high-level snapshot of what the devnet and testnet lifecycle looks lik
 1. When you're satisfied with the build for the next testnet, use it to launch a new devnet.
 1. Then, after a few days, you can begin to retire the testnet. The right way to do this is to gradually shut down the managed miners, maybe 10% per day over ten days.
 1. Boot up a new testnet using the new build. Release an updated Smapp for the new network and inform users that they should upgrade.
+1. Write a postmortem (in case the testnet died prematurely), or a recap (if it died a natural death), and publish it in the Spacemesh blog. Describe any issues that arose, how we responded to them, and the plan for the next testnet.
 1. Rinse and repeat
 
 ## Creating a new testnet
+
+This section documents the complete flow for releasing a new testnet, with information on who is responsible for each step.
+
+### Compatibility issues
+
+Bear in mind that there are a number of components that all need to work together for the testnet to work, including go-spacemesh, poet, smapp, the testnet tap, explorer backend, explorer frontend, dashboard, monitoring, spacecraft, and CLIWallet. While creating the new go-spacemesh build, be especially careful of any new changes that may introduce compatibility issues - which should be documented at the top of each PR.
 
 ### Cut a new testnet build of go-spacemesh
 
@@ -40,16 +47,46 @@ Our philosophy for what to include and what to exclude in a testnet build is as 
 1. Update the list of "Commits to include", below
 1. Merge your PR/branch into `testnet` to make sure it always points to the latest testnet code.
 
-### Commits to include
+### Launching the network
 
-#### Always include
+Once the go-spacemesh build is tested and ready, it should be handed off to the devops team. They only require the go-spacemesh version tag (which will already have been automatically built and pushed to dockerhub by the CI) and the required parameters. Ask devops to launch the new testnet using spacecraft. Once it's up, a message will be automatically posted to Slack containing a link to the new config file. In general, automation should alert you to anything amiss, but here are some basic checks you may want to perform as part of this step:
+
+- Check VM instance groups on GCP
+- ssh to metrics host, connect to Consul and Kibana, check logs and make sure everything looks good, make sure there are no unexpected errors in the logs
+- Verify that all managed smeshers properly registered post to poet in epoch 0. If they haven’t then the net is likely dysfunctional and needs to be killed.
+- Verify that all managed smeshers properly generate and send ATXs in epoch 1 (expected behavior). If they don’t then the release is likely dysfunctional and needs to be killed.
+
+### Smapp build and testing
+
+The process of building Smapp is now largely automated and the devops team can trigger this, in consultation with the frontend team. The auto-build will automatically create [a new Smapp release](https://github.com/spacemeshos/smapp/releases). Once the builds are ready for all platforms (macOS, Windows, Linux), make sure we do some basic QA on each platform to ensure that it's possible to connect to the new testnet and start smeshing.
+
+Note that you should see two distinct Smapp releases: the ordinary release, and a special `ntpfix` release that includes a broader set of NTP servers for users running in mainland China (who often cannot access the default set of NTP servers). (We hope that, eventually, [this requirement will go away](https://github.com/spacemeshos/go-spacemesh/issues/2049).)
+
+It's also good to test that it's possible to join the network from the CLI, i.e., without Smapp, using just go-spacemesh, CLIWallet, and the testnet config file.
+
+### Web services
+
+Notify the web services team, who will launch a new explorer and dashboard instance connected to the new testnet. Perform some basic sanity checks here as well to make sure that they're connected to the right network and receiving live data, e.g., on active smeshers and recent transactions.
+
+### Release
+
+At this stage, assuming everything is working, the testnet can be publicly released. Finalize the releases, including notes, for both the [go-spacemesh release](https://github.com/spacemeshos/go-spacemesh/releases) and the [Smapp release](https://github.com/spacemeshos/smapp/releases) (and CLIWallet as well, if there is a new release). Coordinate with the community team to announce the new release on Twitter, Discord, etc.
+
+### Retiring the old testnet
+
+Make sure that the prior testnet is completely retired at this stage. All managed nodes should be shut down and logs should be archived for future reference.
+
+## Commits to include
+
+### Always include
 
 These commits should be cherry-picked onto any new testnet release (if they're not already present):
 
 - [setup testnet tap](https://github.com/spacemeshos/go-spacemesh/commit/c90cc4087e62b3bde4d8350287f4ea75942d4ace): note that this will break system tests, which rely on a different genesis config, so you'll want to cherry-pick this as a final step right before cutting the new release. (This will no longer be necessary once [#2004](https://github.com/spacemeshos/go-spacemesh/issues/2004) is done.)
 - [Node id file to be stored on datadir instead of post-datadir](https://github.com/spacemeshos/go-spacemesh/commit/550f2dfe654f2f5cd46879ddf964290f5f2fecc4) (I'm not sure why this has not been merged into develop)
+- [Testnet version of API Phase 11](https://github.com/spacemeshos/go-spacemesh/commit/6b8a6a572b769b78fd860fec420c25935da444f5): until Smapp has been fully updated to use the new API, we unfortunately need to include the old API in testnet builds. This commit (which lives in the `testnet` branch) finalizes the new API and also adds back support for the old API. Note that it's different from PR #2131, which was merged into develop, and should be used instead of that PR.
 
-#### Big changes queued for inclusion
+### Big changes queued for inclusion
 
 These commits have been merged into `develop` but have not yet been included in any testnet build, so they should be included in future builds. Please maintain this list in **first-in, first-out order** (i.e., the things at the _top_ of the list are oldest and should be included _first_).
 
@@ -88,3 +125,13 @@ These commits have been merged into `develop` but have not yet been included in 
   - Status: Not well understood
   - Cause: Unclear. Sometimes, a user may get unlucky and their node may select bad peers, e.g., peers that are themselves out of sync or have very high latency connections. We don't know the underlying cause yet. See [#2335](https://github.com/spacemeshos/go-spacemesh/issues/2335) for some theories. In the logs, in some cases, the node continually tries to sync the same layer and keeps failing. In other cases, sync gets completely stuck.
   - Mitigation: No real solution yet. Ask users to restart (i.e., selecting different peers), and to keep trying to restart, until their node starts to sync again.
+
+- Linux installation issues. Some users have reported issues installing Smapp release `.deb` files on Linux, even the most recent Ubuntu releases. These errors usually involve missing dependencies.
+  - Status: Well understood but no fix exists yet
+  - Cause: Unclear. The app installs and runs fine on fresh installs of Ubuntu and Debian, including minimal distributions. Users encountering this issue must have abnormal package configurations for some reason.
+  - Mitigation: Other than asking users to fix their own package dependencies, the only alternative is to distribute flatpak and/or snap distributions of Smapp.
+
+- Wrong app version. On every testnet release, some users try to run a prior version of Smapp, not realizing that the need the latest version to join the current testnet. These users will typically see an error in Smapp that says "Unable to connect to P2P network."
+  - Status: Well understood
+  - Cause: User error
+  - Mitigation: Verify that the user is running the latest, correct version of Smapp and inform them to upgrade if not.
