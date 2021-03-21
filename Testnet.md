@@ -58,6 +58,10 @@ These commits have been merged into `develop` but have not yet been included in 
 
 ## Testnet maintenance
 
+- The devops team is responsible for monitoring running VMs and nodes and making sure they're healthy. We use automated monitoring tools and alerts are generated in Slack when nodes are short on resources, such as when the CPU is pegged or there is memory pressure. Alerts are also generated if the verified layer stops advancing.
+- The community team is on the frontline responding to user issues on Discord, Twitter, WeChat, and by email. They should provide basic troubleshooting, point users at docs, and when all else fails, collect user logs and pass them along to the devs for investigation. End users, and the community team, are encouraged to check issues in the go-spacemesh and smapp repositories to see if an issue is known or is being investigated, and to open issues for new issues.
+- The core team is responsible for investigating open issues and regularly reporting progress back to the community team to communicate publicly.
+
 ## Known issues
 
 - Late messages. Nodes report sending messages on time, but sometimes they're received very late by peers (45-60+ secs late). If enough Hare messages arrive very late, Hare fails since it doesn't have enough commits to finalize.
