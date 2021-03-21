@@ -51,10 +51,23 @@ These commits have been merged into `develop` but have not yet been included in 
   - Status: Reasonably well understood, but the underlying cause isn't clear.
   - Cause: Likely culprits include [#1517](https://github.com/spacemeshos/go-spacemesh/issues/1517) and [#1868](https://github.com/spacemeshos/go-spacemesh/issues/1868). The relevant P2P code [has been improved](https://github.com/spacemeshos/go-spacemesh/blame/develop/p2p/net/conn.go), and the stack (Hare consensus process, Hare broker, gossip) don't block on outgoing messages, so it's not 100% clear whether this is the cause of the problem, or why, but this is the most likely explanation. The testnet is fine in the very beginning when it's just managed nodes, but when many community nodes join, in many places and (sometimes) on flaky internet connections, sends may begin to timeout.
   - Mitigation: No easy fix. We probably need to improve handling of outgoing P2P messages. See [#1911](https://github.com/spacemeshos/go-spacemesh/issues/1911).
+
 - Hare failures. Hare often fails for one or two layers in a row, causing Tortoise to fail to advance the verified layer for `hdist` (10 layers). The verified layer gets "stuck", then eventually gets unstuck. In testnet 126, we're seeing this happen around once every couple of days.
   - Status: Reasonably well understood. The failure model is clear.
   - Cause: This is caused by the late messages issue described above. We made a tweak in the testnet (TODO: add link) to allow nodes to vote on the zero pattern when Hare fails, for up to `hdist` layers. After this, they revert to voting for whichever blocks they received for the layer. While this means that blocks and transactions in layers where Hare failed will be dropped (i.e., marked contextually invalid), it should, in theory, at least allow the network to continue to reach consensus (on empty layers: this is a "poor man's version" of self-healing). In practice, this isn't working either since Tortoise doesn't count these votes.
   - Mitigation: See [#2337](https://github.com/spacemeshos/go-spacemesh/pull/2337). We don't want this tweak in mainnet, and the Tortoise code is changing anyway, so we don't want to spend too much time on this. The issue should go away when self-healing is in place, anyway.
+
 - State fork. Nodes may sometimes disagree on the state of a given transaction, and on whether or not it's valid. A transaction may appear as valid in the explorer, but pending in Smapp, or vice versa.
   - Status: Only very preliminary investigation has been done. The state code is relatively immature so not much time has been spent on this.
   - Cause: This is also a symptom of the Hare failures described above, since blocks and transactions that one node may consider contextually valid may be ruled contextually invalid by other nodes - it's not clear that nodes know how to completely invalidate once-valid blocks.
+  - Mitigation: None yet. Wait for state code to be more mature. Ask users to resubmit transactions when this happens.
+
+- Smapp hangs on spinning icon screen when opening
+  - Status: Well understood
+  - Cause: 95% of the time, this is a time sync issue where the system time has drifted too far from NTP time. The rest of the time, it's something rarer such as a corrupted database (which may be caused if the node was force quit, or if the disk filled up). It's very clear from the node logs.
+  - Mitigation: In the case of the time sync issue, ask user to properly enable time sync, as documented. In the case of a corrupt database, the user needs to delete all data and resync from scratch.
+
+- Sync hangs. Users will see sync in Smapp stuck at some past layer, sometimes for hours or days, sometimes indefinitely. Sometimes restarting Smapp, or reinstalling, may help, sometimes not. Sometimes, many users will be stuck on the same layer.
+  - Status: Not well understood
+  - Cause: Unclear. Sometimes, a user may get unlucky and their node may select bad peers, e.g., peers that are themselves out of sync or have very high latency connections. We don't know the underlying cause yet. See [#2335](https://github.com/spacemeshos/go-spacemesh/issues/2335) for some theories. In the logs, in some cases, the node continually tries to sync the same layer and keeps failing. In other cases, sync gets completely stuck.
+  - Mitigation: No real solution yet. Ask users to restart (i.e., selecting different peers), and to keep trying to restart, until their node starts to sync again.
