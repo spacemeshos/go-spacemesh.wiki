@@ -1,12 +1,23 @@
 # Spacemesh testnet management
 
-This document contains instructions on creating and launching a new testnet (or devnet). It also contains links to the most recent branches and commits that should be used, as well as a queue of pending code changes that should be included in the next testnet release.
+This document contains instructions on creating and launching a new testnet (or devnet). It also contains links to the most recent branches and commits that should be used, a queue of pending code changes that should be included in the next testnet release, and known issues.
 
 Last update: tweedledee-126
 
 ## Testnet lifecycle
 
+Here is a high-level snapshot of what the devnet and testnet lifecycle looks like. Detailed instructions follow.
 
+1. Create a new build for testing
+1. Use it to launch a devnet
+1. Run the devnet for at least a few days. Connect an explorer and dashboard to it. Try sending some transactions, etc. If the devnet still looks healthy after a few days, you can launch a testnet using the same build.
+1. Launch a testnet using the same build
+1. Let the testnet run as long as possible. If consensus totally fails (i.e., the verified layer totally stops advancing), or another serious issue occurs, then it's obviously time to retire that network. As long as the testnet remains viable, continue to let it run, for at least a month. This gives users a chance to join, begin earning rewards, and try running the software for a while to get a feel for what mainnet will be like.
+1. In parallel, you can start working on a build for the next testnet. Include fixes, logging improvements, etc. that were added while debugging the current testnet.
+1. When you're satisfied with the build for the next testnet, use it to launch a new devnet.
+1. Then, after a few days, you can begin to retire the testnet. The right way to do this is to gradually shut down the managed miners, maybe 10% per day over ten days.
+1. Boot up a new testnet using the new build. Release an updated Smapp for the new network and inform users that they should upgrade.
+1. Rinse and repeat
 
 ## Creating a new testnet
 
