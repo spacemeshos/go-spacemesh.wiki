@@ -135,3 +135,8 @@ These commits have been merged into `develop` but have not yet been included in 
   - Status: Well understood
   - Cause: User error
   - Mitigation: Verify that the user is running the latest, correct version of Smapp and inform them to upgrade if not.
+
+- Memory leaks. On testnet 126, over time we lost about 10 of our managed miners to an out of memory error. No users reported this issue, but it would happen if they ran the code long enough.
+  - Status: Fixed
+  - Cause: two memory leaks in the p2p stack
+  - Mitigation: See [#2351](https://github.com/spacemeshos/go-spacemesh/pull/2351). This fix should be merged soon, and will be included in future testnet builds.
