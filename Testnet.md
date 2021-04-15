@@ -95,8 +95,9 @@ These commits should be cherry-picked onto any new testnet release (if they're n
 
 These commits have been merged into `develop` but have not yet been included in any testnet build, so they should be included in future builds. Please maintain this list in **first-in, first-out order** (i.e., the things at the _top_ of the list are oldest and should be included _first_).
 
-- [basic impl of node fetcher](https://github.com/spacemeshos/go-spacemesh/pull/2128) (excluded in 126, included in 127)
-- [Golden ATX](https://github.com/spacemeshos/go-spacemesh/pull/2212) (excluded in 126, included in 127)
+- [verifying tortoise](https://github.com/spacemeshos/go-spacemesh/pull/2201) (not yet included as of 128)
+- ~~[basic impl of node fetcher](https://github.com/spacemeshos/go-spacemesh/pull/2128) (included as of 127)~~
+- ~~[Golden ATX](https://github.com/spacemeshos/go-spacemesh/pull/2212) (included as of 127)~~
 
 ## Testnet maintenance
 
