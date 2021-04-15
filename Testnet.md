@@ -2,7 +2,7 @@
 
 This document contains instructions on creating and launching a new testnet (or devnet). It also contains links to the most recent branches and commits that should be used, a queue of pending code changes that should be included in the next testnet release, and known issues.
 
-Last update: tweedledee-126
+Last update: tweedlelite-128 (netid 28)
 
 ## Testnet lifecycle
 
@@ -36,6 +36,11 @@ Our philosophy for what to include and what to exclude in a testnet build is as 
 1. Consider if you need to _exclude_ anything that was included in the previous testnet build. If the previous build proved to be unstable, and you suspect that it was due to a new change that was included in the previous build, isolate this change, and pick the commit before this change was included. (If you suspect multiple changes, pick the first commit before any were included.) Instead of using the tip of the `testnet` branch, `git checkout` this build.
 1. Next, decide what new things to _include_. Start with new commits to `develop` since the last testnet build. As a rule of thumb, new commits that are a. small, b. affect only CI/infrastructure/testing, and/or c. very well-tested are generally safe to include. By contrast commits that are large, affect core (consensus, networking, database, etc.) code, or less well-tested should be queued and included in new testnet builds one-by-one or in batches (see Commits to include, below). If there are a small number of commits to include, use `git cherry-pick` to include them on top of the old build. If there are a large number, it may be easier to rebase the new build onto the `develop` branch.
 1. Make sure to cherry-pick the "Always include" commits, below (if they weren't previously included)
+1. You may wish to include WIP PRs that address testnet issues, and that are passing basic tests, but that have not yet been merged into `develop` (indeed, some such [testnet hotfixes](https://github.com/spacemeshos/go-spacemesh/pulls?q=is%3Apr+label%3Atestnet_hotfix+) are not intended to ever be merged into `develop`). You should squash and merge these into the testnet candidate branch as follows:
+    - Cherry-pick all of the commits in the branch (`git cherry-pick <base branch>..<branch name>`) - ***be careful with cherry-pick syntax to make sure you've got all of the desired commits, it can be counterintuitive***
+    - Resolve merge conflicts, `git cherry-pick --continue` as necessary until done
+    - Squash: `git rebase --interactive <base commit before cherry-pick>`, mark the first commit as `reword` and all others as `squash`. Set the first line of the commit to say `WIP: <branch name> (#<PR number>)`. ***Keep the descriptions of each included commit in the squashed commit message.*** This makes it _much_ easier if you need to re-apply the same branch again later, or add more updates to it.
+    - Take a look at a recent testnet release commit history ([example](https://github.com/spacemeshos/go-spacemesh/commits/v0.1.29)) to get a better idea of what this should look like.
 1. Run `make test-fmt && make lint` to quickly check for errors
 1. At this point, you should have a candidate branch for the new testnet. Name this branch `testnet-build-XXX` (where `XXX` is the netid, e.g., `testnet-build-123`) and push it. While not strictly necessary, you can then open a PR against the `testnet` branch (which makes running system tests easier: see next bullet item).
 1. Run all of the system tests located in stage 3 of the [CI config](https://github.com/spacemeshos/go-spacemesh/blob/develop/.github/workflows/ci.yml) to make sure the build is viable. There are two ways to do this:
