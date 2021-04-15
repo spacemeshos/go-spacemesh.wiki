@@ -95,9 +95,9 @@ These commits should be cherry-picked onto any new testnet release (if they're n
 
 These commits have been merged into `develop` but have not yet been included in any testnet build, so they should be included in future builds. Please maintain this list in **first-in, first-out order** (i.e., the things at the _top_ of the list are oldest and should be included _first_).
 
-- [verifying tortoise](https://github.com/spacemeshos/go-spacemesh/pull/2201) (not yet included as of 128)
 - ~~[basic impl of node fetcher](https://github.com/spacemeshos/go-spacemesh/pull/2128) (included as of 127)~~
 - ~~[Golden ATX](https://github.com/spacemeshos/go-spacemesh/pull/2212) (included as of 127)~~
+- [verifying tortoise](https://github.com/spacemeshos/go-spacemesh/pull/2201) (not yet included as of 128)
 
 ## Testnet maintenance
 
@@ -118,7 +118,7 @@ These commits have been merged into `develop` but have not yet been included in 
   - Mitigation: See [#2337](https://github.com/spacemeshos/go-spacemesh/pull/2337). We don't want this tweak in mainnet, and the Tortoise code is changing anyway, so we don't want to spend too much time on this. The issue should go away when self-healing is in place, anyway.
 
 - State fork. Nodes may sometimes disagree on the state of a given transaction, and on whether or not it's valid. A transaction may appear as valid in the explorer, but pending in Smapp, or vice versa.
-  - Status: Only very preliminary investigation has been done. The state code is relatively immature so not much time has been spent on this.
+  - Status: Only very preliminary investigation has been done. The state code is relatively immature so not much time has been spent on this. Seen in tn126, not yet seen in tn128.
   - Cause: This is also a symptom of the Hare failures described above, since blocks and transactions that one node may consider contextually valid may be ruled contextually invalid by other nodes - it's not clear that nodes know how to completely invalidate once-valid blocks.
   - Mitigation: None yet. Wait for state code to be more mature. Ask users to resubmit transactions when this happens.
 
@@ -127,10 +127,13 @@ These commits have been merged into `develop` but have not yet been included in 
   - Cause: 95% of the time, this is a time sync issue where the system time has drifted too far from NTP time. The rest of the time, it's something rarer such as a corrupted database (which may be caused if the node was force quit, or if the disk filled up). It's very clear from the node logs.
   - Mitigation: In the case of the time sync issue, ask user to properly enable time sync, as documented. In the case of a corrupt database, the user needs to delete all data and resync from scratch.
 
-- Sync hangs. Users will see sync in Smapp stuck at some past layer, sometimes for hours or days, sometimes indefinitely. Sometimes restarting Smapp, or reinstalling, may help, sometimes not. Sometimes, many users will be stuck on the same layer.
-  - Status: Not well understood
-  - Cause: Unclear. Sometimes, a user may get unlucky and their node may select bad peers, e.g., peers that are themselves out of sync or have very high latency connections. We don't know the underlying cause yet. See [#2335](https://github.com/spacemeshos/go-spacemesh/issues/2335) for some theories. In the logs, in some cases, the node continually tries to sync the same layer and keeps failing. In other cases, sync gets completely stuck.
-  - Mitigation: No real solution yet. Ask users to restart (i.e., selecting different peers), and to keep trying to restart, until their node starts to sync again.
+- Sync hangs at any layer. Users will see sync in Smapp stuck at some past layer, sometimes for hours or days, sometimes indefinitely. Sometimes restarting Smapp, or reinstalling, may help, sometimes not. Sometimes, many users will be stuck on the same layer.
+  - Status: Probably addressed. Happened often in tn126, appears not to happen in tn128 (but see next bullet point for related sync issue).
+  - Cause: See [#2335](https://github.com/spacemeshos/go-spacemesh/issues/2335) and the fix in [#2359](https://github.com/spacemeshos/go-spacemesh/pull/2359).
+
+- Sync doesn't progress past last genesis layer (575). Users will see Smapp stuck syncing at layer 575 indefinitely.
+  - Status: Tentatively fixed ([#2374](https://github.com/spacemeshos/go-spacemesh/pull/2374)), but the fix has not been thoroughly tested nor rolled out yet. See [bug-reports/#1](https://github.com/spacemeshos/bug-reports/issues/1) for more information.
+  - Cause: A bug in the sync code
 
 - Linux installation issues. Some users have reported issues installing Smapp release `.deb` files on Linux, even the most recent Ubuntu releases. These errors usually involve missing dependencies.
   - Status: Well understood but no fix exists yet
@@ -143,6 +146,6 @@ These commits have been merged into `develop` but have not yet been included in 
   - Mitigation: Verify that the user is running the latest, correct version of Smapp and inform them to upgrade if not.
 
 - Memory leaks. On testnet 126, over time we lost about 10 of our managed miners to an out of memory error. No users reported this issue, but it would happen if they ran the code long enough.
-  - Status: Fixed
+  - Status: Fixed, should no longer be an issue as of tn128
   - Cause: two memory leaks in the p2p stack
   - Mitigation: See [#2351](https://github.com/spacemeshos/go-spacemesh/pull/2351). This fix should be merged soon, and will be included in future testnet builds.
