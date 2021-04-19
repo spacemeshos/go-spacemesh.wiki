@@ -107,10 +107,13 @@ These commits have been merged into `develop` but have not yet been included in 
 
 ## Known issues
 
-- Late messages. Nodes report sending messages on time, but sometimes they're received very late by peers (45-60+ secs late). If enough Hare messages arrive very late, Hare fails since it doesn't have enough commits to finalize.
-  - Status: Reasonably well understood, but the underlying cause isn't clear.
-  - Cause: Likely culprits include [#1517](https://github.com/spacemeshos/go-spacemesh/issues/1517) and [#1868](https://github.com/spacemeshos/go-spacemesh/issues/1868). The relevant P2P code [has been improved](https://github.com/spacemeshos/go-spacemesh/blame/develop/p2p/net/conn.go), and the stack (Hare consensus process, Hare broker, gossip) don't block on outgoing messages, so it's not 100% clear whether this is the cause of the problem, or why, but this is the most likely explanation. The testnet is fine in the very beginning when it's just managed nodes, but when many community nodes join, in many places and (sometimes) on flaky internet connections, sends may begin to timeout.
-  - Mitigation: No easy fix. We probably need to improve handling of outgoing P2P messages. See [#1911](https://github.com/spacemeshos/go-spacemesh/issues/1911).
+- Late messages. Nodes report sending messages on time, but sometimes they're received very late by peers (30-60+ secs late). This happens even among managed miners, should should have plenty of resources and be strongly connected. If enough Hare messages arrive very late, Hare fails since it doesn't have enough commits to finalize. (We occasionally also see late blocks, which may or may not be due to the same issue.)
+  - Status: We think we know the underlying cause. No fix yet.
+  - Cause: See [#2386](https://github.com/spacemeshos/go-spacemesh/issues/2386). This is a bug in the Hare broker.
+  - Mitigation: Hare broker needs to be rewritten to prioritize sending outgoing messages, and/or to better process messages in parallel. There's also an underlying issue where we should not wait to validate outgoing new messages before broadcasting them to peers [#1157](https://github.com/spacemeshos/go-spacemesh/issues/1157).
+
+- Log stack issues. Certain log messages collected from managed miners are dropped, and never appear in kibana. Sometimes logs appear for some period of time, then there are no logs for a period of time.
+  - Status: Probably addressed, but the fix is not live in the current testnet (128). Next testnet should be better.
 
 - Hare failures. Hare often fails for one or two layers in a row, causing Tortoise to fail to advance the verified layer for `hdist` (10 layers). The verified layer gets "stuck", then eventually gets unstuck. In testnet 126, we're seeing this happen around once every couple of days.
   - Status: Reasonably well understood. The failure model is clear.
