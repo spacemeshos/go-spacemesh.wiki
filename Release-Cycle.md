@@ -1,9 +1,8 @@
-% cat rc.md
 # Spacemesh Release Cycle
 
 This document contains instructions on creating and launching a new spacemesh
 network. It also contains flows of automated and manual processes and the docs
-to be updates.
+to be updates.A Here are the stages, broken into pairs:
 
 ## Review & Trigger
 
