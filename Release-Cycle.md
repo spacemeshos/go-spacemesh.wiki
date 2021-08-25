@@ -1,8 +1,9 @@
 # Spacemesh Release Cycle
 
 This document contains instructions on creating and launching a new spacemesh
-network. It also contains flows of automated and manual processes and the docs
-to be updates.A Here are the stages, broken into pairs:
+network with a new Node. Versions will be name according to the rules of Semantic 
+Versioning. A Changelog is maintained by us humans where every PR adds a line
+for the users' documenting the add|fix.
 
 ## Review & Trigger
 
