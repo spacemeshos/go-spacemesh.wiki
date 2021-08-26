@@ -13,10 +13,10 @@ Once the manager is finished he tags the version and its build number as in "v3.
 ## Launch & Test
 
 Tags with build number start a github pipeline that uses go-spacecraft to deploy a
-new network, its explorer and dashboard. 
+new network, its explorer and dashboard. The pipeline will first update the `devnext` branch and then bootstrap the network.
 Once the network is up, the pipeline will run the acceptance tests and abort
 the cycle if they fail. After the tests passes a static html page will be published
-at: "3_4_5_6.net.spacemesh.io" with all the version-related information. 
+at: "3_4_5_6.net.spacemesh.io" with all the version-related information and the `devnet` branch will be updated. 
 
 ## Simmer & Verify
 
@@ -29,7 +29,7 @@ network.
  
 Once the manager is satisified with the network's quality he releases it
 by tagging it with a version like "v3.4.5". This will trigger a pipeline
-to publish the new version in github and update the TestNet by
+to publish the new version on discord, update the `testnet` branch  and update the TestNet by
 updating DNS records.
 
 At this stage, assuming everything is working, the testnet can be publicly
