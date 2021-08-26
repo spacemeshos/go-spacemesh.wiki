@@ -6,15 +6,17 @@ network. Versions names follow the rules of [Semantic Versioning](https://semver
 ## Review & Trigger
 
 When it's time to release a version, its manager kicks off with reviewing the 
-git log and ensuring the changelog is inorder. Once the manager is satisified
-he tags the version as a release candidate in the format of "v3.4.5-rc6"
+git log and ensuring CHANGELOG.md is in order. Any required documntation change will done under a
+"Releasing 6.7.8+2" commit. 
+Once the manager is finished he tags the version and its build number as in "v3.4.5+6". 
 
 ## Launch & Test
 
-Upon a new RC tag, a github action pipeline will use go-spacecraft to deploy a
-new network, its explorer and dashboard to it.
+Tags with build number start a github pipeline that uses go-spacecraft to deploy a
+new network, its explorer and dashboard. 
 Once the network is up, the pipeline will run the acceptance tests and abort
-the cycle if they fail.
+the cycle if they fail. After the tests passes a static html page will be published
+at: "3_4_5_6.net.spacemesh.io" with all the version-related information. 
 
 ## Simmer & Verify
 
