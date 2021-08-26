@@ -1,9 +1,7 @@
 # Spacemesh Release Cycle
 
 This document contains instructions on creating and launching a new spacemesh
-network with a new Node. Versions will be name according to the rules of Semantic 
-Versioning. A Changelog is maintained by us humans where every PR adds a line
-for the users' documenting the add|fix.
+network. Versions names follow the rules of [Semantic Versioning](https://semver.org) and we are [keeping a changlelog](https://keepachangelog.com) where every PR adds a line summarizing the change for the user.
 
 ## Review & Trigger
 
