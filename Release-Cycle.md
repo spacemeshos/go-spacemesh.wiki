@@ -1,23 +1,25 @@
 # Spacemesh Release Cycle
 
-At the core of a spacemesh network is a node build from `go-spacemesh`.
- This document describes in details the cycle in which a new node
+The release cycle takes a new nodes and deploys a network for it. 
+While the node is the main program the smeshnet more than 
+a node. There are a number of components that all need to work
+together for a smeshnet to work, including poet, smapp, the testnet tap, explorer backend,
+explorer frontend, dashboard, monitoring, go-spacecraft, and CLIWallet
 
 ## Review & Name
 
-When it's time to release a version, the release manager kicks off with reviewing the 
-git log, polishing CHANGELOG.md and name the version.
-We follow [SemVer](https://semver.org) so the manager increments one of
-the numbers in the last version name:
+When it's time to release a version, the release manager kicks off by reviewing the 
+git log, comparing to the [changelog](https://keepachangelog.com/en/1.0.0/), polishing it and naming the version.
+We follow [SemVer](https://semver.org) and to pick and a name, the managers starts with the last name and:
 
 - If it breaks compatbility, increment the major
 - If it adds a new feture, increment the minor
 - If it fixes node bugs, increment the patch
 
 Assuming the version name chosen is "1.2.3", the release manager will
-updated the [changelog](https://keepachangelog.com/en/1.0.0/) replacing `Unreleased`
-with `1.2.3` and enter the date. He will commit this and all under edits under
-"Releasing 1.2.3" .
+updated the changelog, replacing `Unreleased`
+with `1.2.3` and enter the date, committing this and all under edits under
+"Releasing v1.2.3".
 
 ## Name
 
@@ -74,12 +76,3 @@ recap (if it died a natural death), and publish it in the Spacemesh blog.
 Describe any issues that arose, how we responded to them, and the plan for the
 next testnet.
 In case of failures of deployment, investigate, fix and release `v1.2.3+2`.
-
-### Compatibility issues
-
-Bear in mind that there are a number of components that all need to work
-together for the testnet to work, including go-spacemesh, poet, smapp, the
-testnet tap, explorer backend, explorer frontend, dashboard, monitoring,
-spacecraft, and CLIWallet. While creating the new go-spacemesh build, be
-especially careful of any new changes that may introduce compatibility issues -
-which should be documented at the top of each PR.
