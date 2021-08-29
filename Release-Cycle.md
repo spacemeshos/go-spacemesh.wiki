@@ -1,24 +1,46 @@
 # Spacemesh Release Cycle
 
-This document contains instructions on creating and launching a new spacemesh
-network. Versions names follow the rules of [Semantic Versioning](https://semver.org) and we are [keeping a changlelog](https://keepachangelog.com) where every PR adds a line summarizing the change for the user.
+At the core of a spacemesh network is a node build from `go-spacemesh`.
+ This document describes in details the cycle in which a new node
 
-## Review & Trigger
+## Review & Name
 
-When it's time to release a version, its manager kicks off with reviewing the 
-git log and ensuring CHANGELOG.md is in order. Any required documntation change will done under a
-"Releasing 6.7.8+2" commit. 
-Once the manager is finished he tags the version and its build number as in "v3.4.5+6". 
+When it's time to release a version, the release manager kicks off with reviewing the 
+git log, polishing CHANGELOG.md and name the version.
+We follow [SemVer](https://semver.org) so the manager increments one of
+the numbers in the last version name:
 
-## Launch & Test
+- If it breaks compatbility, increment the major
+- If it adds a new feture, increment the minor
+- If it fixes node bugs, increment the patch
 
-Tags with build number start a github pipeline that uses go-spacecraft to deploy a
-new network, its explorer and dashboard. The pipeline will first update the `devnext` branch and then bootstrap the network.
-Once the network is up, the pipeline will run the acceptance tests and abort
-the cycle if they fail. After the tests passes a static html page will be published
-at: "3_4_5_6.net.spacemesh.io" with all the version-related information and the `devnet` branch will be updated. 
+Assuming the version name chosen is "1.2.3", the release manager will
+updated the [changelog](https://keepachangelog.com/en/1.0.0/) replacing `Unreleased`
+with `1.2.3` and enter the date. He will commit this and all under edits under
+"Releasing 1.2.3" .
 
-## Simmer & Verify
+## Name
+
+Once the manager is finished he tags the version. In the first build the version
+is name `1.2.3+1` and `git push --tags` to start the deployments.
+
+## Deploy 
+
+Tags with build number trigger a CI process that uses go-spacecraft to deploy a
+new network. The pipeline will first update the `devnext` branch and then bootstrap the network.
+
+## Smoke Test
+
+Once the network is up, the pipeline will run a small suite of tests to ensure deployment
+was a success.
+	
+## Post-Deployment
+- deploy the explorer and dashboard
+- point dns records of `1_2_3_1.net.spacemesh.io` to point to the new network
+- generate & publish static html page at:  with all the version-related information
+- update the `devnet` branch to point to the latest tag
+
+## Simmer
 
 Let the network run for at least 7 days while visiting the dashboard daily.
 If consensus totally fails (i.e., the verified layer totally stops advancing),
@@ -28,16 +50,16 @@ network.
 ## Release
  
 Once the manager is satisified with the network's quality he releases it
-by tagging it with a version like "v3.4.5". This will trigger a pipeline
-to publish the new version on discord, update the `testnet` branch  and update the TestNet by
-updating DNS records.
+by tagging it with a version like "v1.2.3". 
 
-At this stage, assuming everything is working, the testnet can be publicly
-released. Finalize the releases, including notes, for both the [go-spacemesh
-release](https://github.com/spacemeshos/go-spacemesh/releases) and the [Smapp
-release](https://github.com/spacemeshos/smapp/releases) (and CLIWallet as well,
-if there is a new release). Coordinate with the community team to announce the
-new release on Twitter, Discord, etc.
+## Integrate
+
+Tags with version number with no build number will trigger a pipeline to:
+
+- update TestNet by points DNS records at the new network
+- generate & publish an info page at `test.net.spacemesh.io` 
+- update the `testnet` branch to point to the latest tag
+- announce the new version on discord
 
 ### Retiring the old testnet
 
@@ -47,10 +69,11 @@ reference.
 
 ## Handling Failures 
 
-In case of deployment failures Write a postmortem, or a
+In case of network failures Write a postmortem, or a
 recap (if it died a natural death), and publish it in the Spacemesh blog.
 Describe any issues that arose, how we responded to them, and the plan for the
 next testnet.
+In case of failures of deployment, investigate, fix and release `v1.2.3+2`.
 
 ### Compatibility issues
 
