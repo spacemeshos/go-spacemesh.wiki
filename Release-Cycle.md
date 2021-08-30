@@ -41,6 +41,8 @@ was a success.
 After the smoke test there are a few extra steps that run:
 
 - deploying the explorer and dashboard
+- deploying the discovery service
+- deploying public gRPC service and ensure it's alive
 - pointing dns records of `1_2_3_1.net.spacemesh.io` at the new network
 - generating & publishing a static html page with all the version-related information
 - updating the `devnet` branch to point at the version
