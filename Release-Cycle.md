@@ -44,6 +44,7 @@ After the smoke test there are a few extra steps that run:
 - deploying the discovery service
 - deploying public gRPC service and ensure it's alive
 - pointing dns records of `1_2_3_1.net.spacemesh.io` at the new network
+- releasing SMApp
 - generating & publishing a static html page with all the version-related information
 - updating the `devnet` branch to point at the version
 
@@ -66,7 +67,10 @@ SemVer tags with no build number will trigger a pipeline to:
 - pointing testnet DNS records at the new network
 - generating & publishing an info page at `test.net.spacemesh.io` 
 - updating the `testnet` branch to point to the latest tag
-- announcing the new version on discord
+
+## Announce
+
+Manually update the install links in the sire and announce the new version on discord, twitter, etc..
 
 ## Retire the old testnet
 
