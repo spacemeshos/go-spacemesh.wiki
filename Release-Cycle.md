@@ -68,7 +68,7 @@ SemVer tags with no build number will trigger a pipeline to:
 - updating the `testnet` branch to point to the latest tag
 - announcing the new version on discord
 
-### Retiring the old testnet
+## Retire the old testnet
 
 Make sure that the prior testnet is completely retired at this stage. All
 managed nodes should be shut down and logs should be archived for future
